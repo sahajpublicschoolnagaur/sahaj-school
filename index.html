@@ -179,6 +179,7 @@ section[hidden]{display:none}
   <button data-tab="fees" role="tab"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.8" r="1.2"/></svg>Fees</button>
   <button data-tab="staff" role="tab" class="x"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3 13h18"/></svg>Staff</button>
   <button data-tab="expenses" role="tab" class="x"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>Expenses</button>
+  <button data-tab="cashbook" role="tab" class="x"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Cashbook</button>
   <button data-tab="messages" role="tab"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Messages</button>
   <button data-tab="settings" role="tab" class="x"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
   <button class="more" data-act="more" aria-label="More"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
@@ -253,6 +254,19 @@ section[hidden]{display:none}
  </div>
  <p class="step" id="exhead">Expenses</p>
  <div id="exlist" class="list"></div>
+</section>
+
+<section id="v-cashbook" hidden>
+ <div class="bar"><h2>Cashbook</h2>
+  <select id="cbm" aria-label="Month"></select>
+  <button class="pri" data-act="cashIn">+ Cash in</button>
+  <button class="pri" data-act="cashOut">− Cash out</button>
+  <button class="sm ghost" data-act="cbOpen">Opening balance</button>
+  <button class="sm ghost" data-act="xlCash">Excel</button>
+ </div>
+ <label style="display:flex;gap:8px;align-items:center;margin:0 0 12px;font-weight:500"><input type="checkbox" id="cbAuto" style="width:auto;margin:0"> Also add cash fees, cash salaries, advances and cash expenses automatically</label>
+ <div class="figs" id="cbfigs"></div>
+ <div id="cblist"></div>
 </section>
 
 <section id="v-messages" hidden>
@@ -363,8 +377,8 @@ const DEF_FEST=[
  ['f-diw27','Diwali','2027-10-29'],['f-bhai27','Bhai Dooj','2027-10-31'],['f-chhath27','Chhath Puja','2027-11-04'],['f-guru27','Guru Nanak Jayanti','2027-11-14'],['f-xmas27','Christmas','2027-12-25']
 ].map(([id,name,date])=>({id,name,date}));
 
-const S={students:{},payments:{},templates:{},sent:{},festivals:{},staff:{},salaries:{},expenses:{},attendance:{},advances:{},vehicles:{},settings:{},sview:'class',scls:'',ff:'pending',fcls:'',stt:'all',stv:'salary',tab:'today',tpl:'reminder'};
-const COLS=['students','payments','templates','sent','festivals','staff','salaries','expenses','attendance','advances','vehicles'];
+const S={students:{},payments:{},templates:{},sent:{},festivals:{},staff:{},salaries:{},expenses:{},attendance:{},advances:{},vehicles:{},cashbook:{},settings:{},sview:'class',scls:'',ff:'pending',fcls:'',stt:'all',stv:'salary',tab:'today',tpl:'reminder'};
+const COLS=['students','payments','templates','sent','festivals','staff','salaries','expenses','attendance','advances','vehicles','cashbook'];
 let db=null,mode='wait';
 
 /* ---------- storage ---------- */
@@ -479,9 +493,9 @@ function classSelect(el,first,old){const v=el.value;el.innerHTML=opts([['',first
 /* ---------- render ---------- */
 function render(){
  const st=setg();$('#schoolName').textContent=st.school;$('#schoolName2').textContent=st.school;
- document.querySelectorAll('nav button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));const mb=$('nav .more');mb&&mb.setAttribute('aria-selected',['staff','expenses','settings'].includes(S.tab));
+ document.querySelectorAll('nav button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));const mb=$('nav .more');mb&&mb.setAttribute('aria-selected',['staff','expenses','cashbook','settings'].includes(S.tab));
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+S.tab);
- const _r=({today:rToday,students:rStudents,fees:rFees,staff:rStaff,expenses:rExpenses,messages:rMessages,settings:rSettings})[S.tab];_r();avatars();
+ const _r=({today:rToday,students:rStudents,fees:rFees,staff:rStaff,expenses:rExpenses,cashbook:rCashbook,messages:rMessages,settings:rSettings})[S.tab];_r();avatars();
 }
 function rToday(){
  const day=td(),now=new Date(),all=studs();
@@ -575,7 +589,7 @@ function rSettings(){
 
 const AVC=['#7a1f2b','#1d6b5f','#3d5a99','#a0522d','#6b4c9a','#2f7d32','#b5651d','#00838f','#8e3b5f','#4e6e1e'];
 function avatars(){document.querySelectorAll('#slist .row>.who,#flist .row>.who,#mlist .row>.who,#stlist .row>.who,#attlist .row>.who,#bdToday .row>.who,#recent .row>.who,#ql .row>.who,#vbox .row>.who').forEach(w=>{if(w.querySelector('.av'))return;const b=w.querySelector('b');if(!b)return;const n=b.textContent.split(' · ')[0].trim(),ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;const a=document.createElement('span');a.className='av';a.style.background=AVC[h%AVC.length];a.textContent=ini||'?';a.setAttribute('aria-hidden','true');const box=document.createElement('div');while(w.firstChild)box.appendChild(w.firstChild);w.append(a,box)})}
-function moreMenu(){modal('<h2>More</h2><div class="morelist">'+[['staff','Staff','Teachers, workers, labours, attendance, salary'],['expenses','Expenses','Spending and money left each month'],['settings','Settings','School details, festivals, new session']].map(([t,l,d])=>'<button data-tab="'+t+'"><span style="text-align:left"><b style="display:block">'+l+'</b><span class="meta" style="font-weight:400">'+d+'</span></span></button>').join('')+'</div>')}
+function moreMenu(){modal('<h2>More</h2><div class="morelist">'+[['staff','Staff','Teachers, workers, labours, attendance, salary'],['expenses','Expenses','Spending and money left each month'],['cashbook','Cashbook','Daily cash in, cash out and cash in hand'],['settings','Settings','School details, festivals, new session']].map(([t,l,d])=>'<button data-tab="'+t+'"><span style="text-align:left"><b style="display:block">'+l+'</b><span class="meta" style="font-weight:400">'+d+'</span></span></button>').join('')+'</div>')}
 
 /* ---------- forms ---------- */
 function studentForm(id){
@@ -793,14 +807,77 @@ function rExpenses(){
  $('#exlist').innerHTML=l.length?l.map(x=>'<div class="row click" data-act="editExpense" data-id="'+esc(x.id)+'" tabindex="0"><div class="who"><b>'+esc(x.cat||'Other')+(x.to?' · '+esc(x.to):'')+'</b><span>'+esc(fmtDate(x.date))+(x.note?' · '+esc(x.note):'')+'</span></div><span class="amt due">₹'+money(x.amount)+'</span></div>').join('')
   :'<div class="empty">No expenses recorded '+esc(lab)+'.</div>';
 }
+/* ---------- cashbook ---------- */
+const CBHEAD={in:['Fees','Admission form','Books and uniform','Transport fee','Donation','Bank withdrawal','Other income'],out:['Stationery','Repairs','Electricity','Water','Fuel and transport','Tea and refreshments','Cleaning','Bank deposit','Other expense']};
+const cbAuto=()=>setg().cbAuto!==false;
+const sgn=v=>(v<0?'−':'')+'₹'+money(Math.abs(v));
+function cashRows(){
+ const r=Object.values(S.cashbook).map(x=>({id:x.id,src:'cb',date:x.date,dir:x.dir==='out'?'out':'in',amount:+x.amount||0,head:x.head||(x.dir==='out'?'Cash out':'Cash in'),note:x.note||'',at:x.at||0}));
+ if(cbAuto()){
+  pays().filter(p=>(p.mode||'Cash')==='Cash').forEach(p=>{const s=S.students[p.sid]||{};r.push({id:p.id,src:'pay',sid:p.sid,date:p.date,dir:'in',amount:+p.amount||0,head:'Fees',note:[s.name||'Student',s.cls?clsName(s.cls):'',p.rno?'Receipt '+p.rno:''].filter(Boolean).join(' · '),at:p.at||0})});
+  sals().filter(y=>y.mode==='Cash').forEach(y=>{const x=S.staff[y.stid]||{};r.push({id:y.id,src:'sal',date:y.date,dir:'out',amount:net(y),head:'Salary',note:(x.name||'Staff')+(y.month?' · '+fmtMonth(y.month):''),at:y.at||0})});
+  advs().forEach(a=>{const x=S.staff[a.stid]||{};r.push({id:a.id,src:'adv',date:a.date,dir:'out',amount:+a.amount||0,head:'Salary advance',note:x.name||'',at:a.at||0})});
+  exps().filter(e=>(e.mode||'Cash')==='Cash').forEach(e=>r.push({id:e.id,src:'exp',date:e.date,dir:'out',amount:+e.amount||0,head:e.cat||'Expense',note:[e.to,e.note].filter(Boolean).join(' · '),at:e.at||0}));
+ }
+ const from=setg().cbFrom||'';
+ return r.filter(x=>x.date&&(!from||x.date>=from)).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.at||0)-(b.at||0));
+}
+function cashBook(m){
+ const rows=cashRows();let bal=+setg().cbOpen||0;
+ if(m!=='all')rows.filter(x=>x.date<m+'-01').forEach(x=>bal+=x.dir==='in'?x.amount:-x.amount);
+ const open=bal,days=[];let tin=0,tout=0;
+ rows.filter(x=>inM(x.date,m)).forEach(x=>{let d=days[days.length-1];if(!d||d.date!==x.date){d={date:x.date,open:bal,items:[],tin:0,tout:0};days.push(d)}
+  if(x.dir==='in'){bal+=x.amount;d.tin+=x.amount;tin+=x.amount}else{bal-=x.amount;d.tout+=x.amount;tout+=x.amount}x.bal=bal;d.items.push(x);d.close=bal});
+ return{open,tin,tout,close:bal,days};
+}
+const SRC={pay:'from Fees',sal:'from Staff salary',adv:'from Staff advance',exp:'from Expenses'};
+function rCashbook(){
+ monthSelect($('#cbm'),true);const m=$('#cbm').value,b=cashBook(m),lab=m==='all'?'':' in '+fmtMonth(m);
+ $('#cbAuto').checked=cbAuto();
+ $('#cbfigs').innerHTML=[[sgn(b.open),m==='all'?'Opening balance':'Cash at start of '+fmtMonth(m)],['₹'+money(b.tin),'Cash in'+lab,'paidf'],['₹'+money(b.tout),'Cash out'+lab],[sgn(b.close),'Cash in hand now'.replace(' now',m==='all'||m===ym(new Date())?' now':' at month end'),b.close<0?'alert':'']]
+  .map(([v,t,c])=>'<div class="fig '+(c||'')+'"><b>'+esc(v)+'</b><span>'+esc(t)+'</span></div>').join('');
+ $('#cblist').innerHTML=b.days.length?b.days.slice().reverse().map(d=>'<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0">'+esc(fmtDate(d.date))+'</h3><span class="meta">Opening '+esc(sgn(d.open))+'</span></div><div class="list">'
+  +d.items.map(x=>'<div class="row click" data-act="cbItem" data-id="'+esc(x.src+':'+x.id)+'" tabindex="0"><div class="who"><b>'+esc(x.head)+'</b><span>'+esc([x.note,SRC[x.src]].filter(Boolean).join(' · '))+'</span></div><span class="amt '+(x.dir==='in'?'paid':'due')+'">'+(x.dir==='in'?'+':'−')+'₹'+money(x.amount)+'</span></div>').join('')
+  +'</div><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#e5e5e5)"><span class="meta">In ₹'+money(d.tin)+' · Out ₹'+money(d.tout)+'</span><b>Closing '+esc(sgn(d.close))+'</b></div></div>').join('')
+  :'<div class="empty">No cash entries'+esc(lab)+'. Tap "+ Cash in" or "− Cash out" to add one.</div>';
+}
+function cashForm(dir,id){
+ const x=id?S.cashbook[id]:{date:td(),dir};dir=x.dir==='out'?'out':'in';
+ modal('<h2>'+(id?'Edit entry':dir==='in'?'Cash in':'Cash out')+'</h2><form id="cbf"><div class="two"><div><label for="cb-amt">Amount (₹) *</label><input id="cb-amt" type="number" min="1" inputmode="numeric" required autofocus value="'+esc(x.amount||'')+'"></div><div><label for="cb-date">Date</label><input id="cb-date" type="date" value="'+esc(x.date||td())+'"></div></div>'
+  +(id?'<label for="cb-dir">Type</label><select id="cb-dir">'+opts([['in','Cash in (received)'],['out','Cash out (paid)']],dir)+'</select>':'')
+  +'<label for="cb-head">'+(dir==='in'?'Received for':'Paid for')+'</label><input id="cb-head" list="cb-heads" placeholder="'+(dir==='in'?'e.g. Admission form':'e.g. Stationery')+'" value="'+esc(x.head||'')+'"><datalist id="cb-heads">'+CBHEAD[dir].map(h=>'<option value="'+esc(h)+'">').join('')+'</datalist>'
+  +'<label for="cb-note">'+(dir==='in'?'Received from / note':'Paid to / note')+'</label><input id="cb-note" value="'+esc(x.note||'')+'">'
+  +'<div class="foot">'+(id?'<button type="button" class="ghost danger left" id="cb-del">Delete</button>':'')+'<button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>');
+ $('#cbf').onsubmit=e=>{e.preventDefault();const d=id?$('#cb-dir').value:dir;put('cashbook',id||uid('cb'),{dir:d,amount:+$('#cb-amt').value||0,date:$('#cb-date').value||td(),head:$('#cb-head').value.trim(),note:$('#cb-note').value.trim(),at:x.at||Date.now()});close();toast(id?'Entry updated':(d==='in'?'Cash in saved':'Cash out saved'))};
+ $('#cb-del')&&($('#cb-del').onclick=()=>ask('Delete this entry of ₹'+money(x.amount)+'?',()=>{del('cashbook',id);toast('Entry deleted')}));
+}
+function cbOpenForm(){
+ const st=setg();
+ modal('<h2>Opening balance</h2><p class="meta">The cash you had in hand when you started this cashbook. Entries before the start date are left out.</p><form id="cbo"><div class="two"><div><label for="cbo-amt">Cash in hand (₹)</label><input id="cbo-amt" type="number" inputmode="numeric" value="'+esc(st.cbOpen||0)+'"></div><div><label for="cbo-date">Start date</label><input id="cbo-date" type="date" value="'+esc(st.cbFrom||'')+'"></div></div><div class="foot"><button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>');
+ $('#cbo').onsubmit=e=>{e.preventDefault();saveSettings({cbOpen:+$('#cbo-amt').value||0,cbFrom:$('#cbo-date').value||''});close();toast('Opening balance saved')};
+}
+function cbItem(key){
+ const k=String(key).indexOf(':'),src=key.slice(0,k),id=key.slice(k+1);
+ if(src==='cb')return cashForm('in',id);
+ if(src==='exp')return expenseForm(id);
+ if(src==='pay'){const p=S.payments[id];toast('This came from Fees. Change it on the student\u2019s page.');if(p&&S.students[p.sid])viewStudent(p.sid);return}
+ toast('This came from Staff. Change it there.');S.tab='staff';render();
+}
+function xlCash(){
+ const m=$('#cbm').value||'all',b=cashBook(m),rows=[['Date','In / Out','For','Details','Cash in','Cash out','Balance']];
+ rows.push(['','','Opening balance','','','',b.open]);
+ b.days.forEach(d=>d.items.forEach(x=>rows.push([x.date,x.dir==='in'?'In':'Out',x.head,[x.note,SRC[x.src]].filter(Boolean).join(' · '),x.dir==='in'?x.amount:'',x.dir==='out'?x.amount:'',x.bal])));
+ saveFile('cashbook-'+(m==='all'?'all':m)+'-'+stamp()+'.csv',csv(rows));
+}
 function expenseForm(id){
  const x=id?S.expenses[id]:{date:td(),cat:'Electricity'};
  modal('<h2>'+(id?'Edit expense':'Add expense')+'</h2><form id="exf"><div class="two"><div><label for="ex-amt">Amount (₹) *</label><input id="ex-amt" type="number" min="1" inputmode="numeric" required autofocus value="'+esc(x.amount||'')+'"></div><div><label for="ex-date">Date</label><input id="ex-date" type="date" value="'+esc(x.date||td())+'"></div></div>'
   +'<label for="ex-cat">Type</label><select id="ex-cat">'+opts(EXCAT.map(c=>[c,c]),x.cat)+'</select>'
+  +'<label for="ex-mode">Paid by</label><select id="ex-mode">'+opts([['Cash','Cash'],['UPI','UPI'],['Bank transfer','Bank transfer'],['Cheque','Cheque']],x.mode||'Cash')+'</select>'
   +'<label for="ex-to">Paid to</label><input id="ex-to" placeholder="e.g. Electricity board" value="'+esc(x.to||'')+'">'
   +'<label for="ex-note">Note</label><input id="ex-note" value="'+esc(x.note||'')+'">'
   +'<div class="foot">'+(id?'<button type="button" class="ghost danger left" id="ex-del">Delete</button>':'')+'<button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>');
- $('#exf').onsubmit=e=>{e.preventDefault();put('expenses',id||uid('e'),{amount:+$('#ex-amt').value||0,date:$('#ex-date').value||td(),cat:$('#ex-cat').value,to:$('#ex-to').value.trim(),note:$('#ex-note').value.trim(),at:x.at||Date.now()});close();toast(id?'Expense updated':'Expense added')};
+ $('#exf').onsubmit=e=>{e.preventDefault();put('expenses',id||uid('e'),{amount:+$('#ex-amt').value||0,date:$('#ex-date').value||td(),cat:$('#ex-cat').value,mode:$('#ex-mode').value,to:$('#ex-to').value.trim(),note:$('#ex-note').value.trim(),at:x.at||Date.now()});close();toast(id?'Expense updated':'Expense added')};
  $('#ex-del')&&($('#ex-del').onclick=()=>ask('Delete this expense of ₹'+money(x.amount)+'?',()=>{del('expenses',id);toast('Expense deleted')}));
 }
 function noticeForm(pre){
@@ -874,7 +951,7 @@ const A={
  delSalary:id=>{const y=S.salaries[id],sid=y?.stid;ask('Delete this salary payment of ₹'+money(y&&net(y))+'?',()=>{del('salaries',id);toast('Salary payment deleted');sid&&viewStaff(sid)})},
  promote:promoteForm,
  scls:id=>{S.scls=id;render()},ff:id=>{S.ff=id;render()},fcls:id=>{S.fcls=id;render()},stt:id=>{S.stt=id;render()},stv:id=>{S.stv=id;render()},mark:(id,b)=>mark(id,b.dataset.v),allPresent,
- addExpense:()=>expenseForm(),editExpense:id=>expenseForm(id),notice:()=>noticeForm(),
+ addExpense:()=>expenseForm(),cashIn:()=>cashForm('in'),cashOut:()=>cashForm('out'),cbOpen:cbOpenForm,cbItem:cbItem,xlCash:xlCash,editExpense:id=>expenseForm(id),notice:()=>noticeForm(),
  sview:id=>{S.sview=id;render()},addVan:()=>vanForm(),editVan:id=>vanForm(id),vanNotice:id=>noticeForm('v:'+id),
  advance:id=>advanceForm(id),goSalary:()=>{S.tab='staff';S.stv='salary';render()},
  delAdvance:id=>{const a=S.advances[id],sid=a?.stid;ask('Delete this advance of ₹'+money(a?.amount)+'?',()=>{del('advances',id);toast('Advance deleted');sid&&viewStaff(sid)})},
@@ -910,7 +987,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.row.click'))e.target.click()});
 document.addEventListener('wheel',e=>{const g=e.target.closest('.seg');if(g&&g.scrollWidth>g.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){g.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
-['#sq','#fq','#mq','#mcls','#stq','#stm','#exm','#atd'].forEach(s=>$(s).addEventListener('input',render));
+['#sq','#fq','#mq','#mcls','#stq','#stm','#exm','#cbm','#atd'].forEach(s=>$(s).addEventListener('input',render));
+$('#cbAuto').addEventListener('change',e=>saveSettings({cbAuto:e.target.checked}));
 $('#setForm').addEventListener('input',e=>e.target.dataset.dirty=1);
 $('#restoreFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)restore(f);e.target.value=''});
 $('#setForm').onsubmit=e=>{e.preventDefault();saveSettings({school:$('#set-school').value.trim()||DEF_SET.school,cc:$('#set-cc').value.replace(/\D/g,'')||'91',prefix:$('#set-prefix').value.trim()||'SPS',salfor:$('#set-salfor').value});document.querySelectorAll('#setForm input').forEach(i=>delete i.dataset.dirty);toast('Settings saved')};
