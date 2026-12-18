@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf8e7,#0d1410);--card:light-dark(#ffffff,#151d17);--ink:light-dark(#1b2a1f,#eef4ec);--mute:light-dark(#647060,#a3b0a0);
@@ -402,7 +402,7 @@ const DEF_TPL=[
  {id:'reminder',name:'Fee reminder',kind:'reminder',text:'Dear {parent},\n\nThis is a gentle reminder from {school} that a fee of ₹{pending} is pending for {student} (Class {class}). Kindly pay at the earliest.\n\nTotal fee: ₹{total}\nPaid so far: ₹{paid}\nPending: ₹{pending}\n\nThank you,\n{school}'},
  {id:'final',name:'Final fee notice',kind:'reminder',text:'Dear {parent},\n\nDespite earlier reminders, ₹{pending} is still pending for {student} (Class {class}). Please clear the dues within 7 days or meet the school office.\n\nRegards,\n{school}'},
  {id:'receipt',name:'Fee receipt',kind:'receipt',text:'Dear {parent},\n\nWe have received ₹{amount} towards the fee of {student} (Class {class}) on {date}.\n\nReceipt no: {receipt}\nPayment mode: {mode}\nTotal fee: ₹{total}\nPaid so far: ₹{paid}\nBalance: ₹{pending}\n\nThank you,\n{school}'},
- {id:'birthday',name:'Birthday wish',kind:'birthday',text:'Dear {student},\n\nEveryone at {school} wishes you a very Happy Birthday! 🎂🎉 May this year bring you lots of learning, joy and success.\n\nWith love and blessings,\n{school}'},
+ {id:'birthday',name:'Birthday wish',kind:'birthday',text:'Dear {student},\n\nWarmest birthday wishes from all of us at {school}! 🎂🎉\n\nMay the year ahead bring you good health, happiness and success in everything you learn and do. Keep shining and keep making us proud.\n\nWith love and blessings,\nPrincipal, Teachers and Staff\n{school}'},
  {id:'festival',name:'Festival wish',kind:'festival',text:'Dear {parent} and {student},\n\n{school} wishes you and your family a very Happy {festival}! ✨ May this festival bring happiness, health and prosperity to your home.\n\nWarm wishes,\n{school}'},
  {id:'ptm',name:'Parent-teacher meeting',kind:'general',text:'Dear {parent},\n\nA parent-teacher meeting for Class {class} will be held on ____ at ____. Please attend to discuss the progress of {student}.\n\nThank you,\n{school}'},
  {id:'holiday',name:'School holiday',kind:'general',text:'Dear {parent},\n\n{school} will remain closed on ____ on account of ____. Classes will resume on ____.\n\nThank you,\n{school}'}
@@ -558,7 +558,7 @@ function rToday(){
  $('#figs').innerHTML=[[all.length,'Students'],['₹'+money(month),'Collected this month'],['₹'+money(col),'Collected in total'],['₹'+money(pen),nd+' students with fee pending',pen>0?'alert':'']]
   .map(([b,s,c])=>'<div class="fig '+(c||'')+'"><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
  const bt=tplOf('birthday'),bd=all.filter(s=>isBday(s,day));
- $('#bdToday').innerHTML=bd.length?bd.map(s=>{const done=sentOn(s.id,'birthday',day);return '<div class="row"><div class="who"><b>'+esc(s.name)+'</b><span>'+esc(clsName(s.cls))+' · turns '+esc(ageOn(s.dob,day))+'</span></div>'+waBtn(s,fill(bt.text,s),'birthday',bt.id,'',done?'Wished ✓':'Send wish',done?'done':'')+'</div>'}).join('')
+ $('#bdToday').innerHTML=bd.length?bd.map(s=>{const done=sentOn(s.id,'birthday',day);return '<div class="row"><div class="who"><b>'+esc(s.name)+'</b><span>'+esc(clsName(s.cls))+' · turns '+esc(ageOn(s.dob,day))+'</span></div>'+(s.phone?'<button class="wa'+(done?' done':'')+'" data-act="bdCard" data-id="'+esc(s.id)+'">'+(done?'Wished ✓':'Send wish')+'</button>':'<span class="tag">No phone number</span>')+'</div>'}).join('')
   :'<div class="empty">No birthdays today.</div>';
  const up=[];for(let i=1;i<=7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const k=ymd(d);all.filter(s=>isBday(s,k)).forEach(s=>up.push(s.name+' ('+fmtDate(k).split(' ').slice(0,2).join(' ')+')'))}
  $('#bdNext').textContent=up.length?'Coming up this week: '+up.join(', '):'';
@@ -998,6 +998,64 @@ async function restore(file){
 }
 
 /* ---------- actions ---------- */
+/* Birthday card picture */
+function seedRnd(str){let h=2166136261;for(const ch of String(str))h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+async function bdCardBlob(s){
+ const st=setg(),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),R=seedRnd(s.id+s.name);
+ const SANS='"Plus Jakarta Sans",Inter,"Segoe UI",Roboto,Arial,sans-serif',SERIF='"Playfair Display",Georgia,"Times New Roman",serif',SCRIPT='"Great Vibes","Brush Script MT",cursive';
+ try{await Promise.all(['700 italic 60px "Playfair Display"','600 60px "Playfair Display"','120px "Great Vibes"','700 40px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0f4a26');bg.addColorStop(.55,'#1e6337');bg.addColorStop(1,'#123d22');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const glow=(x,y,r,col)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,H)};
+ glow(W/2,560,620,'rgba(245,179,1,.28)');glow(120,120,380,'rgba(255,255,255,.08)');glow(W-80,H-120,420,'rgba(245,179,1,.14)');
+ const CON=['#f5b301','#ffd95e','#ffffff','#9fe0b4','#ff8a65'];
+ for(let i=0;i<140;i++){const x=R()*W,y=R()*H;if((y>215&&y<960&&x>220&&x<W-220)||(y>970&&y<1245&&x>340&&x<W-340)||y>H-110)continue;g.save();g.translate(x,y);g.rotate(R()*6.3);g.globalAlpha=.55+R()*.45;g.fillStyle=CON[Math.floor(R()*CON.length)];
+  const k=R();if(k<.45)g.fillRect(-9,-4,18,8);else if(k<.8){g.beginPath();g.arc(0,0,4+R()*5,0,7);g.fill()}else{g.beginPath();for(let j=0;j<5;j++){const a=j*1.2566-1.5708,b=a+.6283;g.lineTo(Math.cos(a)*11,Math.sin(a)*11);g.lineTo(Math.cos(b)*4.5,Math.sin(b)*4.5)}g.closePath();g.fill()}g.restore()}
+ const balloon=(x,y,r,col,tilt)=>{g.save();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2.5;g.beginPath();g.moveTo(x,y+r*1.2);g.bezierCurveTo(x+25,y+r*1.9,x-25,y+r*2.5,x+tilt*10,y+r*3.3);g.stroke();
+  const q=g.createRadialGradient(x-r*.35,y-r*.45,r*.1,x,y,r*1.3);q.addColorStop(0,'#fff');q.addColorStop(.18,col);q.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=col;g.beginPath();g.ellipse(x,y,r,r*1.2,tilt*.08,0,7);g.fill();g.fillStyle=q;g.globalAlpha=.55;g.fill();g.globalAlpha=1;
+  g.fillStyle=col;g.beginPath();g.moveTo(x-10,y+r*1.2+12);g.lineTo(x+10,y+r*1.2+12);g.lineTo(x,y+r*1.2-2);g.fill();g.restore()};
+ balloon(120,300,78,'#f5b301',-1);balloon(235,210,62,'#ff8a65',1);balloon(150,520,52,'#9fe0b4',1);balloon(W-130,290,80,'#f5b301',1);balloon(W-245,200,60,'#ffffff',-1);balloon(W-150,510,54,'#ff8a65',-1);
+ // header
+ try{const im=new Image();im.src=logoOf(st);await im.decode();g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=18;g.beginPath();g.arc(W/2,128,78,0,7);g.fillStyle='#fff';g.fill();g.restore();g.drawImage(im,W/2-72,56,144,144)}catch(e){}
+ g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#fff';g.font='700 34px '+SANS;g.fillText(String(st.school||'Sahaj Public School').toUpperCase(),W/2,262);
+ g.strokeStyle='rgba(245,179,1,.9)';g.lineWidth=2;g.beginPath();g.moveTo(W/2-160,288);g.lineTo(W/2-20,288);g.moveTo(W/2+20,288);g.lineTo(W/2+160,288);g.stroke();g.fillStyle='#f5b301';g.beginPath();g.arc(W/2,288,6,0,7);g.fill();
+ // title
+ g.fillStyle='#fff';g.font='600 64px '+SERIF;g.fillText('Happy',W/2,420);
+ const gold=g.createLinearGradient(0,440,0,600);gold.addColorStop(0,'#ffe58a');gold.addColorStop(.5,'#f5b301');gold.addColorStop(1,'#d18f00');
+ g.save();g.shadowColor='rgba(0,0,0,.3)';g.shadowBlur=14;g.shadowOffsetY=4;g.fillStyle=gold;g.font='170px '+SCRIPT;g.fillText('Birthday',W/2,580);g.restore();
+ // name
+ const nm=String(s.name||'').trim();let fs=96;g.font='700 '+fs+'px '+SERIF;while(g.measureText(nm).width>W-280&&fs>48){fs-=4;g.font='700 '+fs+'px '+SERIF}
+ g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=12;g.fillStyle='#fff';g.fillText(nm,W/2,720);g.restore();
+ const sub=[s.cls?clsName(s.cls):'',s.dob?'Turns '+ageOn(s.dob,td())+' today':''].filter(Boolean).join('  •  ');
+ if(sub){g.font='600 34px '+SANS;const tw=g.measureText(sub).width+70;g.fillStyle='rgba(245,179,1,.18)';g.strokeStyle='rgba(245,179,1,.8)';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(W/2-tw/2,760,tw,64,32):g.rect(W/2-tw/2,760,tw,64);g.fill();g.stroke();g.fillStyle='#ffe9a6';g.fillText(sub,W/2,804)}
+ g.font='italic 500 38px '+SERIF;g.fillStyle='rgba(255,255,255,.92)';g.fillText('May your year be filled with learning,',W/2,880);g.fillText('laughter and success.',W/2,928);
+ // cake
+ const cx=W/2,cy=1172;g.fillStyle='#fff6dc';g.beginPath();g.roundRect?g.roundRect(cx-130,cy-40,260,100,14):g.rect(cx-130,cy-40,260,100);g.fill();
+ g.fillStyle='#f5b301';g.beginPath();g.roundRect?g.roundRect(cx-95,cy-110,190,76,12):g.rect(cx-95,cy-110,190,76);g.fill();
+ g.fillStyle='#ff8a65';for(let i=0;i<5;i++){g.beginPath();g.arc(cx-104+i*52,cy-40,26,0,Math.PI);g.fill()}
+ g.fillStyle='#fff';for(let i=0;i<4;i++){g.beginPath();g.arc(cx-72+i*48,cy-110,18,0,Math.PI);g.fill()}
+ g.fillStyle='rgba(255,255,255,.25)';g.fillRect(cx-170,cy+60,340,10);
+ [-50,0,50].forEach(dx=>{g.fillStyle='#ffffff';g.fillRect(cx+dx-6,cy-150,12,42);const fl=g.createRadialGradient(cx+dx,cy-166,2,cx+dx,cy-166,22);fl.addColorStop(0,'#fff8c4');fl.addColorStop(.5,'#ffb300');fl.addColorStop(1,'rgba(255,120,0,0)');g.fillStyle=fl;g.beginPath();g.ellipse(cx+dx,cy-166,12,22,0,0,7);g.fill()});
+ // footer
+ g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,H-96,W,96);g.fillStyle='#f5b301';g.fillRect(0,H-96,W,5);
+ g.font='600 30px '+SANS;g.fillStyle='#fff';g.fillText('With love and blessings from Principal, Teachers and Staff',W/2,H-38);
+ const b=await new Promise(r=>c.toBlob(r,'image/png'));return {blob:b,url:c.toDataURL('image/jpeg',.85),name:'Happy Birthday '+String(s.name).replace(/[^\w ]+/g,'').trim()+'.png'};
+}
+async function bdCard(sid){
+ const s=S.students[sid];if(!s)return;const bt=tplOf('birthday'),text=fill(bt.text,s);toast('Making the birthday card…');
+ const r=await bdCardBlob(s),file=new File([r.blob],r.name,{type:'image/png'}),phone=matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]});
+ modal('<h2>Birthday card for '+esc(s.name)+'</h2><img src="'+r.url+'" alt="Birthday card for '+esc(s.name)+'" style="width:100%;max-width:360px;display:block;margin:6px auto 12px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18)">'
+  +'<label for="bdtxt">Message</label><textarea id="bdtxt" rows="7">'+esc(text)+'</textarea>'
+  +(phone?'<p class="meta">Tap the green button, choose WhatsApp, then the parent\'s chat. The card and the message go together.</p>'
+   :'<p class="meta">On a computer: 1. Copy the card. 2. Open the WhatsApp chat (message is filled in). 3. Press Ctrl+V to add the card, then Send.</p>')
+  +'<div class="foot"><button data-act="close">Close</button>'+(phone?'<button class="wa" id="bdShare">Send card on WhatsApp</button>':'<button id="bdCopy">1. Copy card</button><button id="bdSave">Save card</button>'+(s.phone?'<a class="btn wa" id="bdWa" target="_blank" rel="noopener" href="'+esc(waLink(s.phone,text))+'">2. Open WhatsApp chat</a>':'<span class="tag">No phone number</span>'))+'</div>');
+ const ta=$('#bdtxt'),wa=$('#bdWa');if(wa)ta.oninput=()=>wa.href=waLink(s.phone,ta.value);
+ const done=()=>{logSent(s.id,'birthday',bt.id,'');toast('Marked as wished')};
+ if(phone)$('#bdShare').onclick=async()=>{try{await navigator.share({files:[file],text:ta.value});done();close()}catch(e){if(!e||e.name!=='AbortError')toast('Could not open sharing. Try Save card.')}};
+ if(wa)wa.addEventListener('click',done);
+ const cb=$('#bdCopy');if(cb)cb.onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':r.blob})]);toast('Card copied. Now open the chat and press Ctrl+V.')}catch(e){toast('Copy is not allowed here. Use Save card, then attach it.')}};
+ const sv=$('#bdSave');if(sv)sv.onclick=()=>saveCard(r);
+}
+function saveCard(r){const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Saved '+r.name)}
 /* PDF fee receipts */
 function inWords(n){n=Math.round(+n||0);if(!n)return 'Zero';const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
  const two=x=>x<20?a[x]:t[Math.floor(x/10)]+(x%10?' '+a[x%10]:''),three=x=>(x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
@@ -1044,7 +1102,7 @@ async function receiptPdf(pid){
  const r=await receiptBlob(pid);if(!r)return;const file=new File([r.blob],r.name,{type:'application/pdf'});
  if(navigator.canShare&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:r.name});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Saved '+r.name+'. Attach it in WhatsApp.')}
-const A={rcptPdf:id=>receiptPdf(id),
+const A={bdCard:id=>bdCard(id),rcptPdf:id=>receiptPdf(id),
  addStaff:()=>staffForm(),editStaff:id=>staffForm(id),viewStaff,paySalary:id=>salaryForm(id),slip,
  delStaff:id=>{const x=S.staff[id];ask('Delete '+x.name+' and their salary records?',()=>{salsOf(id).forEach(y=>del('salaries',y.id));del('staff',id);toast('Staff deleted')})},
  delSalary:id=>{const y=S.salaries[id],sid=y?.stid;ask('Delete this salary payment of ₹'+money(y&&net(y))+'?',()=>{del('salaries',id);toast('Salary payment deleted');sid&&viewStaff(sid)})},
