@@ -1,5 +1,5 @@
 // Keeps the app opening quickly and offline. Always tries the newest version first.
-const CACHE = 'sahaj-v2';
+const CACHE = 'sahaj-v3';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'lib/firebase-app-compat.js', 'lib/firebase-auth-compat.js', 'lib/firebase-firestore-compat.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });

@@ -167,7 +167,31 @@ section[hidden]{display:none}
 #gate .glinks{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
 #gate .glinks button{background:none;border:0;padding:0;min-height:36px;color:var(--brandInk);font-weight:600}
 #gate .gmsg{font-size:14px;margin-top:12px;color:var(--mute)}#gate .gmsg.err{color:var(--bad)}
-@media(prefers-reduced-motion:no-preference){@media(max-width:899px){.sheet{animation:up .22s ease-out}}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes up{from{transform:translateY(30px);opacity:.6}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,14px)}}
+main>section.enter{animation:fade .25s ease-out}
+.enter .bar,.enter .figs>*,.enter .grid>*,.enter>.card,.enter>p,.enter .seg,.enter .list>*,.enter #cblist>.card{animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.enter .figs>:nth-child(2),.enter .grid>:nth-child(2),.enter .list>:nth-child(2),.enter #cblist>:nth-child(2){animation-delay:.04s}
+.enter .figs>:nth-child(3),.enter .grid>:nth-child(3),.enter .list>:nth-child(3),.enter #cblist>:nth-child(3){animation-delay:.08s}
+.enter .figs>:nth-child(4),.enter .grid>:nth-child(4),.enter .list>:nth-child(4),.enter #cblist>:nth-child(4){animation-delay:.12s}
+.enter .list>:nth-child(5){animation-delay:.16s}.enter .list>:nth-child(6){animation-delay:.2s}.enter .list>:nth-child(7){animation-delay:.24s}.enter .list>:nth-child(n+8){animation-delay:.28s}.enter .list>:nth-child(n+13){animation:none}
+#modal:not([hidden]){animation:fade .18s ease-out}
+.sheet{animation:pop .22s cubic-bezier(.2,.7,.3,1)}
+@media(max-width:899px){.sheet{animation:up .24s cubic-bezier(.2,.7,.3,1)}}
+#toast:not([hidden]){animation:toastIn .25s cubic-bezier(.2,.7,.3,1)}
+button,.btn,.row.click,.fig,.card{transition:transform .12s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease,opacity .18s ease}
+button:active:not(:disabled),.btn:active{transform:scale(.96)}
+.row.click:hover{transform:translateY(-1px)}
+.row.click:active{transform:scale(.99)}
+nav button svg{transition:transform .2s ease}
+nav button[aria-selected=true] svg{transform:scale(1.12)}
+.fig:hover{transform:translateY(-2px)}
+}
+
 </style>
 </head>
 <body>
@@ -491,10 +515,13 @@ const opts=(arr,sel)=>arr.map(([v,l])=>'<option value="'+esc(v)+'"'+(String(v)==
 function classSelect(el,first,old){const v=el.value;el.innerHTML=opts([['',first],...classes().map(c=>[c,clsName(c)]),...(old&&allStuds().some(s=>s.cls==='Passed out')?[['Passed out','Passed out']]:[])],v)}
 
 /* ---------- render ---------- */
+let lastTab='',enterT=0;
+function countUp(el){const t=el.textContent,m=t.match(/^([^\d]*)([\d,]+)(.*)$/);if(!m)return;const n=+m[2].replace(/,/g,'');if(!n||n<10)return;const t0=performance.now(),d=500,f=now=>{const k=Math.min(1,(now-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=m[1]+money(v)+m[3];if(k<1&&el.isConnected&&el.dataset.cu===t)requestAnimationFrame(f)};el.dataset.cu=t;requestAnimationFrame(f)}
 function render(){
  const st=setg();$('#schoolName').textContent=st.school;$('#schoolName2').textContent=st.school;
  document.querySelectorAll('nav button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));const mb=$('nav .more');mb&&mb.setAttribute('aria-selected',['staff','expenses','cashbook','settings'].includes(S.tab));
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+S.tab);
+ const entering=S.tab!==lastTab;lastTab=S.tab;const sec=$('#v-'+S.tab);if(entering&&sec&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.querySelectorAll('main>section.enter').forEach(x=>x.classList.remove('enter'));void sec.offsetWidth;sec.classList.add('enter');clearTimeout(enterT);enterT=setTimeout(()=>sec.classList.remove('enter'),900);requestAnimationFrame(()=>sec.querySelectorAll('.fig b').forEach(countUp))}
  const _r=({today:rToday,students:rStudents,fees:rFees,staff:rStaff,expenses:rExpenses,cashbook:rCashbook,messages:rMessages,settings:rSettings})[S.tab];_r();avatars();
 }
 function rToday(){
