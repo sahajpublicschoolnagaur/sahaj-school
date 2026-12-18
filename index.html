@@ -667,7 +667,7 @@ function viewStudent(id){
   +'<div class="figs" style="margin:14px 0 8px"><div class="fig"><b>₹'+money(f.total)+'</b><span>Total fee</span></div><div class="fig"><b class="paid">₹'+money(f.paid)+'</b><span>Paid</span></div><div class="fig '+(f.pending?'alert':'')+'"><b>₹'+money(f.pending)+'</b><span>'+(f.pending?'Pending':'Nothing pending')+'</span></div></div>'
   +'<div class="prog" style="max-width:none;margin-bottom:14px" aria-hidden="true"><i style="width:'+(f.total?Math.min(100,f.paid/f.total*100):0)+'%"></i></div>'
   +'<div class="chips"><button class="wa" data-act="openSend" data-id="'+esc(id)+'">Send a message</button><button data-act="addPayment" data-id="'+esc(id)+'">Record payment</button><button data-act="editStudent" data-id="'+esc(id)+'">Edit</button></div>'
-  +'<p class="step">Payments</p><div class="list">'+(ps.length?ps.map(p=>'<div class="row"><div class="who"><b>₹'+money(p.amount)+'</b><span>'+esc(fmtDate(p.date))+' · '+esc(p.mode||'')+' · '+esc(p.rno||'')+'</span></div>'+waBtn(s,fill(rt.text,s,p),'receipt',rt.id,p.id,'Send receipt','sm')+'<button class="sm ghost danger" data-act="delPayment" data-id="'+esc(p.id)+'">Delete</button></div>').join(''):'<div class="empty">No payments yet.</div>')+'</div>'
+  +'<p class="step">Payments</p><div class="list">'+(ps.length?ps.map(p=>'<div class="row"><div class="who"><b>₹'+money(p.amount)+'</b><span>'+esc(fmtDate(p.date))+' · '+esc(p.mode||'')+' · '+esc(p.rno||'')+'</span></div>'+waBtn(s,fill(rt.text,s,p),'receipt',rt.id,p.id,'Send receipt','sm')+'<button class="sm" data-act="rcptPdf" data-id="'+esc(p.id)+'">PDF</button><button class="sm ghost danger" data-act="delPayment" data-id="'+esc(p.id)+'">Delete</button></div>').join(''):'<div class="empty">No payments yet.</div>')+'</div>'
   +'<div class="foot"><button data-act="close">Close</button></div>');
 }
 function paymentForm(sid){
@@ -682,7 +682,7 @@ function paymentForm(sid){
  $('#pf').onsubmit=async e=>{e.preventDefault();const s=S.students[$('#p-sid').value],amt=+$('#p-amt').value;if(!s||!(amt>0))return;
   const id=uid('p'),p={sid:s.id,amount:amt,date:$('#p-date').value||td(),mode:$('#p-mode').value,note:$('#p-note').value.trim(),rno:nextReceipt(),at:Date.now()};
   await put('payments',id,p);const rt=tplOf('receipt'),text=fill(rt.text,s,{...p,id});
-  modal('<h2>Payment saved</h2><p>₹'+money(amt)+' from '+esc(s.name)+'. Receipt '+esc(p.rno)+'.</p><label for="rcpt">Receipt message</label><textarea id="rcpt">'+esc(text)+'</textarea><div class="foot"><button data-act="close">Done</button>'+waBtn(s,text,'receipt',rt.id,id,'Send receipt on WhatsApp')+'</div>');
+  modal('<h2>Payment saved</h2><p>₹'+money(amt)+' from '+esc(s.name)+'. Receipt '+esc(p.rno)+'.</p><label for="rcpt">Receipt message</label><textarea id="rcpt">'+esc(text)+'</textarea><div class="foot"><button data-act="close">Done</button>'+'<button data-act="rcptPdf" data-id="'+esc(id)+'">PDF receipt</button>'+waBtn(s,text,'receipt',rt.id,id,'Send receipt on WhatsApp')+'</div>');
   bindLive(s);};
 }
 function bindLive(s){const ta=M.querySelector('textarea'),a=M.querySelector('a.wa');if(ta&&a&&s.phone)ta.oninput=()=>a.href=waLink(s.phone,ta.value)}
@@ -998,7 +998,53 @@ async function restore(file){
 }
 
 /* ---------- actions ---------- */
-const A={
+/* PDF fee receipts */
+function inWords(n){n=Math.round(+n||0);if(!n)return 'Zero';const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ const two=x=>x<20?a[x]:t[Math.floor(x/10)]+(x%10?' '+a[x%10]:''),three=x=>(x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
+ const p=[];const cr=Math.floor(n/1e7);n%=1e7;const lk=Math.floor(n/1e5);n%=1e5;const th=Math.floor(n/1e3);n%=1e3;
+ if(cr)p.push(three(cr)+' Crore');if(lk)p.push(two(lk)+' Lakh');if(th)p.push(two(th)+' Thousand');if(n)p.push(three(n));return p.join(' ')}
+function jpegPdf(jpg,w,h,pw,ph){
+ const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+ const obj=(n,body,stream)=>{offs[n]=len;add(n+' 0 obj\n'+body);if(stream){add('\nstream\n');add(stream);add('\nendstream')}add('\nendobj\n')};
+ const cs='q '+pw+' 0 0 '+ph+' 0 0 cm /Im0 Do Q';
+ add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+ obj(4,'<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>',jpg);
+ obj(5,'<< /Length '+cs.length+' >>',enc.encode(cs));
+ const x=len;let s='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)s+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ add(s+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF');
+ return new Blob(parts,{type:'application/pdf'})}
+async function receiptBlob(pid){
+ const p=S.payments[pid];if(!p)return null;const s=S.students[p.sid]||{name:'Student'},st=setg(),f=s.id?fin(s):{total:0,paid:0,pending:0};
+ const W=1240,H=1754,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const F='"Plus Jakarta Sans","Segoe UI",Roboto,"Noto Sans",Arial,sans-serif',G='#1e6337',Y='#f5b301',INK='#1d2a20',MUT='#5f6b62';
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ g.fillStyle=G;g.fillRect(0,0,W,250);g.fillStyle=Y;g.fillRect(0,250,W,12);
+ try{const im=new Image();im.src=logoOf(st);await im.decode();g.save();g.beginPath();g.arc(150,125,95,0,7);g.fillStyle='#fff';g.fill();g.restore();g.drawImage(im,60,35,180,180)}catch(e){}
+ g.fillStyle='#fff';g.font='700 60px '+F;g.textBaseline='alphabetic';g.fillText(String(st.school||'Sahaj Public School'),280,120);
+ g.font='500 34px '+F;g.fillStyle='#ffe9a6';g.fillText('Fee receipt',280,180);
+ const row=(y,k,v,b)=>{g.font='500 32px '+F;g.fillStyle=MUT;g.fillText(k,90,y);g.font=(b?'700 ':'600 ')+'34px '+F;g.fillStyle=INK;const t=String(v||'–');g.fillText(t.length>40?t.slice(0,39)+'…':t,460,y);g.strokeStyle='#e8eadf';g.lineWidth=2;g.beginPath();g.moveTo(90,y+26);g.lineTo(W-90,y+26);g.stroke()};
+ let y=360;
+ g.font='600 30px '+F;g.fillStyle=MUT;g.fillText('Receipt no.',90,y);g.textAlign='right';g.fillText('Date',W-90,y);g.textAlign='left';
+ y+=50;g.font='700 42px '+F;g.fillStyle=INK;g.fillText(String(p.rno||'–'),90,y);g.textAlign='right';g.fillText(fmtDate(p.date),W-90,y);g.textAlign='left';
+ y+=100;[['Student',s.name,1],['Class',s.cls?clsName(s.cls):''],['Parent',s.parent],['Phone',s.phone],['Payment mode',p.mode],['For',p.note]].forEach(r=>{if(r[0]==='For'&&!r[1])return;row(y,r[0],r[1],r[2]);y+=70});
+ y+=30;g.fillStyle='#eef6ec';g.beginPath();g.roundRect?g.roundRect(90,y,W-180,190,24):g.rect(90,y,W-180,190);g.fill();g.fillStyle=Y;g.fillRect(90,y+24,10,142);
+ g.font='600 32px '+F;g.fillStyle=G;g.fillText('Amount received',140,y+62);g.font='800 76px '+F;g.fillStyle=G;g.fillText('Rs. '+money(p.amount),140,y+148);
+ y+=240;g.font='italic 500 30px '+F;g.fillStyle=MUT;const wd='Rupees '+inWords(p.amount)+' only';g.fillText(wd.length>70?wd.slice(0,69)+'…':wd,90,y);
+ y+=90;g.font='700 34px '+F;g.fillStyle=INK;g.fillText('Fee summary (as on '+fmtDate(td())+')',90,y);y+=70;
+ row(y,'Total fee','Rs. '+money(f.total));y+=70;row(y,'Paid so far','Rs. '+money(f.paid));y+=70;row(y,'Pending','Rs. '+money(f.pending),1);
+ y=H-160;g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(W-470,y);g.lineTo(W-90,y);g.stroke();g.font='500 28px '+F;g.fillStyle=MUT;g.textAlign='right';g.fillText('Authorised signatory',W-90,y+38);g.textAlign='left';
+ g.fillStyle=G;g.fillRect(0,H-90,W,90);g.fillStyle='#fff';g.font='500 26px '+F;g.textAlign='center';g.fillText('Thank you. This is a computer-generated receipt from '+(st.school||'Sahaj Public School')+'.',W/2,H-36);g.textAlign='left';
+ const jb=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const jpg=new Uint8Array(await jb.arrayBuffer());
+ return {blob:jpegPdf(jpg,W,H,420,595),name:'Receipt '+String(p.rno||'').replace(/[^\w-]+/g,'-')+' '+String(s.name).replace(/[^\w ]+/g,'').trim()+'.pdf'};
+}
+async function receiptPdf(pid){
+ const r=await receiptBlob(pid);if(!r)return;const file=new File([r.blob],r.name,{type:'application/pdf'});
+ if(navigator.canShare&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:r.name});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Saved '+r.name+'. Attach it in WhatsApp.')}
+const A={rcptPdf:id=>receiptPdf(id),
  addStaff:()=>staffForm(),editStaff:id=>staffForm(id),viewStaff,paySalary:id=>salaryForm(id),slip,
  delStaff:id=>{const x=S.staff[id];ask('Delete '+x.name+' and their salary records?',()=>{salsOf(id).forEach(y=>del('salaries',y.id));del('staff',id);toast('Staff deleted')})},
  delSalary:id=>{const y=S.salaries[id],sid=y?.stid;ask('Delete this salary payment of ₹'+money(y&&net(y))+'?',()=>{del('salaries',id);toast('Salary payment deleted');sid&&viewStaff(sid)})},
