@@ -192,11 +192,16 @@ nav button[aria-selected=true] svg{transform:scale(1.12)}
 .fig:hover{transform:translateY(-2px)}
 }
 
+.logoimg{object-fit:contain;background:#fff;border-radius:10px;padding:2px;flex:none}
+.logobox{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.logobox .prev{width:64px;height:64px;border-radius:14px;border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;background:#fff;flex:none}
+.logobox .prev img{width:100%;height:100%;object-fit:contain}
+.sliplogo{width:56px;height:56px;object-fit:contain;display:block;margin:0 auto 6px}
 </style>
 </head>
 <body>
 <aside id="side">
- <div class="brandrow"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#7a1f2b"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName">Sahaj Public School</b><small>School office</small></div></div>
+ <div class="brandrow"><svg class="logo" width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#7a1f2b"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName">Sahaj Public School</b><small>School office</small></div></div>
  <nav aria-label="Sections" role="tablist">
   <button data-tab="today" role="tab"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
   <button data-tab="students" role="tab"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.6c2 .6 3.2 2.4 3.5 5.4"/></svg>Students</button>
@@ -211,7 +216,7 @@ nav button[aria-selected=true] svg{transform:scale(1.12)}
  <div class="foot2"><span id="status">Connecting…</span></div>
 </aside>
 <div id="app">
-<div id="mtop"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#7a1f2b"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName2">Sahaj Public School</b><small>School office</small></div><span id="status2"></span></div>
+<div id="mtop"><svg class="logo" width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#7a1f2b"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName2">Sahaj Public School</b><small>School office</small></div><span id="status2"></span></div>
 <main>
 <section id="v-today">
  <div class="bar"><h2 id="todayTitle">Today</h2></div>
@@ -313,6 +318,7 @@ nav button[aria-selected=true] svg{transform:scale(1.12)}
  <div class="grid">
   <form class="card" id="setForm">
    <h3>School details</h3>
+   <div class="logobox"><div class="prev" id="logoPrev"></div><div><b style="display:block">School logo</b><span class="meta" style="display:block;margin:2px 0 8px">Shows in the app, on the login screen and on salary slips.</span><div class="chips"><label class="btn sm" for="logoFile" style="cursor:pointer">Upload logo</label><button type="button" class="sm ghost" data-act="logoDel" id="logoDel">Remove</button></div><input type="file" id="logoFile" accept="image/*" hidden></div></div>
    <label for="set-school">School name (used in messages)</label><input id="set-school">
    <div class="two">
     <div><label for="set-cc">Country code for phone numbers</label><input id="set-cc" inputmode="numeric"></div>
@@ -356,7 +362,7 @@ nav button[aria-selected=true] svg{transform:scale(1.12)}
 </div>
 <div id="modal" hidden></div>
 <div id="gate"><div class="gcard">
- <svg width="52" height="52" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#7a1f2b"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg>
+ <svg class="logo" width="52" height="52" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#7a1f2b"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg>
  <h1 id="gTitle">Sahaj Public School</h1><p class="meta" id="gSub" style="margin:0">Loading…</p>
  <form id="gForm" hidden>
   <label for="gEmail">Email</label><input id="gEmail" type="email" autocomplete="username" required>
@@ -515,10 +521,20 @@ const opts=(arr,sel)=>arr.map(([v,l])=>'<option value="'+esc(v)+'"'+(String(v)==
 function classSelect(el,first,old){const v=el.value;el.innerHTML=opts([['',first],...classes().map(c=>[c,clsName(c)]),...(old&&allStuds().some(s=>s.cls==='Passed out')?[['Passed out','Passed out']]:[])],v)}
 
 /* ---------- render ---------- */
+let _logo=null;
+function applyLogo(L){
+ if(L===_logo&&document.querySelectorAll('svg.logo').length===document.querySelectorAll('.logoimg').length)return;_logo=L;
+ document.querySelectorAll('svg.logo').forEach(svg=>{let im=svg.nextElementSibling;if(!im||!im.classList||!im.classList.contains('logoimg')){im=document.createElement('img');im.className='logoimg';im.alt='';const w=svg.getAttribute('width');im.width=w;im.height=w;im.style.width=im.style.height=w+'px';svg.after(im)}
+  if(L){if(im.getAttribute('src')!==L)im.src=L;im.hidden=false;svg.style.display='none'}else{im.hidden=true;im.removeAttribute('src');svg.style.display=''}});
+ let fl=document.querySelector('link[rel=icon]');if(L){if(!fl){fl=document.createElement('link');fl.rel='icon';document.head.appendChild(fl)}if(fl.href!==L)fl.href=L}
+ try{L?localStorage.setItem('sps-logo',L):localStorage.removeItem('sps-logo')}catch(e){}
+}
+function readLogo(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const img=new Image();img.onerror=()=>no(new Error('bad'));img.onload=()=>{const make=max=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);let d=c.toDataURL('image/webp',.9);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/png');return d};let d=make(256);if(d.length>150000)d=make(160);if(d.length>150000)d=make(112);ok(d)};img.src=r.result};r.readAsDataURL(file)})}
+async function uploadLogo(f){if(!f)return;if(!/^image\//.test(f.type)){toast('Please choose a picture file.');return}try{const d=await readLogo(f);await saveSettings({logo:d});toast('Logo saved')}catch(e){toast('Could not read that picture. Try a PNG or JPG.')}}
 let lastTab='',enterT=0;
 function countUp(el){const t=el.textContent,m=t.match(/^([^\d]*)([\d,]+)(.*)$/);if(!m)return;const n=+m[2].replace(/,/g,'');if(!n||n<10)return;const t0=performance.now(),d=500,f=now=>{const k=Math.min(1,(now-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=m[1]+money(v)+m[3];if(k<1&&el.isConnected&&el.dataset.cu===t)requestAnimationFrame(f)};el.dataset.cu=t;requestAnimationFrame(f)}
 function render(){
- const st=setg();$('#schoolName').textContent=st.school;$('#schoolName2').textContent=st.school;
+ const st=setg();applyLogo(st.logo||'');$('#schoolName').textContent=st.school;$('#schoolName2').textContent=st.school;
  document.querySelectorAll('nav button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));const mb=$('nav .more');mb&&mb.setAttribute('aria-selected',['staff','expenses','cashbook','settings'].includes(S.tab));
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+S.tab);
  const entering=S.tab!==lastTab;lastTab=S.tab;const sec=$('#v-'+S.tab);if(entering&&sec&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.querySelectorAll('main>section.enter').forEach(x=>x.classList.remove('enter'));void sec.offsetWidth;sec.classList.add('enter');clearTimeout(enterT);enterT=setTimeout(()=>sec.classList.remove('enter'),900);requestAnimationFrame(()=>sec.querySelectorAll('.fig b').forEach(countUp))}
@@ -608,6 +624,7 @@ function rMessages(){
 }
 function rSettings(){
  const st=setg();
+ $('#logoPrev').innerHTML=st.logo?'<img src="'+esc(st.logo)+'" alt="School logo">':'<span class="meta">No logo</span>';$('#logoDel').hidden=!st.logo;
  [['set-school','school'],['set-cc','cc'],['set-prefix','prefix'],['set-salfor','salfor']].forEach(([i,k])=>{const e=$('#'+i);if(document.activeElement!==e&&!e.dataset.dirty)e.value=st[k]||''});
  $('#accInfo').textContent=ME?'Signed in as '+ME+(ME===OWNER?' (owner)':' (admin)'):'';$('#adminBox').hidden=ME!==OWNER;
  $('#adminList').innerHTML=(S.admins||[]).length?(S.admins||[]).map(a=>'<div class="row"><div class="who"><b>'+esc(a.id)+'</b><span>Added '+esc(fmtDate(a.date))+'</span></div><button class="sm ghost danger" data-act="delAdmin" data-id="'+esc(a.id)+'">Remove</button></div>').join(''):'<div class="empty">Only you (the owner) can open the app right now.</div>';
@@ -815,7 +832,7 @@ function salaryForm(stid){
 function slipText(y,x){const st=setg();return '*'+st.school+'*\nSalary slip for '+fmtMonth(y.month)+'\n\nName: '+x.name+(x.role?'\nRole: '+x.role:'')+(y.att&&(y.att.P+y.att.A+y.att.H+y.att.L)?'\nAttendance: '+attTxt(y.att):'')+'\nSalary: ₹'+money(y.basic)+(+y.extra?'\nBonus/allowance: ₹'+money(y.extra):'')+(+y.advRec?'\nAdvance taken back: ₹'+money(y.advRec):'')+(+y.deduct?'\nLeave deduction: ₹'+money(y.deduct)+(y.note?' ('+y.note+')':''):'')+'\n*Net paid: ₹'+money(net(y))+'*\nPaid on: '+fmtDate(y.date)+' by '+y.mode+'\nSlip no: '+y.sno+'\n\nThank you for your work.\n'+st.school}
 function slip(id){
  const y=S.salaries[id],x=y&&S.staff[y.stid];if(!x)return;const text=slipText(y,x);
- modal('<div class="slip"><h3>'+esc(setg().school)+'</h3><p class="meta" style="margin:0">Salary slip · '+esc(fmtMonth(y.month))+' · '+esc(y.sno)+'</p><dl class="info"><dt>Name</dt><dd>'+esc(x.name)+'</dd><dt>Role</dt><dd>'+esc(x.role||'–')+'</dd><dt>Paid on</dt><dd>'+esc(fmtDate(y.date))+' by '+esc(y.mode)+'</dd>'+(y.att&&(y.att.P+y.att.A+y.att.H+y.att.L)?'<dt>Attendance</dt><dd>'+esc(attTxt(y.att))+'</dd>':'')+(x.bank?'<dt>Account</dt><dd>'+esc(x.bank)+'</dd>':'')+'</dl>'
+ modal('<div class="slip">'+(setg().logo?'<img class="sliplogo" src="'+esc(setg().logo)+'" alt="">':'')+'<h3>'+esc(setg().school)+'</h3><p class="meta" style="margin:0">Salary slip · '+esc(fmtMonth(y.month))+' · '+esc(y.sno)+'</p><dl class="info"><dt>Name</dt><dd>'+esc(x.name)+'</dd><dt>Role</dt><dd>'+esc(x.role||'–')+'</dd><dt>Paid on</dt><dd>'+esc(fmtDate(y.date))+' by '+esc(y.mode)+'</dd>'+(y.att&&(y.att.P+y.att.A+y.att.H+y.att.L)?'<dt>Attendance</dt><dd>'+esc(attTxt(y.att))+'</dd>':'')+(x.bank?'<dt>Account</dt><dd>'+esc(x.bank)+'</dd>':'')+'</dl>'
   +'<table><tr><td>Salary</td><td>₹'+money(y.basic)+'</td></tr>'+(+y.extra?'<tr><td>Bonus or allowance</td><td>+ ₹'+money(y.extra)+'</td></tr>':'')+(+y.advRec?'<tr><td>Advance taken back</td><td>− ₹'+money(y.advRec)+'</td></tr>':'')+(+y.deduct?'<tr><td>Leave deduction'+(y.note?' ('+esc(y.note)+')':'')+'</td><td>− ₹'+money(y.deduct)+'</td></tr>':'')+'<tr class="net"><td>Net paid</td><td>₹'+money(net(y))+'</td></tr></table></div>'
   +'<p class="meta">Send the slip to '+esc(x.name)+' on WhatsApp, or take a screenshot of it.</p>'
   +'<div class="foot"><button data-act="close">Close</button><button id="slipCopy">Copy text</button>'+waBtn(x,text,'slip','slip',id,'Send slip on WhatsApp')+'</div>');
@@ -978,7 +995,7 @@ const A={
  delSalary:id=>{const y=S.salaries[id],sid=y?.stid;ask('Delete this salary payment of ₹'+money(y&&net(y))+'?',()=>{del('salaries',id);toast('Salary payment deleted');sid&&viewStaff(sid)})},
  promote:promoteForm,
  scls:id=>{S.scls=id;render()},ff:id=>{S.ff=id;render()},fcls:id=>{S.fcls=id;render()},stt:id=>{S.stt=id;render()},stv:id=>{S.stv=id;render()},mark:(id,b)=>mark(id,b.dataset.v),allPresent,
- addExpense:()=>expenseForm(),cashIn:()=>cashForm('in'),cashOut:()=>cashForm('out'),cbOpen:cbOpenForm,cbItem:cbItem,xlCash:xlCash,editExpense:id=>expenseForm(id),notice:()=>noticeForm(),
+ addExpense:()=>expenseForm(),logoDel:()=>ask('Remove the school logo?',()=>{saveSettings({logo:''});toast('Logo removed')},'Remove'),cashIn:()=>cashForm('in'),cashOut:()=>cashForm('out'),cbOpen:cbOpenForm,cbItem:cbItem,xlCash:xlCash,editExpense:id=>expenseForm(id),notice:()=>noticeForm(),
  sview:id=>{S.sview=id;render()},addVan:()=>vanForm(),editVan:id=>vanForm(id),vanNotice:id=>noticeForm('v:'+id),
  advance:id=>advanceForm(id),goSalary:()=>{S.tab='staff';S.stv='salary';render()},
  delAdvance:id=>{const a=S.advances[id],sid=a?.stid;ask('Delete this advance of ₹'+money(a?.amount)+'?',()=>{del('advances',id);toast('Advance deleted');sid&&viewStaff(sid)})},
@@ -1015,6 +1032,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.row.click'))e.target.click()});
 document.addEventListener('wheel',e=>{const g=e.target.closest('.seg');if(g&&g.scrollWidth>g.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){g.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 ['#sq','#fq','#mq','#mcls','#stq','#stm','#exm','#cbm','#atd'].forEach(s=>$(s).addEventListener('input',render));
+$('#logoFile').addEventListener('change',e=>{uploadLogo(e.target.files?.[0]);e.target.value=''});
+try{const L0=localStorage.getItem('sps-logo');if(L0)applyLogo(L0)}catch(e){}
 $('#cbAuto').addEventListener('change',e=>saveSettings({cbAuto:e.target.checked}));
 $('#setForm').addEventListener('input',e=>e.target.dataset.dirty=1);
 $('#restoreFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)restore(f);e.target.value=''});
