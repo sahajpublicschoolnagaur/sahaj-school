@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sahaj Public School</title>
 <meta name="claude:search" content="A school office app for keeping student records, tracking fees and payments, and sending ready-made WhatsApp messages to parents in one click. Staff pick a message, click a student, and WhatsApp opens with the text filled in: fee reminders, fee receipts, birthday wishes, festival greetings and class or school notices. It also lists which students come by van or taxi with driver contacts, and keeps staff attendance, salary advances and salary records for teachers, workers and labours with salary slips and tracks expenses against fees collected. Works on a computer or a phone, like a small school management system or fee register.">
-<meta name="theme-color" content="#1e6337">
+<meta name="theme-color" content="#378526">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,10 +18,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbf8e7,#0d1410);--card:light-dark(#ffffff,#151d17);--ink:light-dark(#1b2a1f,#eef4ec);--mute:light-dark(#647060,#a3b0a0);
+--bg:light-dark(#fffde6,#0d1410);--card:light-dark(#ffffff,#151d17);--ink:light-dark(#1b2a1f,#eef4ec);--mute:light-dark(#647060,#a3b0a0);
 --line:light-dark(#e6e8d3,#26322a);--soft:light-dark(#f8f8ea,#1a241d);
---brand:#1e6337;--brand2:#164d2a;--brandInk:light-dark(#1e6337,#9fe0b4);--brandSoft:light-dark(#e6f3e3,#17291c);
---gold:#f5b301;--goldSoft:light-dark(#fff3c4,#332a0c);
+--brand:#378526;--brand2:#2a6a1c;--brandInk:light-dark(#2e7420,#a8e08c);--brandSoft:light-dark(#eaf5dc,#1a2a15);
+--gold:#ecd90e;--goldSoft:light-dark(#fffbc6,#33300c);
 --wa:#128c4a;--bad:light-dark(#c0291e,#ff8f85);--ok:light-dark(#128c4a,#6fdc9b);
 --sh:0 1px 2px rgba(30,60,20,.06),0 6px 18px rgba(60,80,20,.07);--r:16px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,system
 h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brandInk);box-shadow:0 0 0 3px light-dark(rgba(30,99,55,.14),rgba(242,170,180,.18))}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brandInk);box-shadow:0 0 0 3px light-dark(rgba(55,133,38,.16),rgba(242,170,180,.18))}
 textarea{min-height:170px;resize:vertical;line-height:1.5}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);white-space:nowrap}
@@ -197,19 +197,19 @@ nav button[aria-selected=true] svg{transform:scale(1.12)}
 .logobox .prev{width:64px;height:64px;border-radius:14px;border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;background:#fff;flex:none}
 .logobox .prev img{width:100%;height:100%;object-fit:contain}
 .sliplogo{width:56px;height:56px;object-fit:contain;display:block;margin:0 auto 6px}
-body{background:linear-gradient(165deg,light-dark(#fffbe3,#0f1611) 0%,light-dark(#fbf7dc,#0e1511) 35%,light-dark(#f0f7e4,#0c140f) 75%,light-dark(#e6f2dc,#0b130e) 100%) fixed}
-@media(min-width:900px){#side{background:linear-gradient(185deg,#22703e 0%,#1a5a31 55%,#144726 100%)}}
-#side::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold),#ffd84d,var(--gold))}
-#gate{background:radial-gradient(120% 90% at 15% 0%,#fff1a8 0%,#f5c518 28%,#2c7a45 62%,#174d2a 100%)}
+body{background:linear-gradient(165deg,light-dark(#fffde0,#0f1611) 0%,light-dark(#fcf9cf,#0e1511) 32%,light-dark(#eff8de,#0c140f) 72%,light-dark(#e1f1d2,#0b130e) 100%) fixed}
+@media(min-width:900px){#side{background:linear-gradient(185deg,#43902c 0%,#327a22 50%,#255e19 100%)}}
+#side::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#f0e40c,#fff27a,#f0e40c)}
+#gate{background:radial-gradient(120% 90% at 15% 0%,#fffbb0 0%,#f0e40c 28%,#54a030 62%,#2a6a1c 100%)}
 .card,.fig{border-color:light-dark(#ecebd5,#26322a)}
 .hero{border-top:3px solid var(--gold)}
-.figs .fig{background:light-dark(linear-gradient(160deg,#ffffff,#fbfaee),#151d17)}
-@media(max-width:899px){#mtop{background:linear-gradient(100deg,#1e6337,#2b7d47);border-bottom:3px solid var(--gold)}#side::after{display:none}}
+.figs .fig{background:light-dark(linear-gradient(160deg,#ffffff,#fcfbe6),#151d17)}
+@media(max-width:899px){#mtop{background:linear-gradient(100deg,#327a22,#4c9a2e);border-bottom:3px solid #f0e40c}#side::after{display:none}}
 </style>
 </head>
 <body>
 <aside id="side">
- <div class="brandrow"><svg class="logo" width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#1e6337"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName">Sahaj Public School</b><small>School office</small></div></div>
+ <div class="brandrow"><svg class="logo" width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f0e40c"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#378526"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName">Sahaj Public School</b><small>School office</small></div></div>
  <nav aria-label="Sections" role="tablist">
   <button data-tab="today" role="tab"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
   <button data-tab="students" role="tab"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.6c2 .6 3.2 2.4 3.5 5.4"/></svg>Students</button>
@@ -224,7 +224,7 @@ body{background:linear-gradient(165deg,light-dark(#fffbe3,#0f1611) 0%,light-dark
  <div class="foot2"><span id="status">Connecting…</span></div>
 </aside>
 <div id="app">
-<div id="mtop"><svg class="logo" width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#1e6337"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName2">Sahaj Public School</b><small>School office</small></div><span id="status2"></span></div>
+<div id="mtop"><svg class="logo" width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f0e40c"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#378526"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName2">Sahaj Public School</b><small>School office</small></div><span id="status2"></span></div>
 <main>
 <section id="v-today">
  <div class="bar"><h2 id="todayTitle">Today</h2></div>
@@ -375,7 +375,7 @@ body{background:linear-gradient(165deg,light-dark(#fffbe3,#0f1611) 0%,light-dark
 </div>
 <div id="modal" hidden></div>
 <div id="gate"><div class="gcard">
- <svg class="logo" width="96" height="96" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#1e6337"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg>
+ <svg class="logo" width="96" height="96" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f0e40c"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#378526"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg>
  <h1 id="gTitle">Sahaj Public School</h1><p class="meta" id="gSub" style="margin:0">Loading…</p>
  <form id="gForm" hidden>
   <label for="gEmail">Email</label><input id="gEmail" type="email" autocomplete="username" required>
@@ -1125,7 +1125,7 @@ function jpegPdf(jpg,w,h,pw,ph){
 async function receiptBlob(pid){
  const p=S.payments[pid];if(!p)return null;const s=S.students[p.sid]||{name:'Student'},st=setg(),f=s.id?fin(s):{total:0,paid:0,pending:0};
  const W=1240,H=1754,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
- const F='"Plus Jakarta Sans","Segoe UI",Roboto,"Noto Sans",Arial,sans-serif',G='#1e6337',Y='#f5b301',INK='#1d2a20',MUT='#5f6b62';
+ const F='"Plus Jakarta Sans","Segoe UI",Roboto,"Noto Sans",Arial,sans-serif',G='#2e7420',Y='#f0e40c',INK='#1d2a20',MUT='#5f6b62';
  g.fillStyle='#fff';g.fillRect(0,0,W,H);
  g.fillStyle=G;g.fillRect(0,0,W,250);g.fillStyle=Y;g.fillRect(0,250,W,12);
  try{const im=new Image();im.src=logoOf(st);await im.decode();g.save();g.beginPath();g.arc(150,125,95,0,7);g.fillStyle='#fff';g.fill();g.restore();g.drawImage(im,60,35,180,180)}catch(e){}
