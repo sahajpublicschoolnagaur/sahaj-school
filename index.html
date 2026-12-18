@@ -61,7 +61,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #app{margin-left:248px;min-height:100vh}
 #mtop{display:none}
 main{max-width:1180px;margin:auto;padding:28px 28px 100px}
-section[hidden],#logoDel[hidden]{display:none}
+section[hidden],#logoDel[hidden],#pinOffBtn[hidden]{display:none}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 .bar input,.bar select{flex:1 1 200px;width:auto}
 .bar h2{font-size:28px;flex:1 1 100%;margin-bottom:2px}
@@ -338,6 +338,11 @@ body{background:linear-gradient(165deg,light-dark(#fffbe3,#0f1611) 0%,light-dark
    <div class="foot"><button class="pri" type="submit">Save settings</button></div>
   </form>
   <div class="card">
+   <h3>Payment PIN</h3>
+   <p class="meta" id="pinState"></p>
+   <div class="foot"><button class="sm" data-act="pinSet" id="pinSetBtn">Set PIN</button><button class="sm ghost danger" data-act="pinOff" id="pinOffBtn">Turn off PIN</button></div>
+  </div>
+  <div class="card">
    <h3>Festivals</h3>
    <p class="meta">The app reminds you on these days and lets you wish every parent. Add your own or fix a date.</p>
    <div id="festList" class="list"></div>
@@ -485,7 +490,8 @@ async function startDb(){
 const setg=()=>({...DEF_SET,...S.settings});
 const allStuds=()=>Object.values(S.students).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
 const studs=()=>Object.values(S.students).filter(s=>s.cls!=='Passed out').sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-const pays=()=>Object.values(S.payments).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
+const allPays=()=>Object.values(S.payments).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
+const pays=()=>allPays().filter(p=>!p.rev);
 const paysOf=id=>pays().filter(p=>p.sid===id);
 const fin=s=>{const from=s.from||'',paid=paysOf(s.id).filter(p=>!from||String(p.date)>=from).reduce((a,p)=>a+(+p.amount||0),0),prev=+s.prevDue||0,total=(+s.fee||0)+prev;return{total,paid,prev,pending:Math.max(0,total-paid)}};
 const tpls=()=>{const m={};DEF_TPL.forEach(t=>m[t.id]={...t,def:true});Object.values(S.templates).forEach(t=>m[t.id]={...m[t.id],...t});return Object.values(m).filter(t=>!t.hidden)};
@@ -633,6 +639,7 @@ function rMessages(){
 }
 function rSettings(){
  const st=setg();
+ {const on=!!st.pinHash;$('#pinState').textContent=on?'On. Adding, editing, reversing or deleting a fee payment asks for the PIN.':'Off. Set a PIN so that other admins cannot add, edit, reverse or delete fee payments.';$('#pinSetBtn').textContent=on?'Change PIN':'Set PIN';$('#pinOffBtn').hidden=!on}
  $('#logoPrev').innerHTML='<img src="'+esc(logoOf(st))+'" alt="School logo">';$('#logoDel').hidden=!st.logo;
  [['set-school','school'],['set-cc','cc'],['set-prefix','prefix'],['set-salfor','salfor']].forEach(([i,k])=>{const e=$('#'+i);if(document.activeElement!==e&&!e.dataset.dirty)e.value=st[k]||''});
  $('#accInfo').textContent=ME?'Signed in as '+ME+(ME===OWNER?' (owner)':' (admin)'):'';$('#adminBox').hidden=ME!==OWNER;
@@ -661,16 +668,18 @@ function studentForm(id){
   close();toast(id?'Student updated':'Student added')};
 }
 function viewStudent(id){
- const s=S.students[id];if(!s)return;const f=fin(s),rt=tplOf('receipt'),ps=paysOf(id);
+ const s=S.students[id];if(!s)return;const f=fin(s),rt=tplOf('receipt'),ps=allPays().filter(p=>p.sid===id);
  modal('<h2>'+esc(s.name)+'</h2><dl class="info"><dt>Class</dt><dd>'+esc(s.cls||'–')+'</dd><dt>Parent</dt><dd>'+esc(s.parent||'–')+'</dd><dt>Phone</dt><dd>'+esc(s.phone||'–')+'</dd><dt>Transport</dt><dd>'+(()=>{const v=vanOf(s);return v?esc(v.name)+(v.driver?' · driver '+esc(v.driver):'')+(v.phone?' · '+esc(v.phone):''):'On their own or with parents'})()+'</dd><dt>Born</dt><dd>'+esc(fmtDate(s.dob)||'–')+(s.dob?' (age '+esc(ageOn(s.dob,td()))+')':'')+'</dd>'+(s.notes?'<dt>Notes</dt><dd>'+esc(s.notes)+'</dd>':'')+(s.from?'<dt>Session from</dt><dd>'+esc(fmtDate(s.from))+'</dd>':'')+'</dl>'
   +(f.prev?'<div class="warn">Total includes ₹'+money(f.prev)+' unpaid from last session.</div>':'')
   +'<div class="figs" style="margin:14px 0 8px"><div class="fig"><b>₹'+money(f.total)+'</b><span>Total fee</span></div><div class="fig"><b class="paid">₹'+money(f.paid)+'</b><span>Paid</span></div><div class="fig '+(f.pending?'alert':'')+'"><b>₹'+money(f.pending)+'</b><span>'+(f.pending?'Pending':'Nothing pending')+'</span></div></div>'
   +'<div class="prog" style="max-width:none;margin-bottom:14px" aria-hidden="true"><i style="width:'+(f.total?Math.min(100,f.paid/f.total*100):0)+'%"></i></div>'
   +'<div class="chips"><button class="wa" data-act="openSend" data-id="'+esc(id)+'">Send a message</button><button data-act="addPayment" data-id="'+esc(id)+'">Record payment</button><button data-act="editStudent" data-id="'+esc(id)+'">Edit</button></div>'
-  +'<p class="step">Payments</p><div class="list">'+(ps.length?ps.map(p=>'<div class="row"><div class="who"><b>₹'+money(p.amount)+'</b><span>'+esc(fmtDate(p.date))+' · '+esc(p.mode||'')+' · '+esc(p.rno||'')+'</span></div>'+waBtn(s,fill(rt.text,s,p),'receipt',rt.id,p.id,'Send receipt','sm')+'<button class="sm" data-act="rcptPdf" data-id="'+esc(p.id)+'">PDF</button><button class="sm ghost danger" data-act="delPayment" data-id="'+esc(p.id)+'">Delete</button></div>').join(''):'<div class="empty">No payments yet.</div>')+'</div>'
+  +'<p class="step">Payments'+(setg().pinHash?' <span class="tag">PIN locked</span>':'')+'</p><div class="list">'+(ps.length?ps.map(p=>p.rev?'<div class="row" style="opacity:.7"><div class="who"><b style="text-decoration:line-through">₹'+money(p.amount)+'</b><span>'+esc(fmtDate(p.date))+' · '+esc(p.rno||'')+' · <b style="color:var(--bad,#c62828)">Reversed</b>'+(p.revWhy?' · '+esc(p.revWhy):'')+'</span></div><button class="sm" data-act="revPayment" data-id="'+esc(p.id)+'">Restore</button><button class="sm ghost danger" data-act="delPayment" data-id="'+esc(p.id)+'">Delete</button></div>'
+  :'<div class="row"><div class="who"><b>₹'+money(p.amount)+'</b><span>'+esc(fmtDate(p.date))+' · '+esc(p.mode||'')+' · '+esc(p.rno||'')+(p.edited?' · edited':'')+'</span></div>'+waBtn(s,fill(rt.text,s,p),'receipt',rt.id,p.id,'Send receipt','sm')+'<button class="sm" data-act="rcptPdf" data-id="'+esc(p.id)+'">PDF</button><button class="sm" data-act="editPayment" data-id="'+esc(p.id)+'">Edit</button><button class="sm" data-act="revPayment" data-id="'+esc(p.id)+'">Reverse</button><button class="sm ghost danger" data-act="delPayment" data-id="'+esc(p.id)+'">Delete</button></div>').join(''):'<div class="empty">No payments yet.</div>')+'</div>'
   +'<div class="foot"><button data-act="close">Close</button></div>');
 }
-function paymentForm(sid){
+function paymentForm(sid){withPin(()=>paymentForm0(sid),'Enter the PIN to add a fee payment.')}
+function paymentForm0(sid){
  const l=studs();if(!l.length){toast('Add a student first');return}
  modal('<h2>Record payment</h2><form id="pf"><label for="p-sid">Student</label><select id="p-sid">'+opts(l.map(s=>[s.id,s.name+(s.cls?' ('+clsName(s.cls)+')':'')]),sid||'')+'</select><p class="meta" id="p-due"></p>'
   +'<div class="two"><div><label for="p-amt">Amount paid (₹) *</label><input id="p-amt" type="number" min="1" inputmode="numeric" required autofocus></div><div><label for="p-date">Date</label><input id="p-date" type="date" value="'+td()+'"></div></div>'
@@ -998,6 +1007,45 @@ async function restore(file){
 }
 
 /* ---------- actions ---------- */
+/* Payment PIN + edit/reverse */
+let pinOkUntil=0;
+async function pinHash(pin){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sps-pin:'+pin));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+const isOwnerUser=()=>{try{return !!ME&&ME===OWNER}catch(e){return false}};
+function withPin(fn,why){
+ const h=setg().pinHash;if(!h||Date.now()<pinOkUntil){fn();return}if(!crypto?.subtle){toast('PIN needs a secure (https) page.');return}
+ modal('<h2>Enter PIN</h2><p class="meta">'+esc(why||'A PIN is needed to change payments.')+'</p><form id="pinf"><label for="pin-in">Payment PIN</label><input id="pin-in" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required autofocus style="font-size:1.4rem;letter-spacing:.4em;text-align:center"><p class="meta" id="pin-err" style="color:var(--bad,#c62828)"></p>'
+  +(isOwnerUser()?'<p class="meta">Forgot it? <button type="button" class="sm ghost" id="pinReset">Reset PIN (owner)</button></p>':'')
+  +'<div class="foot"><button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Unlock</button></div></form>');
+ let tries=0;
+ $('#pinf').onsubmit=async e=>{e.preventDefault();const v=$('#pin-in').value.trim();if(await pinHash(v)===setg().pinHash){pinOkUntil=Date.now()+5*60e3;close();fn()}else{tries++;$('#pin-in').value='';$('#pin-err').textContent=tries>=3?'Wrong PIN. Ask the owner for the PIN.':'Wrong PIN. Try again.'}};
+ const rs=$('#pinReset');if(rs)rs.onclick=()=>ask('Remove the payment PIN? You can set a new one in Settings.',()=>{saveSettings({pinHash:''});toast('PIN removed. Set a new one in Settings.')},'Remove PIN');
+}
+function pinForm(){
+ const has=!!setg().pinHash;
+ const go=()=>{modal('<h2>'+(has?'Change':'Set')+' payment PIN</h2><p class="meta">This PIN is asked before adding, editing, reversing or deleting a fee payment.</p><form id="pinset"><div class="two"><div><label for="pn1">New PIN (4 to 8 digits)</label><input id="pn1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" required autofocus></div><div><label for="pn2">Type it again</label><input id="pn2" type="password" inputmode="numeric" maxlength="8" required></div></div><p class="meta" id="pn-err" style="color:var(--bad,#c62828)"></p><div class="foot"><button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save PIN</button></div></form>');
+  $('#pinset').onsubmit=async e=>{e.preventDefault();const a=$('#pn1').value.trim(),b=$('#pn2').value.trim();if(!/^\d{4,8}$/.test(a)){$('#pn-err').textContent='Use 4 to 8 numbers.';return}if(a!==b){$('#pn-err').textContent='The two PINs are different.';return}await saveSettings({pinHash:await pinHash(a)});pinOkUntil=0;close();toast('Payment PIN saved')}};
+ has?withPin(go,'Enter the current PIN to change it.'):go();
+}
+function pinOff(){withPin(()=>ask('Turn off the payment PIN? Anyone signed in will be able to add, edit or reverse payments.',()=>{saveSettings({pinHash:''});toast('Payment PIN turned off')},'Turn off'),'Enter the current PIN to turn it off.')}
+function editPayment(id){
+ const p=S.payments[id];if(!p)return;
+ withPin(()=>{
+  modal('<h2>Edit payment '+esc(p.rno||'')+'</h2><form id="epf"><div class="two"><div><label for="ep-amt">Amount paid (₹) *</label><input id="ep-amt" type="number" min="1" inputmode="numeric" required value="'+esc(p.amount)+'"></div><div><label for="ep-date">Date</label><input id="ep-date" type="date" value="'+esc(p.date||td())+'"></div></div>'
+   +'<label for="ep-mode">Payment mode</label><select id="ep-mode">'+opts([['Cash','Cash'],['UPI','UPI'],['Bank transfer','Bank transfer'],['Cheque','Cheque']],p.mode||'Cash')+'</select>'
+   +'<label for="ep-note">Note</label><input id="ep-note" value="'+esc(p.note||'')+'">'
+   +'<div class="foot"><button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save changes</button></div></form>');
+  $('#epf').onsubmit=async e=>{e.preventDefault();const amt=+$('#ep-amt').value;if(!(amt>0))return;const hist=(p.hist||[]).concat([{amount:p.amount,date:p.date,mode:p.mode,at:Date.now(),by:(typeof ME!=='undefined'&&ME)||''}]).slice(-10);
+   await put('payments',id,{...p,amount:amt,date:$('#ep-date').value||p.date,mode:$('#ep-mode').value,note:$('#ep-note').value.trim(),edited:Date.now(),hist});toast('Payment updated');viewStudent(p.sid)};
+ },'Enter the PIN to edit this payment.');
+}
+function reversePayment(id){
+ const p=S.payments[id];if(!p)return;
+ if(p.rev){withPin(()=>ask('Count this payment of ₹'+money(p.amount)+' again?',async()=>{const q={...p};delete q.rev;delete q.revAt;delete q.revWhy;await put('payments',id,q);toast('Payment restored');viewStudent(p.sid)},'Restore'),'Enter the PIN to restore this payment.');return}
+ withPin(()=>{
+  modal('<h2>Reverse payment</h2><p>₹'+money(p.amount)+' on '+esc(fmtDate(p.date))+' ('+esc(p.rno||'')+'). It stays in the list marked "Reversed" but no longer counts as paid or in the cashbook.</p><form id="rvf"><label for="rv-why">Reason</label><input id="rv-why" placeholder="e.g. cheque bounced, entered twice" autofocus><div class="foot"><button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Reverse payment</button></div></form>');
+  $('#rvf').onsubmit=async e=>{e.preventDefault();await put('payments',id,{...p,rev:true,revAt:Date.now(),revWhy:$('#rv-why').value.trim()});toast('Payment reversed');viewStudent(p.sid)};
+ },'Enter the PIN to reverse this payment.');
+}
 /* Birthday card picture */
 function seedRnd(str){let h=2166136261;for(const ch of String(str))h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
 async function bdCardBlob(s){
@@ -1102,7 +1150,7 @@ async function receiptPdf(pid){
  const r=await receiptBlob(pid);if(!r)return;const file=new File([r.blob],r.name,{type:'application/pdf'});
  if(navigator.canShare&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:r.name});return}catch(e){if(e&&e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Saved '+r.name+'. Attach it in WhatsApp.')}
-const A={bdCard:id=>bdCard(id),rcptPdf:id=>receiptPdf(id),
+const A={editPayment:id=>editPayment(id),revPayment:id=>reversePayment(id),pinSet:()=>pinForm(),pinOff:()=>pinOff(),bdCard:id=>bdCard(id),rcptPdf:id=>receiptPdf(id),
  addStaff:()=>staffForm(),editStaff:id=>staffForm(id),viewStaff,paySalary:id=>salaryForm(id),slip,
  delStaff:id=>{const x=S.staff[id];ask('Delete '+x.name+' and their salary records?',()=>{salsOf(id).forEach(y=>del('salaries',y.id));del('staff',id);toast('Staff deleted')})},
  delSalary:id=>{const y=S.salaries[id],sid=y?.stid;ask('Delete this salary payment of ₹'+money(y&&net(y))+'?',()=>{del('salaries',id);toast('Salary payment deleted');sid&&viewStaff(sid)})},
@@ -1123,7 +1171,7 @@ const A={bdCard:id=>bdCard(id),rcptPdf:id=>receiptPdf(id),
  close,goStudents:()=>{S.tab='students';render()},
  addStudent:()=>studentForm(),editStudent:id=>studentForm(id),viewStudent,
  delStudent:id=>{const s=S.students[id];ask('Delete '+s.name+' and their payment records?',()=>{paysOf(id).forEach(p=>del('payments',p.id));del('students',id);toast('Student deleted')})},
- delPayment:id=>{const p=S.payments[id],sid=p?.sid;ask('Delete this payment of ₹'+money(p?.amount)+'?',()=>{del('payments',id);toast('Payment deleted');sid&&viewStudent(sid)})},
+ delPayment:id=>{const p=S.payments[id],sid=p?.sid;withPin(()=>ask('Delete this payment of ₹'+money(p?.amount)+'?',()=>{del('payments',id);toast('Payment deleted');sid&&viewStudent(sid)}),'Enter the PIN to delete this payment.')},
  addPayment:id=>paymentForm(id),import:importForm,
  openSend:id=>openSend(id),
  pickTpl:id=>{S.tpl=id;render()},newTpl:()=>tplForm(),editTpl:()=>tplForm(S.tpl),
