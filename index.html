@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sahaj Public School</title>
+<meta name="claude:search" content="A school office app for keeping student records, tracking fees and payments, and sending ready-made WhatsApp messages to parents in one click. Staff pick a message, click a student, and WhatsApp opens with the text filled in: fee reminders, fee receipts, birthday wishes, festival greetings and class or school notices. It also lists which students come by van or taxi with driver contacts, and keeps staff attendance, salary advances and salary records for teachers, workers and labours with salary slips and tracks expenses against fees collected. Works on a computer or a phone, like a small school management system or fee register.">
+<meta name="theme-color" content="#7a1f2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sahaj School">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f2f5,#0f0d0e);--card:light-dark(#ffffff,#1a1718);--ink:light-dark(#1d1a1c,#f2eef0);--mute:light-dark(#6d6670,#aaa2a6);
+--line:light-dark(#e6e3e8,#2c282a);--soft:light-dark(#f6f5f8,#221e20);
+--brand:#7a1f2b;--brand2:#5e1520;--brandInk:light-dark(#7a1f2b,#f2aab4);--brandSoft:light-dark(#f8ebed,#2e181c);
+--gold:#f5b301;--goldSoft:light-dark(#fff5d6,#33290c);
+--wa:#128c4a;--bad:light-dark(#c0291e,#ff8f85);--ok:light-dark(#128c4a,#6fdc9b);
+--sh:0 1px 2px rgba(20,10,15,.05),0 4px 16px rgba(20,10,15,.05);--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brandInk);box-shadow:0 0 0 3px light-dark(rgba(122,31,43,.12),rgba(242,170,180,.18))}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);white-space:nowrap}
+button:hover,.btn:hover{border-color:light-dark(#cfc9d2,#3d3739)}
+.pri{background:var(--brand);border-color:var(--brand);color:#fff}.pri:hover{background:var(--brand2);border-color:var(--brand2)}
+.wa{background:var(--wa);border-color:var(--wa);color:#fff}.wa:hover{background:#0d7a40;border-color:#0d7a40}
+.wa::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.wa.done{background:transparent;color:var(--ok);border-color:var(--ok)}.wa.done::before{display:none}
+.ghost{background:transparent;border-color:transparent}
+.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.danger{color:var(--bad)}
+.dis{opacity:.45;pointer-events:none}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* layout */
+#side{position:fixed;inset:0 auto 0 0;width:248px;background:var(--brand);color:#fff;display:flex;flex-direction:column;padding:20px 14px;z-index:6}
+.brandrow{display:flex;align-items:center;gap:12px;padding:4px 8px 22px}
+.brandrow b{display:block;font:700 19px/1.15 "Plus Jakarta Sans",sans-serif}
+.brandrow small{opacity:.75;font-size:12.5px}
+#side nav{display:flex;flex-direction:column;gap:3px}
+#side nav button{justify-content:flex-start;gap:12px;background:transparent;border:0;color:#fff;opacity:.82;font-weight:500;border-radius:12px;padding:0 14px;min-height:46px}
+#side nav button:hover{background:rgba(255,255,255,.08);opacity:1}
+#side nav button[aria-selected=true]{background:rgba(255,255,255,.14);opacity:1;font-weight:600;box-shadow:inset 3px 0 0 var(--gold)}
+#side nav .more{display:none}
+#side .foot2{margin-top:auto;font-size:12.5px;opacity:.85;padding:0 10px}
+#status{display:inline-flex;align-items:center;gap:6px}
+#status::before{content:"";width:8px;height:8px;border-radius:50%;background:#7be3a4}
+#app{margin-left:248px;min-height:100vh}
+#mtop{display:none}
+main{max-width:1180px;margin:auto;padding:28px 28px 100px}
+section[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar input,.bar select{flex:1 1 200px;width:auto}
+.bar h2{font-size:28px;flex:1 1 100%;margin-bottom:2px}
+.grid{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--card);box-shadow:var(--sh)}
+.card h3{font-size:18px;margin-bottom:12px}
+.hero{background:var(--card);border-color:light-dark(#f1d68a,#5a4713);box-shadow:inset 0 3px 0 var(--gold),var(--sh)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:18px}
+.fig{padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.card .fig,.sheet .fig{box-shadow:none;background:var(--soft);border-color:transparent}
+.fig b{display:block;font:700 clamp(24px,3vw,30px)/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig span{font-size:13.5px;color:var(--mute)}
+.fig.alert b{color:var(--bad)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.card .row,.sheet .row{background:var(--card)}
+.row.click{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.row.click:hover{border-color:light-dark(#d5bfc3,#4a3a3d);box-shadow:var(--sh)}
+.row .who{flex:1 1 200px;display:flex;align-items:center;gap:12px}
+.row .who>div{min-width:0}
+.row .who b{display:block;font-weight:600}
+.row .who>div span,.meta{font-size:13.5px;color:var(--mute)}
+.row .who>div>span{display:block}
+.av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:600 14px Inter,sans-serif;color:#fff}
+.row .acts{display:flex;gap:8px;flex-wrap:wrap}
+.amt{font-weight:600;font-variant-numeric:tabular-nums}
+.due{color:var(--bad)}.paid{color:var(--ok)}
+.prog{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;flex:1 1 120px;max-width:200px}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.empty{padding:28px 20px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px;background:light-dark(rgba(255,255,255,.5),transparent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.tpl{display:flex;flex-direction:column;gap:6px;text-align:left;align-items:stretch;white-space:normal;padding:14px;min-height:0;height:100%;font-weight:400;border-radius:14px;box-shadow:var(--sh)}
+.tpl b{font-size:15.5px}
+.tpl p{margin:0;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tpl[aria-pressed=true]{border:2px solid var(--brand);background:var(--brandSoft)}
+.tpls{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.step{font:600 14px Inter,sans-serif;color:var(--brandInk);margin:20px 0 8px}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute);font-weight:600}
+.tag.k{background:var(--goldSoft);color:light-dark(#6b4b00,#f5d27a)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:2px 2px 6px;margin-bottom:12px}
+@media(max-width:899px){.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.seg::-webkit-scrollbar{height:6px}.seg::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}}
+.seg button{flex:none;min-height:38px;border-radius:99px;font-size:14px;padding:0 14px;font-weight:500}
+.seg button small{opacity:.7;margin-left:2px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.grp{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px;font-size:18px}
+.att{display:flex;gap:4px}.att button{min-width:44px;padding:0 8px}
+.att button[aria-pressed=true].P{background:var(--ok);border-color:var(--ok);color:#fff}
+.att button[aria-pressed=true].A{background:var(--bad);border-color:var(--bad);color:#fff}
+.att button[aria-pressed=true].H{background:var(--gold);border-color:var(--gold);color:#1f1a1c}
+.att button[aria-pressed=true].L{background:#5b6b8c;border-color:#5b6b8c;color:#fff}
+.cmp{display:grid;grid-template-columns:5.5em 1fr;gap:6px 10px;align-items:center;font-size:14px}
+.cmp .b{height:12px;border-radius:6px}.cmp .in{background:var(--ok)}.cmp .out{background:var(--bad)}
+.slip{border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;background:var(--soft)}
+.slip h3{color:var(--brandInk);font-size:20px}
+.slip table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.slip td{padding:7px 0;border-bottom:1px solid var(--line)}.slip td+td{text-align:right;font-variant-numeric:tabular-nums}
+.slip tr.net td{font-weight:700;border-bottom:0;font-size:17px}
+#modal{position:fixed;inset:0;background:rgba(15,8,12,.5);backdrop-filter:blur(2px);display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;z-index:20;overflow-y:auto}
+#modal[hidden]{display:none}
+.sheet{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;width:100%;max-width:580px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.sheet h2{font-size:22px;margin-bottom:6px}
+.sheet label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 5px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 12px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:20px}
+.foot .left{margin-right:auto}
+.info{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px;margin:12px 0;padding:14px;background:var(--soft);border-radius:14px}
+.info dt{color:var(--mute)}.info dd{margin:0;font-weight:500}
+.note{font-size:14px;color:var(--mute);background:var(--soft);padding:11px 13px;border-radius:12px;margin:10px 0}
+.warn{font-size:14px;background:var(--goldSoft);padding:11px 13px;border-radius:12px;margin:10px 0}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:11px 20px;border-radius:99px;font-size:15px;z-index:30;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast[hidden]{display:none}
+.ph{font-size:13px;padding:4px 8px;min-height:32px}
+.morelist{display:grid;gap:8px}
+.morelist button{justify-content:flex-start;gap:14px;min-height:54px;font-size:16px}
+@media(max-width:899px){
+ #side{inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+ .brandrow,#side .foot2{display:none}
+ #side nav{flex-direction:row;width:100%;gap:0}
+ #side nav button{flex:1;flex-direction:column;gap:3px;min-height:56px;padding:4px 2px;font-size:11.5px;color:var(--mute);opacity:1;border-radius:12px}
+ #side nav button:hover{background:transparent}
+ #side nav button[aria-selected=true]{background:var(--brandSoft);color:var(--brandInk);box-shadow:none}
+ #side nav button.x{display:none}
+ #side nav .more{display:flex}
+ #app{margin-left:0;padding-bottom:76px}
+ #mtop{display:flex;align-items:center;gap:12px;background:var(--brand);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+ #mtop b{font:700 18px/1.1 "Plus Jakarta Sans",sans-serif}
+ #mtop small{display:block;opacity:.8;font-size:12px}
+ #mtop #status2{margin-left:auto;white-space:nowrap;font-size:12px;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:99px}
+ main{padding:18px 14px 30px}
+ .bar h2{font-size:24px}
+ #modal{align-items:flex-end;padding:0}
+ .sheet{border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+ .row{padding:12px}
+ .fig{padding:13px 14px}
+ .bar>button,.bar>.btn{flex:1 1 auto}
+}
+#gate{position:fixed;inset:0;z-index:50;background:var(--brand);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+#gate[hidden]{display:none}
+#gate .gcard{background:var(--card);color:var(--ink);border-radius:22px;padding:28px 24px;width:100%;max-width:400px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#gate .gcard h1{font-size:24px;margin:12px 0 4px}
+#gate label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 5px;color:var(--mute)}
+#gate .gbtn{width:100%;margin-top:18px}
+#gate .glinks{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+#gate .glinks button{background:none;border:0;padding:0;min-height:36px;color:var(--brandInk);font-weight:600}
+#gate .gmsg{font-size:14px;margin-top:12px;color:var(--mute)}#gate .gmsg.err{color:var(--bad)}
+@media(prefers-reduced-motion:no-preference){@media(max-width:899px){.sheet{animation:up .22s ease-out}}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+</style>
+</head>
+<body>
+<aside id="side">
+ <div class="brandrow"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#7a1f2b"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName">Sahaj Public School</b><small>School office</small></div></div>
+ <nav aria-label="Sections" role="tablist">
+  <button data-tab="today" role="tab"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
+  <button data-tab="students" role="tab"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.6c2 .6 3.2 2.4 3.5 5.4"/></svg>Students</button>
+  <button data-tab="fees" role="tab"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.8" r="1.2"/></svg>Fees</button>
+  <button data-tab="staff" role="tab" class="x"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3 13h18"/></svg>Staff</button>
+  <button data-tab="expenses" role="tab" class="x"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>Expenses</button>
+  <button data-tab="messages" role="tab"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Messages</button>
+  <button data-tab="settings" role="tab" class="x"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
+  <button class="more" data-act="more" aria-label="More"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
+ </nav>
+ <div class="foot2"><span id="status">Connecting…</span></div>
+</aside>
+<div id="app">
+<div id="mtop"><svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#7a1f2b"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName2">Sahaj Public School</b><small>School office</small></div><span id="status2"></span></div>
+<main>
+<section id="v-today">
+ <div class="bar"><h2 id="todayTitle">Today</h2></div>
+ <div class="figs" id="figs"></div>
+ <div class="grid">
+  <div class="card hero"><h3>Birthdays today</h3><div id="bdToday" class="list"></div><p class="meta" id="bdNext"></p></div>
+  <div class="card"><h3>Festival wishes</h3><div id="festToday"></div></div>
+  <div class="card" id="salCard"><h3>Staff salaries</h3><div id="salToday"></div></div>
+  <div class="card"><h3>Recent payments</h3><div id="recent" class="list"></div></div>
+ </div>
+</section>
+
+<section id="v-students" hidden>
+ <div class="bar"><h2>Students</h2>
+  <input id="sq" type="search" placeholder="Search name, parent or phone">
+  <button class="pri" data-act="addStudent">Add student</button>
+  <button data-act="import">Import a list</button>
+ </div>
+ <div class="seg" id="sview" aria-label="View"></div>
+ <div id="vbox" hidden></div>
+ <div class="seg" id="sseg" aria-label="Class"></div>
+ <div id="slist" class="list"></div>
+</section>
+
+<section id="v-fees" hidden>
+ <div class="bar"><h2>Fees</h2>
+  <input id="fq" type="search" placeholder="Search student">
+  <button class="pri" data-act="addPayment">Record payment</button>
+  <button class="wa" data-act="remindAll" id="remindAllBtn">Remind all pending</button>
+ </div>
+ <div class="seg" id="fseg" aria-label="Show"></div>
+ <div class="seg" id="fcseg" aria-label="Class"></div>
+ <div class="figs" id="ffigs"></div>
+ <div id="flist" class="list"></div>
+</section>
+
+<section id="v-staff" hidden>
+ <div class="bar"><h2>Staff</h2>
+  <input id="stq" type="search" placeholder="Search staff">
+  <select id="stm" aria-label="Month"></select>
+  <button class="pri" data-act="addStaff">Add staff</button>
+  <button data-act="paySalary">Pay salary</button>
+ </div>
+ <div class="seg" id="sttype" aria-label="Staff group"></div>
+ <div class="seg" id="stview" aria-label="View"></div>
+ <div id="salbox"><div class="figs" id="stfigs"></div><div id="stlist" class="list"></div></div>
+ <div id="attbox" hidden>
+  <div class="bar"><label for="atd" style="font-weight:600">Attendance for</label><input id="atd" type="date" style="flex:0 1 200px"><button data-act="allPresent">Mark everyone present</button></div>
+  <p class="meta" id="attsum"></p>
+  <p class="meta">P present · A absent · H half day · L paid leave. Tap again to clear.</p>
+  <div id="attlist" class="list"></div>
+ </div>
+</section>
+
+<section id="v-expenses" hidden>
+ <div class="bar"><h2>Expenses</h2>
+  <select id="exm" aria-label="Month"></select>
+  <button class="pri" data-act="addExpense">Add expense</button>
+ </div>
+ <div class="figs" id="exfigs"></div>
+ <div class="grid">
+  <div class="card"><h3>Fees in, spending out</h3><div id="exchart" class="list"></div></div>
+  <div class="card"><h3>Spending by type</h3><div id="excat" class="list"></div></div>
+ </div>
+ <p class="step" id="exhead">Expenses</p>
+ <div id="exlist" class="list"></div>
+</section>
+
+<section id="v-messages" hidden>
+ <div class="bar"><h2>WhatsApp messages</h2></div>
+ <div class="card hero"><h3>Notice to a whole class or the whole school</h3><p class="meta" style="margin-top:0">Write one message for a holiday, event or meeting, choose who gets it, then send it family by family or copy it into a WhatsApp group.</p><button class="wa" data-act="notice">Write a notice</button></div>
+ <p class="step">Step 1. Pick a message</p>
+ <div id="tpls" class="tpls"></div>
+ <div class="bar" style="margin-top:10px"><button class="sm" data-act="newTpl">New message</button><button class="sm ghost" data-act="editTpl" id="editTplBtn">Edit selected message</button></div>
+ <p class="step">Step 2. Click a student to send it</p>
+ <div class="bar">
+  <input id="mq" type="search" placeholder="Search student">
+  <select id="mcls" aria-label="Class"></select>
+  <button class="wa" data-act="sendGroup" id="sendGroupBtn">Send to everyone shown</button>
+ </div>
+ <div id="mlist" class="list"></div>
+</section>
+
+<section id="v-settings" hidden>
+ <div class="bar"><h2>Settings</h2></div>
+ <div class="grid">
+  <form class="card" id="setForm">
+   <h3>School details</h3>
+   <label for="set-school">School name (used in messages)</label><input id="set-school">
+   <div class="two">
+    <div><label for="set-cc">Country code for phone numbers</label><input id="set-cc" inputmode="numeric"></div>
+    <div><label for="set-prefix">Receipt number starts with</label><input id="set-prefix"></div>
+   </div>
+   <label for="set-salfor">Salary paid on the 15th to 20th is for</label><select id="set-salfor"><option value="prev">The month before (e.g. November salary paid in December)</option><option value="this">The same month</option></select>
+   <div>
+   </div>
+   <div class="foot"><button class="pri" type="submit">Save settings</button></div>
+  </form>
+  <div class="card">
+   <h3>Festivals</h3>
+   <p class="meta">The app reminds you on these days and lets you wish every parent. Add your own or fix a date.</p>
+   <div id="festList" class="list"></div>
+   <div class="foot"><button class="sm" data-act="addFest">Add festival</button></div>
+  </div>
+  <div class="card">
+   <h3>Your account</h3>
+   <p class="meta" id="accInfo"></p>
+   <div id="adminBox" hidden>
+    <p class="meta">Admins can open this app. Add their email here, then they open the app, tap "First time? Create your password" and confirm their email.</p>
+    <div class="bar"><input id="adEmail" type="email" placeholder="admin@example.com" aria-label="Admin email"><button class="pri" data-act="addAdmin">Add admin</button></div>
+    <div id="adminList" class="list"></div>
+   </div>
+   <div class="chips" style="margin:10px 0 22px"><button data-act="signOut">Sign out</button></div>
+   <h3>Backup and Excel</h3>
+   <p class="meta" id="bkInfo">Keep a copy of everything on your own computer or phone. Take a backup at least once a month.</p>
+   <div class="chips" style="margin-bottom:8px"><button class="pri" data-act="backup">Download full backup</button><label class="btn" for="restoreFile" style="margin:0;color:var(--ink);font-size:15px">Restore a backup</label><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+   <div class="chips"><button data-act="xlStudents">Students for Excel</button><button data-act="xlPayments">Payments for Excel</button><button data-act="xlStaff">Staff and salaries for Excel</button></div>
+   <p class="meta">Or copy to paste into Excel or Google Sheets:</p>
+   <div class="chips"><button class="sm" data-act="copyStudents">Copy students</button><button class="sm" data-act="copyPayments">Copy payments</button></div>
+   <h3 style="margin-top:20px">New session</h3>
+   <p class="meta">At the end of the year, move every student up one class and set the new fees. Old payments stay in each student's history.</p>
+   <button class="pri" data-act="promote">Promote to next class</button>
+   <h3 style="margin-top:20px">About WhatsApp sending</h3>
+   <p class="meta">Each Send button opens WhatsApp (on this phone, WhatsApp Desktop or WhatsApp Web) with the parent's number and the message already filled in. You press Send in WhatsApp. Sending with no tap at all needs a paid WhatsApp Business API account.</p>
+  </div>
+ </div>
+</section>
+</main>
+</div>
+<div id="modal" hidden></div>
+<div id="gate"><div class="gcard">
+ <svg width="52" height="52" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f5b301"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#7a1f2b"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg>
+ <h1 id="gTitle">Sahaj Public School</h1><p class="meta" id="gSub" style="margin:0">Loading…</p>
+ <form id="gForm" hidden>
+  <label for="gEmail">Email</label><input id="gEmail" type="email" autocomplete="username" required>
+  <label for="gPass">Password</label><input id="gPass" type="password" autocomplete="current-password" minlength="6" required>
+  <button class="pri gbtn" id="gGo" type="submit">Sign in</button>
+  <div class="glinks"><button type="button" id="gSwitch">First time? Create your password</button><button type="button" id="gForgot">Forgot password?</button></div>
+ </form>
+ <div id="gVerify" hidden><button class="pri gbtn" id="gRecheck">I have clicked the link</button><div class="glinks"><button type="button" id="gResend">Send the email again</button><button type="button" id="gOut">Use another email</button></div></div>
+<div id="toast" hidden role="status"></div>
+
+<script src="lib/firebase-app-compat.js"></script>
+<script src="lib/firebase-auth-compat.js"></script>
+<script src="lib/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const td=()=>ymd(new Date());
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate=s=>{if(!s)return '';const [y,m,d]=String(s).split('-');return +d+' '+MON[+m-1]+' '+y};
+const money=n=>(Math.round(+n||0)).toLocaleString('en-IN');
+
+const DEF_SET={school:'Sahaj Public School',cc:'91',prefix:'SPS',salfor:'prev'};
+const DEF_TPL=[
+ {id:'reminder',name:'Fee reminder',kind:'reminder',text:'Dear {parent},\n\nThis is a gentle reminder from {school} that a fee of ₹{pending} is pending for {student} (Class {class}). Kindly pay at the earliest.\n\nTotal fee: ₹{total}\nPaid so far: ₹{paid}\nPending: ₹{pending}\n\nThank you,\n{school}'},
+ {id:'final',name:'Final fee notice',kind:'reminder',text:'Dear {parent},\n\nDespite earlier reminders, ₹{pending} is still pending for {student} (Class {class}). Please clear the dues within 7 days or meet the school office.\n\nRegards,\n{school}'},
+ {id:'receipt',name:'Fee receipt',kind:'receipt',text:'Dear {parent},\n\nWe have received ₹{amount} towards the fee of {student} (Class {class}) on {date}.\n\nReceipt no: {receipt}\nPayment mode: {mode}\nTotal fee: ₹{total}\nPaid so far: ₹{paid}\nBalance: ₹{pending}\n\nThank you,\n{school}'},
+ {id:'birthday',name:'Birthday wish',kind:'birthday',text:'Dear {student},\n\nEveryone at {school} wishes you a very Happy Birthday! 🎂🎉 May this year bring you lots of learning, joy and success.\n\nWith love and blessings,\n{school}'},
+ {id:'festival',name:'Festival wish',kind:'festival',text:'Dear {parent} and {student},\n\n{school} wishes you and your family a very Happy {festival}! ✨ May this festival bring happiness, health and prosperity to your home.\n\nWarm wishes,\n{school}'},
+ {id:'ptm',name:'Parent-teacher meeting',kind:'general',text:'Dear {parent},\n\nA parent-teacher meeting for Class {class} will be held on ____ at ____. Please attend to discuss the progress of {student}.\n\nThank you,\n{school}'},
+ {id:'holiday',name:'School holiday',kind:'general',text:'Dear {parent},\n\n{school} will remain closed on ____ on account of ____. Classes will resume on ____.\n\nThank you,\n{school}'}
+];
+const DEF_FEST=[
+ ['f-xmas26','Christmas','2026-12-25'],['f-ny27','New Year','2027-01-01'],['f-lohri27','Lohri','2027-01-13'],['f-sank27','Makar Sankranti','2027-01-14'],
+ ['f-rep27','Republic Day','2027-01-26'],['f-shiv27','Maha Shivaratri','2027-03-06'],['f-eid27','Eid ul-Fitr','2027-03-10'],['f-holi27','Holi','2027-03-22'],
+ ['f-ram27','Ram Navami','2027-04-15'],['f-bakrid27','Eid al-Adha (Bakrid)','2027-05-17'],['f-ind27','Independence Day','2027-08-15'],['f-rakhi27','Raksha Bandhan','2027-08-17'],
+ ['f-jan27','Janmashtami','2027-08-25'],['f-gan27','Ganesh Chaturthi','2027-09-04'],['f-gandhi27','Gandhi Jayanti','2027-10-02'],['f-dus27','Dussehra','2027-10-09'],
+ ['f-diw27','Diwali','2027-10-29'],['f-bhai27','Bhai Dooj','2027-10-31'],['f-chhath27','Chhath Puja','2027-11-04'],['f-guru27','Guru Nanak Jayanti','2027-11-14'],['f-xmas27','Christmas','2027-12-25']
+].map(([id,name,date])=>({id,name,date}));
+
+const S={students:{},payments:{},templates:{},sent:{},festivals:{},staff:{},salaries:{},expenses:{},attendance:{},advances:{},vehicles:{},settings:{},sview:'class',scls:'',ff:'pending',fcls:'',stt:'all',stv:'salary',tab:'today',tpl:'reminder'};
+const COLS=['students','payments','templates','sent','festivals','staff','salaries','expenses','attendance','advances','vehicles'];
+let db=null,mode='wait';
+
+/* ---------- storage ---------- */
+function saveLocal(){try{const o={};COLS.forEach(c=>o[c]=S[c]);o.settings=S.settings;localStorage.setItem('sps-data',JSON.stringify(o))}catch(e){}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem('sps-data')||'{}');COLS.forEach(c=>S[c]=o[c]||{});S.settings=o.settings||{}}catch(e){}}
+function setStatus(t){$('#status').textContent=t;$('#status2').textContent=t}
+async function put(col,id,data){
+ const row={...data,id};S[col][id]=row;render();
+ if(mode==='local'){saveLocal();return true}
+ if(!db){toast('Still connecting. Try again in a moment.');return false}
+ try{await db.doc(col+'/'+id).set(row);return true}catch(e){toast('Could not save. '+(e?.message||''));return false}
+}
+async function del(col,id){
+ delete S[col][id];render();
+ if(mode==='local'){saveLocal();return}
+ try{await db.doc(col+'/'+id).delete()}catch(e){toast('Could not delete. '+(e?.message||''))}
+}
+async function saveSettings(o){
+ S.settings={...S.settings,...o};render();
+ if(mode==='local'){saveLocal();return}
+ try{await db.doc('settings/main').set(S.settings)}catch(e){toast('Could not save settings.')}
+}
+let AUTH=null,ME='',OWNER='',signup=false;const C=window.SPS_CONFIG||{};
+function gate(state,info){const g=$('#gate');g.hidden=false;$('#gForm').hidden=!(state==='login');$('#gVerify').hidden=state!=='verify';const sub=$('#gSub'),msg=$('#gMsg');msg.className='gmsg';msg.textContent='';
+ if(state==='login'){sub.textContent=signup?'Create your password. Use the email the owner added as an admin.':'Sign in to the school office.';$('#gGo').textContent=signup?'Create account':'Sign in';$('#gSwitch').textContent=signup?'I already have a password':'First time? Create your password';$('#gPass').autocomplete=signup?'new-password':'current-password'}
+ else if(state==='verify'){sub.textContent='We sent a link to '+info+'. Open it to confirm your email, then come back here.'}
+ else if(state==='setup'){sub.textContent='This app is not connected to its database yet. Fill in config.js (see SETUP.md).'}
+ else if(state==='denied'){sub.textContent=info+' is not on the admin list. Ask the school owner to add this email in Settings, then sign in again.';$('#gVerify').hidden=false;$('#gRecheck').hidden=true;$('#gResend').hidden=true}
+ else sub.textContent=info||''}
+const gerr=t=>{const m=$('#gMsg');m.className='gmsg err';m.textContent=t};
+const ERRS={'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email. Tap "First time? Create your password".','auth/email-already-in-use':'This email already has a password. Sign in instead, or use "Forgot password?".','auth/weak-password':'Use at least 6 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection.','auth/invalid-email':'That email does not look right.'};
+async function connect(){
+ if(!C.firebase||!C.firebase.apiKey||/^PASTE/.test(C.firebase.apiKey)){gate('setup');return}
+ if(!window.firebase){gate('error','Could not load the app. Check your internet and reload.');return}
+ OWNER=String(C.owner||'').trim().toLowerCase();
+ firebase.initializeApp(C.firebase);AUTH=firebase.auth();
+ $('#gForm').onsubmit=async e=>{e.preventDefault();const em=$('#gEmail').value.trim(),pw=$('#gPass').value;$('#gGo').disabled=true;
+  try{if(signup){const r=await AUTH.createUserWithEmailAndPassword(em,pw);await r.user.sendEmailVerification()}else await AUTH.signInWithEmailAndPassword(em,pw)}catch(err){gerr(ERRS[err.code]||err.message)}$('#gGo').disabled=false};
+ $('#gSwitch').onclick=()=>{signup=!signup;gate('login')};
+ $('#gForgot').onclick=async()=>{const em=$('#gEmail').value.trim();if(!em){gerr('Type your email first, then tap "Forgot password?".');return}try{await AUTH.sendPasswordResetEmail(em);$('#gMsg').textContent='Password reset link sent to '+em+'.'}catch(err){gerr(ERRS[err.code]||err.message)}};
+ $('#gResend').onclick=async()=>{try{await AUTH.currentUser.sendEmailVerification();$('#gMsg').textContent='Sent again. Check your inbox and spam folder.'}catch(err){gerr(ERRS[err.code]||err.message)}};
+ $('#gRecheck').onclick=async()=>{await AUTH.currentUser?.reload();const u=AUTH.currentUser;if(u?.emailVerified){await u.getIdToken(true);location.reload()}else gerr('Not confirmed yet. Open the link in the email first.')};
+ $('#gOut').onclick=()=>AUTH.signOut().then(()=>location.reload());
+ AUTH.onAuthStateChanged(u=>{
+  if(!u){gate('login');return}
+  if(!u.emailVerified){gate('verify',u.email);return}
+  ME=String(u.email||'').toLowerCase();
+  if(!db)startDb();
+ });
+}
+async function startDb(){
+ db=firebase.firestore();try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
+ mode='db';setStatus('Loading…');let first=true;
+ const fail=err=>{if(err&&err.code==='permission-denied'){gate('denied',ME)}else setStatus('Connection problem')};
+ const ok=()=>{if(first){first=false;$('#gate').hidden=true}setStatus(navigator.onLine?'Saved online':'Offline, will sync')};
+ const t=setTimeout(()=>setStatus('Slow connection…'),10000);
+ const since=(()=>{const d=new Date();d.setDate(d.getDate()-120);return ymd(d)})();
+ COLS.forEach(c=>{const q=c==='sent'?db.collection(c).where('date','>=',since):db.collection(c);q.onSnapshot(snap=>{
+  const o={};snap.docs.forEach(d=>{const v=d.data();o[d.id]={...v,id:d.id}});S[c]=o;clearTimeout(t);ok();render()},fail)});
+ db.doc('settings/main').onSnapshot(s=>{S.settings=s.exists?{...s.data()}:{};render()},fail);
+ if(ME===OWNER)db.collection('admins').onSnapshot(snap=>{S.admins=snap.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+ addEventListener('online',ok);addEventListener('offline',()=>setStatus('Offline, will sync'));
+}
+
+/* ---------- data helpers ---------- */
+const setg=()=>({...DEF_SET,...S.settings});
+const allStuds=()=>Object.values(S.students).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+const studs=()=>Object.values(S.students).filter(s=>s.cls!=='Passed out').sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+const pays=()=>Object.values(S.payments).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
+const paysOf=id=>pays().filter(p=>p.sid===id);
+const fin=s=>{const from=s.from||'',paid=paysOf(s.id).filter(p=>!from||String(p.date)>=from).reduce((a,p)=>a+(+p.amount||0),0),prev=+s.prevDue||0,total=(+s.fee||0)+prev;return{total,paid,prev,pending:Math.max(0,total-paid)}};
+const tpls=()=>{const m={};DEF_TPL.forEach(t=>m[t.id]={...t,def:true});Object.values(S.templates).forEach(t=>m[t.id]={...m[t.id],...t});return Object.values(m).filter(t=>!t.hidden)};
+const tplOf=kind=>tpls().find(t=>t.kind===kind)||DEF_TPL.find(t=>t.kind===kind);
+const fests=()=>{const m={};DEF_FEST.forEach(f=>m[f.id]={...f});Object.values(S.festivals).forEach(f=>m[f.id]={...m[f.id],...f});return Object.values(m).filter(f=>!f.hidden).sort((a,b)=>a.date.localeCompare(b.date))};
+const CLASSES=['PG','Nursery','LKG','UKG','1','2','3','4','5','6','7','8'];
+const cIdx=c=>{const i=CLASSES.indexOf(c);return i<0?99:i};
+const clsName=c=>!c?'No class':/^\d+$/.test(c)?'Class '+c:c;
+function normCls(c){c=String(c||'').trim();const l=c.toLowerCase().replace(/^class\s*/,'').replace(/(st|nd|rd|th)$/,'').trim();if(/^(pg|p\.g\.?|play\s*group|playgroup|pre[- ]?nursery)$/.test(l))return 'PG';if(/^(nursery|nur)$/.test(l))return 'Nursery';if(l==='lkg')return 'LKG';if(l==='ukg')return 'UKG';if(/^\d+$/.test(l))return String(+l);return c}
+const classes=()=>{const ex=new Set(studs().map(s=>s.cls).filter(Boolean));return [...CLASSES.filter(c=>ex.has(c)),...[...ex].filter(c=>!CLASSES.includes(c)).sort()]};
+const byCls=(a,b)=>cIdx(a.cls)-cIdx(b.cls)||String(a.cls||'').localeCompare(String(b.cls||''))||String(a.name).localeCompare(String(b.name));
+const seg=(items,cur,act)=>items.map(([v,l,n])=>'<button data-act="'+act+'" data-id="'+esc(v)+'" aria-pressed="'+(v===cur)+'">'+esc(l)+(n!=null?' <small>'+esc(n)+'</small>':'')+'</button>').join('');
+function waNum(ph){let d=String(ph||'').replace(/\D/g,'');const cc=String(setg().cc||'91').replace(/\D/g,'');if(d.length===11&&d[0]==='0')d=d.slice(1);if(d.length===10)d=cc+d;return d}
+const waLink=(ph,text)=>'https://wa.me/'+waNum(ph)+'?text='+encodeURIComponent(text);
+function ageOn(dob,day){if(!dob)return '';const [y,m,d]=dob.split('-').map(Number),[Y,M,D]=day.split('-').map(Number);return Y-y-((M<m||(M===m&&D<d))?1:0)}
+function isBday(s,day){if(!s.dob)return false;const md=s.dob.slice(5),[Y]=day.split('-').map(Number);const leap=(Y%4===0&&Y%100!==0)||Y%400===0;return md===day.slice(5)||(md==='02-29'&&!leap&&day.slice(5)==='02-28')}
+function fill(text,s,p,extra={}){
+ const f=fin(s),st=setg();
+ const map={student:s.name,parent:s.parent||'Parent',class:s.cls||'',phone:s.phone||'',total:money(f.total),paid:money(f.paid),pending:money(f.pending),school:st.school,
+  amount:p?money(p.amount):'',date:fmtDate(p?p.date:td()),receipt:p?p.rno||'':'',mode:p?p.mode||'':'',age:ageOn(s.dob,td()),festival:extra.festival||'the festival'};
+ return String(text).replace(/\{(\w+)\}/g,(m,k)=>k in map?String(map[k]):m);
+}
+const sentOn=(sid,kind,day,ref)=>Object.values(S.sent).find(x=>x.sid===sid&&x.kind===kind&&x.date===day&&(!ref||x.ref===ref));
+const lastSent=(sid,kind)=>Object.values(S.sent).filter(x=>x.sid===sid&&x.kind===kind).sort((a,b)=>(b.at||0)-(a.at||0))[0];
+function logSent(sid,kind,tpl,ref){const id='m'+td().replace(/-/g,'')+'-'+sid+'-'+kind+(ref?'-'+ref:'');put('sent',id,{sid,kind,tpl,ref:ref||'',date:td(),at:Date.now()})}
+function nextReceipt(){const pre=setg().prefix||'SPS',y=new Date().getFullYear();let n=0;Object.values(S.payments).forEach(p=>{const m=String(p.rno||'').match(/(\d+)$/);if(m)n=Math.max(n,+m[1])});return pre+'-'+y+'-'+String(n+1).padStart(4,'0')}
+
+/* ---------- ui helpers ---------- */
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)}
+const M=$('#modal');
+function modal(html){M.innerHTML='<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>';M.hidden=false;M.scrollTop=0;M.querySelector('[autofocus]')?.focus()}
+function close(){M.hidden=true;M.innerHTML=''}
+M.addEventListener('click',e=>{if(e.target===M)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)close()});
+function ask(text,yes,label='Delete'){modal('<h2>Are you sure?</h2><p>'+esc(text)+'</p><div class="foot"><button data-act="close">Cancel</button><button class="pri" id="askYes">'+esc(label)+'</button></div>');$('#askYes').onclick=()=>{close();yes()}}
+function waBtn(s,text,kind,tpl,ref,label='Send on WhatsApp',cls=''){
+ if(!s.phone)return '<span class="tag">No phone number</span>';
+ return '<a class="btn wa '+cls+'" target="_blank" rel="noopener" href="'+esc(waLink(s.phone,text))+'" data-act="sent" data-sid="'+esc(s.id)+'" data-kind="'+esc(kind)+'" data-tpl="'+esc(tpl)+'" data-ref="'+esc(ref||'')+'">'+esc(label)+'</a>';
+}
+const opts=(arr,sel)=>arr.map(([v,l])=>'<option value="'+esc(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+esc(l)+'</option>').join('');
+function classSelect(el,first,old){const v=el.value;el.innerHTML=opts([['',first],...classes().map(c=>[c,clsName(c)]),...(old&&allStuds().some(s=>s.cls==='Passed out')?[['Passed out','Passed out']]:[])],v)}
+
+/* ---------- render ---------- */
+function render(){
+ const st=setg();$('#schoolName').textContent=st.school;$('#schoolName2').textContent=st.school;
+ document.querySelectorAll('nav button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));const mb=$('nav .more');mb&&mb.setAttribute('aria-selected',['staff','expenses','settings'].includes(S.tab));
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+S.tab);
+ const _r=({today:rToday,students:rStudents,fees:rFees,staff:rStaff,expenses:rExpenses,messages:rMessages,settings:rSettings})[S.tab];_r();avatars();
+}
+function rToday(){
+ const day=td(),now=new Date(),all=studs();
+ $('#todayTitle').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ let col=0,pen=0,nd=0,month=0;const mk=day.slice(0,7);
+ all.forEach(s=>{const f=fin(s);pen+=f.pending;if(f.pending>0)nd++});
+ pays().forEach(p=>{col+=+p.amount||0;if(String(p.date).startsWith(mk))month+=+p.amount||0});
+ $('#figs').innerHTML=[[all.length,'Students'],['₹'+money(month),'Collected this month'],['₹'+money(col),'Collected in total'],['₹'+money(pen),nd+' students with fee pending',pen>0?'alert':'']]
+  .map(([b,s,c])=>'<div class="fig '+(c||'')+'"><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
+ const bt=tplOf('birthday'),bd=all.filter(s=>isBday(s,day));
+ $('#bdToday').innerHTML=bd.length?bd.map(s=>{const done=sentOn(s.id,'birthday',day);return '<div class="row"><div class="who"><b>'+esc(s.name)+'</b><span>'+esc(clsName(s.cls))+' · turns '+esc(ageOn(s.dob,day))+'</span></div>'+waBtn(s,fill(bt.text,s),'birthday',bt.id,'',done?'Wished ✓':'Send wish',done?'done':'')+'</div>'}).join('')
+  :'<div class="empty">No birthdays today.</div>';
+ const up=[];for(let i=1;i<=7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const k=ymd(d);all.filter(s=>isBday(s,k)).forEach(s=>up.push(s.name+' ('+fmtDate(k).split(' ').slice(0,2).join(' ')+')'))}
+ $('#bdNext').textContent=up.length?'Coming up this week: '+up.join(', '):'';
+ const fl=fests(),ft=fl.filter(f=>f.date===day),fu=fl.filter(f=>f.date>day).slice(0,3);
+ $('#festToday').innerHTML=(ft.length?ft.map(f=>'<div class="row"><div class="who"><b>'+esc(f.name)+' is today</b><span>Wish all '+all.length+' families</span></div><button class="wa" data-act="festSend" data-id="'+esc(f.id)+'">Send wishes</button></div>').join(''):'<div class="empty">No festival today.</div>')
+  +(fu.length?'<p class="step">Coming up</p><div class="list">'+fu.map(f=>'<div class="row"><div class="who"><b>'+esc(f.name)+'</b><span>'+esc(fmtDate(f.date))+'</span></div><button class="sm" data-act="festSend" data-id="'+esc(f.id)+'">Wish now</button></div>').join('')+'</div>':'');
+ salToday();
+ const rt=tplOf('receipt'),rp=pays().slice(0,6);
+ $('#recent').innerHTML=rp.length?rp.map(p=>{const s=S.students[p.sid];if(!s)return '';return '<div class="row"><div class="who"><b>'+esc(s.name)+' · ₹'+money(p.amount)+'</b><span>'+esc(fmtDate(p.date))+' · '+esc(p.rno||'')+'</span></div>'+waBtn(s,fill(rt.text,s,p),'receipt',rt.id,p.id,sentOn(s.id,'receipt',day,p.id)?'Sent ✓':'Send receipt','sm')+'</div>'}).join('')
+  :'<div class="empty">No payments recorded yet.</div>';
+ if(!all.length)$('#bdToday').innerHTML='<div class="empty">Add your students to see birthdays here.<br><br><button class="pri" data-act="goStudents">Add students</button></div>';
+}
+function match(s,q){q=q.trim().toLowerCase();return !q||[s.name,s.parent,s.phone,s.cls].some(v=>String(v||'').toLowerCase().includes(q))}
+function stRow(s){const f=fin(s);return '<div class="row click" data-act="viewStudent" data-id="'+esc(s.id)+'" tabindex="0"><div class="who"><b>'+esc(s.name)+'</b><span>'+esc(s.parent||'')+(s.parent?' · ':'')+esc(s.phone||'No phone')+'</span></div><span class="tag">'+esc(clsName(s.cls))+'</span><span class="meta">Born '+esc(fmtDate(s.dob)||'–')+'</span><span class="amt '+(f.pending?'due':'paid')+'">'+(f.pending?'₹'+money(f.pending)+' due':(f.total?'Paid up':''))+'</span></div>'}
+const vans=()=>Object.values(S.vehicles).sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true}));
+const vanOf=s=>s.van&&S.vehicles[s.van]?S.vehicles[s.van]:null;
+function rVans(){
+ const l=vans(),act=studs(),own=act.filter(s=>!vanOf(s)).length,rides=act.length-own;
+ $('#vbox').innerHTML='<div class="figs"><div class="fig"><b>'+rides+'</b><span>students come by van or taxi</span></div><div class="fig"><b>'+own+'</b><span>come on their own or with parents</span></div><div class="fig"><b>'+l.length+'</b><span>vans and taxis</span></div></div>'
+  +'<div class="bar"><button class="pri" data-act="addVan">Add van or taxi</button>'+(rides?'<button class="wa" data-act="vanNotice" data-id="all">Message all van and taxi families</button>':'')+'</div>'
+  +(l.length?l.map(v=>{const st=act.filter(s=>s.van===v.id).sort(byCls),drv={id:v.id,phone:v.phone};
+   return '<div class="card" style="margin-bottom:14px"><div class="bar" style="margin-bottom:8px"><div style="flex:1 1 220px"><h3 style="margin:0">'+esc(v.name)+' <span class="tag k">'+esc(v.type||'Van')+'</span></h3><span class="meta">'+(v.driver?'Driver '+esc(v.driver):'No driver added')+(v.phone?' · '+esc(v.phone):'')+(v.route?' · '+esc(v.route):'')+' · '+st.length+' student'+(st.length===1?'':'s')+'</span></div>'
+    +(v.phone?waBtn(drv,'Hello '+(v.driver||'')+', ','driver','driver','','WhatsApp driver','sm'):'')
+    +(st.length?'<button class="sm wa" data-act="vanNotice" data-id="'+esc(v.id)+'">Message these parents</button>':'')+'<button class="sm" data-act="editVan" data-id="'+esc(v.id)+'">Edit</button></div>'
+    +'<div class="list">'+(st.length?st.map(stRow).join(''):'<div class="empty">No students in this '+esc((v.type||'van').toLowerCase())+' yet. Edit a student and choose it under "Comes to school by".</div>')+'</div></div>'}).join('')
+  :'<div class="empty">No vans or taxis yet. Add each one with its driver, then choose it on each student who uses it.</div>');
+}
+function vanForm(id){
+ const v=id?S.vehicles[id]:{type:'Van'};
+ modal('<h2>'+(id?'Edit':'Add')+' van or taxi</h2><form id="vf"><div class="two"><div><label for="v-name">Name or number *</label><input id="v-name" required autofocus placeholder="e.g. Van 1, UP 32 AB 1234" value="'+esc(v.name||'')+'"></div><div><label for="v-type">Type</label><select id="v-type">'+opts(['Van','Taxi','Auto','Bus','E-rickshaw'].map(t=>[t,t]),v.type)+'</select></div></div>'
+  +'<div class="two"><div><label for="v-driver">Driver name</label><input id="v-driver" value="'+esc(v.driver||'')+'"></div><div><label for="v-phone">Driver phone</label><input id="v-phone" type="tel" inputmode="tel" value="'+esc(v.phone||'')+'"></div></div>'
+  +'<label for="v-route">Route or areas</label><input id="v-route" placeholder="e.g. Civil Lines, Station Road" value="'+esc(v.route||'')+'">'
+  +'<div class="foot">'+(id?'<button type="button" class="ghost danger left" id="v-del">Delete</button>':'')+'<button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>');
+ $('#vf').onsubmit=e=>{e.preventDefault();put('vehicles',id||uid('v'),{name:$('#v-name').value.trim(),type:$('#v-type').value,driver:$('#v-driver').value.trim(),phone:$('#v-phone').value.trim(),route:$('#v-route').value.trim(),at:v.at||Date.now()});close();toast('Saved')};
+ $('#v-del')&&($('#v-del').onclick=()=>ask('Delete '+v.name+'? Its students will show as coming on their own.',()=>{del('vehicles',id);toast('Deleted')}));
+}
+function rStudents(){
+ $('#sview').innerHTML=seg([['class','By class'],['van','Van and taxi',studs().filter(s=>vanOf(s)).length]],S.sview,'sview');
+ const isV=S.sview==='van';$('#vbox').hidden=!isV;$('#sseg').hidden=isV;$('#slist').hidden=isV;
+ if(isV)return rVans();
+ const act=studs(),q=$('#sq').value,c=S.scls,ex=[...new Set(act.map(s=>s.cls).filter(x=>x&&!CLASSES.includes(x)))].sort(),po=allStuds().filter(s=>s.cls==='Passed out');
+ $('#sseg').innerHTML=seg([['','All students',act.length],...[...CLASSES,...ex].map(k=>[k,clsName(k),act.filter(s=>s.cls===k).length]),...(act.some(s=>!s.cls)?[['-','No class',act.filter(s=>!s.cls).length]]:[]),...(po.length?[['Passed out','Passed out',po.length]]:[])],c,'scls');
+ const l=(c==='Passed out'?po:act.filter(s=>!c||(c==='-'?!s.cls:s.cls===c))).filter(s=>match(s,q)).sort(byCls);
+ if(!l.length){$('#slist').innerHTML='<div class="empty">'+(act.length?(q?'No students match.':'No students in '+esc(clsName(c==='-'?'':c))+' yet.'):'No students yet. Add them one by one, or import a list from Excel.')+'</div>';return}
+ $('#slist').innerHTML=c?l.map(stRow).join(''):[...CLASSES,...ex,''].map(k=>{const g=l.filter(s=>(s.cls||'')===k);return g.length?'<h3 class="grp"><span>'+esc(clsName(k))+'</span><span class="meta">'+g.length+' student'+(g.length>1?'s':'')+'</span></h3><div class="list">'+g.map(stRow).join('')+'</div>':''}).join('');
+}
+function rFees(){
+ const q=$('#fq').value,rt=tplOf('reminder'),c=S.fcls,inC=studs().filter(s=>!c||s.cls===c).sort(byCls).map(s=>[s,fin(s)]);
+ const pen=inC.filter(([,f])=>f.pending>0),pd=inC.filter(([,f])=>f.total>0&&f.pending===0);
+ $('#fseg').innerHTML=seg([['pending','Pending',pen.length],['paid','Paid',pd.length],['all','All students',inC.length]],S.ff,'ff');
+ $('#fcseg').innerHTML=seg([['','All classes'],...classes().map(k=>[k,clsName(k)])],c,'fcls');
+ const tot=inC.reduce((a,[,f])=>a+f.total,0),got=inC.reduce((a,[,f])=>a+f.paid,0),due=pen.reduce((a,[,f])=>a+f.pending,0);
+ $('#ffigs').innerHTML=[['₹'+money(due),'Pending from '+pen.length+' students',due?'alert':''],['₹'+money(got),'Collected'],['₹'+money(tot),'Total fees'+(c?' in '+clsName(c):'')]].map(([b,t,k])=>'<div class="fig '+(k||'')+'"><b>'+esc(b)+'</b><span>'+esc(t)+'</span></div>').join('');
+ $('#remindAllBtn').textContent='Remind all pending ('+pen.length+')';$('#remindAllBtn').classList.toggle('dis',!pen.length);
+ const l=(S.ff==='pending'?pen:S.ff==='paid'?pd:inC).filter(([s])=>match(s,q));
+ $('#flist').innerHTML=l.length?l.map(([s,f])=>{const pc=f.total?Math.min(100,f.paid/f.total*100):0,ls=lastSent(s.id,'reminder');
+  return '<div class="row"><div class="who"><b class="click" data-act="viewStudent" data-id="'+esc(s.id)+'" style="cursor:pointer">'+esc(s.name)+'</b><span>'+esc(clsName(s.cls))+' · Paid ₹'+money(f.paid)+' of ₹'+money(f.total)+(ls?' · Reminded '+esc(fmtDate(ls.date)):'')+'</span></div><div class="prog" aria-hidden="true"><i style="width:'+pc+'%"></i></div><span class="amt '+(f.pending?'due':'paid')+'">'+(f.pending?'₹'+money(f.pending)+' due':'Paid up')+'</span><div class="acts"><button class="sm" data-act="addPayment" data-id="'+esc(s.id)+'">Record payment</button>'+(f.pending?waBtn(s,fill(rt.text,s),'reminder',rt.id,'',sentOn(s.id,'reminder',td())?'Reminded ✓':'Remind','sm'):'')+'</div></div>'}).join('')
+  :'<div class="empty">'+(S.ff==='pending'?'No pending fees'+(c?' in '+esc(clsName(c)):'')+'. 🎉':S.ff==='paid'?'No one has paid in full yet.':'No students yet.')+'</div>';
+}
+function rMessages(){
+ const ts=tpls();if(!ts.find(t=>t.id===S.tpl))S.tpl=ts[0]?.id;
+ const KIND={reminder:'Fee reminder',receipt:'Receipt',birthday:'Birthday',festival:'Festival',general:'General'};
+ $('#tpls').innerHTML=ts.map(t=>'<button class="tpl" data-act="pickTpl" data-id="'+esc(t.id)+'" aria-pressed="'+(t.id===S.tpl)+'"><b>'+esc(t.name)+'</b><span class="tag k" style="align-self:flex-start">'+esc(KIND[t.kind]||'General')+'</span><p>'+esc(t.text)+'</p></button>').join('');
+ classSelect($('#mcls'),'All classes');
+ const q=$('#mq').value,c=$('#mcls').value,t=ts.find(x=>x.id===S.tpl);
+ let l=studs().filter(s=>match(s,q)&&(!c||s.cls===c));
+ if(t?.kind==='reminder')l=l.filter(s=>fin(s).pending>0);
+ if(t?.kind==='receipt')l=l.filter(s=>paysOf(s.id).length);
+ $('#sendGroupBtn').classList.toggle('dis',!l.length||t?.kind==='receipt');
+ $('#mlist').innerHTML=l.length?l.map(s=>{const ls=t&&lastSent(s.id,t.kind);return '<div class="row click" data-act="openSend" data-id="'+esc(s.id)+'" tabindex="0"><div class="who"><b>'+esc(s.name)+'</b><span>'+esc(s.parent||'')+' · '+esc(s.phone||'No phone')+'</span></div><span class="tag">'+esc(clsName(s.cls))+'</span>'+(ls?'<span class="meta">Last sent '+esc(fmtDate(ls.date))+'</span>':'')+'</div>'}).join('')
+  :'<div class="empty">'+(t?.kind==='reminder'?'No students have pending fees.':t?.kind==='receipt'?'No payments recorded yet.':'No students yet.')+'</div>';
+}
+function rSettings(){
+ const st=setg();
+ [['set-school','school'],['set-cc','cc'],['set-prefix','prefix'],['set-salfor','salfor']].forEach(([i,k])=>{const e=$('#'+i);if(document.activeElement!==e&&!e.dataset.dirty)e.value=st[k]||''});
+ $('#accInfo').textContent=ME?'Signed in as '+ME+(ME===OWNER?' (owner)':' (admin)'):'';$('#adminBox').hidden=ME!==OWNER;
+ $('#adminList').innerHTML=(S.admins||[]).length?(S.admins||[]).map(a=>'<div class="row"><div class="who"><b>'+esc(a.id)+'</b><span>Added '+esc(fmtDate(a.date))+'</span></div><button class="sm ghost danger" data-act="delAdmin" data-id="'+esc(a.id)+'">Remove</button></div>').join(''):'<div class="empty">Only you (the owner) can open the app right now.</div>';
+ $('#festList').innerHTML=fests().map(f=>'<div class="row"><div class="who"><b>'+esc(f.name)+'</b><span>'+esc(fmtDate(f.date))+(f.date<td()?' · past':'')+'</span></div><button class="sm ghost" data-act="editFest" data-id="'+esc(f.id)+'">Edit</button></div>').join('');
+}
+
+const AVC=['#7a1f2b','#1d6b5f','#3d5a99','#a0522d','#6b4c9a','#2f7d32','#b5651d','#00838f','#8e3b5f','#4e6e1e'];
+function avatars(){document.querySelectorAll('#slist .row>.who,#flist .row>.who,#mlist .row>.who,#stlist .row>.who,#attlist .row>.who,#bdToday .row>.who,#recent .row>.who,#ql .row>.who,#vbox .row>.who').forEach(w=>{if(w.querySelector('.av'))return;const b=w.querySelector('b');if(!b)return;const n=b.textContent.split(' · ')[0].trim(),ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;const a=document.createElement('span');a.className='av';a.style.background=AVC[h%AVC.length];a.textContent=ini||'?';a.setAttribute('aria-hidden','true');const box=document.createElement('div');while(w.firstChild)box.appendChild(w.firstChild);w.append(a,box)})}
+function moreMenu(){modal('<h2>More</h2><div class="morelist">'+[['staff','Staff','Teachers, workers, labours, attendance, salary'],['expenses','Expenses','Spending and money left each month'],['settings','Settings','School details, festivals, new session']].map(([t,l,d])=>'<button data-tab="'+t+'"><span style="text-align:left"><b style="display:block">'+l+'</b><span class="meta" style="font-weight:400">'+d+'</span></span></button>').join('')+'</div>')}
+
+/* ---------- forms ---------- */
+function studentForm(id){
+ const s=id?S.students[id]:{};
+ modal('<h2>'+(id?'Edit student':'Add student')+'</h2><form id="sf">'
+  +'<label for="f-name">Student name *</label><input id="f-name" required autofocus value="'+esc(s.name||'')+'">'
+  +'<div class="two"><div><label for="f-cls">Class</label><select id="f-cls">'+opts([['','Choose class'],...CLASSES.map(c=>[c,clsName(c)]),...(s.cls&&!CLASSES.includes(s.cls)?[[s.cls,s.cls]]:[])],s.cls||(S.scls!=='-'&&S.scls!=='Passed out'?S.scls:'')||'')+'</select></div><div><label for="f-dob">Date of birth</label><input id="f-dob" type="date" value="'+esc(s.dob||'')+'"></div></div>'
+  +'<label for="f-parent">Parent name</label><input id="f-parent" value="'+esc(s.parent||'')+'">'
+  +'<label for="f-phone">Parent WhatsApp number *</label><input id="f-phone" type="tel" inputmode="tel" required placeholder="10-digit mobile number" value="'+esc(s.phone||'')+'">'
+  +'<label for="f-fee">Total fee for this session (₹)</label><input id="f-fee" type="number" min="0" inputmode="numeric" value="'+esc(s.fee||'')+'">'
+  +'<label for="f-van">Comes to school by</label><select id="f-van">'+opts([['','On their own or with parents'],...vans().map(v=>[v.id,v.name+' ('+(v.type||'Van')+(v.driver?', '+v.driver:'')+')'])],s.van||'')+'</select>'+(vans().length?'':'<p class="meta">Add vans and taxis in Students → Van and taxi to choose one here.</p>')
+  +'<label for="f-notes">Notes</label><input id="f-notes" value="'+esc(s.notes||'')+'">'
+  +'<div class="foot">'+(id?'<button type="button" class="ghost danger left" data-act="delStudent" data-id="'+esc(id)+'">Delete</button>':'')+'<button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>');
+ $('#sf').onsubmit=e=>{e.preventDefault();const nid=id||uid('s');
+  put('students',nid,{name:$('#f-name').value.trim(),cls:$('#f-cls').value,dob:$('#f-dob').value,parent:$('#f-parent').value.trim(),phone:$('#f-phone').value.trim(),fee:+$('#f-fee').value||0,van:$('#f-van').value,notes:$('#f-notes').value.trim(),at:s.at||Date.now()});
+  close();toast(id?'Student updated':'Student added')};
+}
+function viewStudent(id){
+ const s=S.students[id];if(!s)return;const f=fin(s),rt=tplOf('receipt'),ps=paysOf(id);
+ modal('<h2>'+esc(s.name)+'</h2><dl class="info"><dt>Class</dt><dd>'+esc(s.cls||'–')+'</dd><dt>Parent</dt><dd>'+esc(s.parent||'–')+'</dd><dt>Phone</dt><dd>'+esc(s.phone||'–')+'</dd><dt>Transport</dt><dd>'+(()=>{const v=vanOf(s);return v?esc(v.name)+(v.driver?' · driver '+esc(v.driver):'')+(v.phone?' · '+esc(v.phone):''):'On their own or with parents'})()+'</dd><dt>Born</dt><dd>'+esc(fmtDate(s.dob)||'–')+(s.dob?' (age '+esc(ageOn(s.dob,td()))+')':'')+'</dd>'+(s.notes?'<dt>Notes</dt><dd>'+esc(s.notes)+'</dd>':'')+(s.from?'<dt>Session from</dt><dd>'+esc(fmtDate(s.from))+'</dd>':'')+'</dl>'
+  +(f.prev?'<div class="warn">Total includes ₹'+money(f.prev)+' unpaid from last session.</div>':'')
+  +'<div class="figs" style="margin:14px 0 8px"><div class="fig"><b>₹'+money(f.total)+'</b><span>Total fee</span></div><div class="fig"><b class="paid">₹'+money(f.paid)+'</b><span>Paid</span></div><div class="fig '+(f.pending?'alert':'')+'"><b>₹'+money(f.pending)+'</b><span>'+(f.pending?'Pending':'Nothing pending')+'</span></div></div>'
+  +'<div class="prog" style="max-width:none;margin-bottom:14px" aria-hidden="true"><i style="width:'+(f.total?Math.min(100,f.paid/f.total*100):0)+'%"></i></div>'
+  +'<div class="chips"><button class="wa" data-act="openSend" data-id="'+esc(id)+'">Send a message</button><button data-act="addPayment" data-id="'+esc(id)+'">Record payment</button><button data-act="editStudent" data-id="'+esc(id)+'">Edit</button></div>'
+  +'<p class="step">Payments</p><div class="list">'+(ps.length?ps.map(p=>'<div class="row"><div class="who"><b>₹'+money(p.amount)+'</b><span>'+esc(fmtDate(p.date))+' · '+esc(p.mode||'')+' · '+esc(p.rno||'')+'</span></div>'+waBtn(s,fill(rt.text,s,p),'receipt',rt.id,p.id,'Send receipt','sm')+'<button class="sm ghost danger" data-act="delPayment" data-id="'+esc(p.id)+'">Delete</button></div>').join(''):'<div class="empty">No payments yet.</div>')+'</div>'
+  +'<div class="foot"><button data-act="close">Close</button></div>');
+}
+function paymentForm(sid){
+ const l=studs();if(!l.length){toast('Add a student first');return}
+ modal('<h2>Record payment</h2><form id="pf"><label for="p-sid">Student</label><select id="p-sid">'+opts(l.map(s=>[s.id,s.name+(s.cls?' ('+clsName(s.cls)+')':'')]),sid||'')+'</select><p class="meta" id="p-due"></p>'
+  +'<div class="two"><div><label for="p-amt">Amount paid (₹) *</label><input id="p-amt" type="number" min="1" inputmode="numeric" required autofocus></div><div><label for="p-date">Date</label><input id="p-date" type="date" value="'+td()+'"></div></div>'
+  +'<label for="p-mode">Payment mode</label><select id="p-mode">'+opts([['Cash','Cash'],['UPI','UPI'],['Bank transfer','Bank transfer'],['Cheque','Cheque']],'Cash')+'</select>'
+  +'<label for="p-note">Note (optional)</label><input id="p-note" placeholder="e.g. April–June tuition">'
+  +'<div class="foot"><button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save payment</button></div></form>');
+ const due=()=>{const s=S.students[$('#p-sid').value];if(s){const f=fin(s);$('#p-due').textContent='Fee ₹'+money(f.total)+' · paid ₹'+money(f.paid)+' · pending ₹'+money(f.pending)}};
+ $('#p-sid').onchange=due;due();
+ $('#pf').onsubmit=async e=>{e.preventDefault();const s=S.students[$('#p-sid').value],amt=+$('#p-amt').value;if(!s||!(amt>0))return;
+  const id=uid('p'),p={sid:s.id,amount:amt,date:$('#p-date').value||td(),mode:$('#p-mode').value,note:$('#p-note').value.trim(),rno:nextReceipt(),at:Date.now()};
+  await put('payments',id,p);const rt=tplOf('receipt'),text=fill(rt.text,s,{...p,id});
+  modal('<h2>Payment saved</h2><p>₹'+money(amt)+' from '+esc(s.name)+'. Receipt '+esc(p.rno)+'.</p><label for="rcpt">Receipt message</label><textarea id="rcpt">'+esc(text)+'</textarea><div class="foot"><button data-act="close">Done</button>'+waBtn(s,text,'receipt',rt.id,id,'Send receipt on WhatsApp')+'</div>');
+  bindLive(s);};
+}
+function bindLive(s){const ta=M.querySelector('textarea'),a=M.querySelector('a.wa');if(ta&&a&&s.phone)ta.oninput=()=>a.href=waLink(s.phone,ta.value)}
+function openSend(sid,tid){
+ const s=S.students[sid];if(!s)return;const ts=tpls();let t=ts.find(x=>x.id===(tid||S.tpl))||ts[0];
+ const draw=()=>{const ps=paysOf(sid),pid=$('#ms-pay')?.value||ps[0]?.id,p=ps.find(x=>x.id===pid),fs=fests(),fid=$('#ms-fest')?.value||(fs.find(f=>f.date>=td())||fs[0])?.id,fe=fs.find(f=>f.id===fid);
+  const text=fill(t.text,s,t.kind==='receipt'?p:null,{festival:fe?.name});
+  modal('<h2>Send to '+esc(s.parent||s.name)+'</h2><p class="meta">'+esc(s.name)+' · '+esc(clsName(s.cls))+' · '+esc(s.phone||'no phone number')+'</p>'
+   +'<label for="ms-tpl">Message</label><select id="ms-tpl">'+opts(ts.map(x=>[x.id,x.name]),t.id)+'</select>'
+   +(t.kind==='receipt'?(ps.length?'<label for="ms-pay">Payment</label><select id="ms-pay">'+opts(ps.map(x=>[x.id,'₹'+money(x.amount)+' on '+fmtDate(x.date)+' ('+(x.rno||'')+')']),pid)+'</select>':'<div class="warn">No payments recorded for this student yet.</div>'):'')
+   +(t.kind==='festival'?'<label for="ms-fest">Festival</label><select id="ms-fest">'+opts(fs.map(f=>[f.id,f.name+' · '+fmtDate(f.date)]),fid)+'</select>':'')
+   +'<label for="ms-text">You can change the text before sending</label><textarea id="ms-text">'+esc(text)+'</textarea>'
+   +(s.phone?'':'<div class="warn">Add a phone number for this student to send messages.</div>')
+   +'<div class="foot"><button data-act="close">Cancel</button>'+waBtn(s,text,t.kind,t.id,t.kind==='receipt'?pid:(t.kind==='festival'?fid:''))+'</div>');
+  $('#ms-tpl').onchange=e=>{t=ts.find(x=>x.id===e.target.value);draw()};
+  $('#ms-pay')&&($('#ms-pay').onchange=draw);$('#ms-fest')&&($('#ms-fest').onchange=draw);
+  bindLive(s);
+ };
+ draw();
+}
+function queue(list,title,make,kind,tid,ref){
+ if(!list.length){toast('Nobody to send to');return}
+ const draw=()=>{M.querySelector('#ql').innerHTML=list.map(s=>{const done=sentOn(s.id,kind,td(),ref);return '<div class="row"><div class="who"><b>'+esc(s.name)+'</b><span>'+esc(s.parent||'')+' · '+esc(clsName(s.cls))+'</span></div>'+waBtn(s,make(s),kind,tid,ref,done?'Sent ✓':'Send','sm'+(done?' done':''))+'</div>'}).join('');avatars()};
+ modal('<h2>'+esc(title)+'</h2><p class="meta">Tap Send for each family. WhatsApp opens with the message ready; press Send there, then come back for the next one. Sent ones turn green.</p><div class="list" id="ql"></div><div class="foot"><button data-act="close">Done</button></div>');
+ draw();M._redraw=draw;
+}
+function tplForm(id){
+ const t=id?tpls().find(x=>x.id===id):{name:'',kind:'general',text:''};if(!t)return;
+ const PH=['student','parent','class','total','paid','pending','amount','date','receipt','mode','festival','age','school'];
+ modal('<h2>'+(id?'Edit message':'New message')+'</h2><form id="tf"><label for="t-name">Message name *</label><input id="t-name" required value="'+esc(t.name)+'">'
+  +'<label for="t-kind">Type</label><select id="t-kind">'+opts([['general','General'],['reminder','Fee reminder (shows students with dues)'],['receipt','Fee receipt (uses a payment)'],['birthday','Birthday wish'],['festival','Festival wish']],t.kind)+'</select>'
+  +'<label for="t-text">Text *</label><textarea id="t-text" required>'+esc(t.text)+'</textarea>'
+  +'<p class="meta">Tap to insert details that fill in for each student:</p><div class="chips">'+PH.map(p=>'<button type="button" class="ph" data-ph="'+p+'">{'+p+'}</button>').join('')+'</div>'
+  +'<div class="foot">'+(id?'<button type="button" class="ghost danger left" id="t-del">Delete</button>':'')+'<button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>');
+ M.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const ta=$('#t-text'),v='{'+b.dataset.ph+'}',i=ta.selectionStart??ta.value.length;ta.value=ta.value.slice(0,i)+v+ta.value.slice(ta.selectionEnd??i);ta.focus();ta.selectionStart=ta.selectionEnd=i+v.length});
+ $('#tf').onsubmit=e=>{e.preventDefault();const nid=id||uid('t');put('templates',nid,{name:$('#t-name').value.trim(),kind:$('#t-kind').value,text:$('#t-text').value,hidden:false});S.tpl=nid;close();toast('Message saved')};
+ $('#t-del')&&($('#t-del').onclick=()=>ask('Delete the message "'+t.name+'"?',()=>{t.def?put('templates',id,{...t,hidden:true}):del('templates',id);toast('Message deleted')}));
+}
+function festForm(id){
+ const f=id?fests().find(x=>x.id===id):{name:'',date:td()};if(!f)return;
+ modal('<h2>'+(id?'Edit festival':'Add festival')+'</h2><form id="ff2"><label for="fe-name">Festival name *</label><input id="fe-name" required autofocus value="'+esc(f.name)+'"><label for="fe-date">Date *</label><input id="fe-date" type="date" required value="'+esc(f.date)+'">'
+  +'<div class="foot">'+(id?'<button type="button" class="ghost danger left" id="fe-del">Remove</button>':'')+'<button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>');
+ $('#ff2').onsubmit=e=>{e.preventDefault();put('festivals',id||uid('f'),{name:$('#fe-name').value.trim(),date:$('#fe-date').value,hidden:false});close()};
+ $('#fe-del')&&($('#fe-del').onclick=()=>{put('festivals',id,{...f,hidden:true});close()});
+}
+function parseDob(v){v=String(v||'').trim();let m=v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);if(m)return m[3]+'-'+pad(m[2])+'-'+pad(m[1]);return ''}
+function importForm(){
+ modal('<h2>Import a list</h2><p class="meta">Copy rows from Excel or Google Sheets and paste them here. Columns in this order:</p><div class="note">Student name, Parent name, Phone, Date of birth (DD-MM-YYYY), Class (PG, Nursery, LKG, UKG, 1 to 8), Total fee</div><textarea id="imp" placeholder="Aarav Sharma, Rakesh Sharma, 9876543210, 14-03-2015, 5, 24000"></textarea><p class="meta" id="impInfo"></p><div class="foot"><button data-act="close">Cancel</button><button class="pri" id="impGo">Import</button></div>');
+ const parse=()=>$('#imp').value.split(/\r?\n/).map(l=>l.split(/\t|,/).map(x=>x.trim())).filter(r=>r[0]&&!/^(student )?name$/i.test(r[0]));
+ $('#imp').oninput=()=>{$('#impInfo').textContent=parse().length+' students found'};
+ $('#impGo').onclick=async()=>{const rows=parse();if(!rows.length)return;$('#impGo').disabled=true;let n=0;
+  for(const r of rows){await put('students',uid('s'),{name:r[0],parent:r[1]||'',phone:r[2]||'',dob:parseDob(r[3]),cls:normCls(r[4]),fee:+String(r[5]||'').replace(/[^\d.]/g,'')||0,notes:'',at:Date.now()});n++;$('#impInfo').textContent='Imported '+n+' of '+rows.length}
+  close();toast(n+' students imported')};
+}
+async function copy(text,what){try{await navigator.clipboard.writeText(text);toast(what+' copied. Paste into Excel or Google Sheets.')}catch(e){modal('<h2>Copy '+esc(what)+'</h2><p class="meta">Select all and copy.</p><textarea>'+esc(text)+'</textarea><div class="foot"><button data-act="close">Close</button></div>')}}
+const tsv=rows=>rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+
+/* ---------- staff, expenses, notices ---------- */
+const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+const fmtMonth=k=>{const [y,m]=String(k).split('-');return MON[+m-1]+' '+y};
+const months=n=>{const a=[],d=new Date();d.setDate(1);for(let i=0;i<n;i++){a.push(ym(d));d.setMonth(d.getMonth()-1)}return a};
+function monthSelect(el,all,def){const v=el.value||def||ym(new Date());el.innerHTML=opts([...(all?[['all','All time']]:[]),...months(12).map(k=>[k,fmtMonth(k)])],v)}
+const TYPES=[['teacher','Teachers','Teacher'],['worker','Workers','Worker'],['labour','Labours','Labour']];
+const typeOf=x=>x.type||'teacher',TYPEL=Object.fromEntries(TYPES.map(t=>[t[0],t[2]]));
+const staffs=()=>Object.values(S.staff).sort((a,b)=>TYPES.findIndex(t=>t[0]===typeOf(a))-TYPES.findIndex(t=>t[0]===typeOf(b))||String(a.name).localeCompare(String(b.name)));
+const ATT=[['P','Present'],['A','Absent'],['H','Half day'],['L','Paid leave']];
+function attSum(stid,m){const c={P:0,A:0,H:0,L:0};Object.values(S.attendance).forEach(d=>{if(String(d.date).startsWith(m)){const v=d.marks?.[stid];if(v in c)c[v]++}});return c}
+const attTxt=c=>c.P+' present, '+c.A+' absent, '+c.H+' half day, '+c.L+' leave';
+const daysIn=m=>{const [y,mo]=m.split('-').map(Number);return new Date(y,mo,0).getDate()};
+function rAtt(list){
+ const d=$('#atd');if(!d.value)d.value=td();const day=d.value,mk=S.attendance['a'+day]?.marks||{},c={P:0,A:0,H:0,L:0};
+ list.forEach(x=>{if(mk[x.id])c[mk[x.id]]++});
+ $('#attsum').textContent=fmtDate(day)+': '+attTxt(c)+', '+(list.length-c.P-c.A-c.H-c.L)+' not marked';
+ $('#attlist').innerHTML=list.length?list.map(x=>{const v=mk[x.id]||'',sm=attSum(x.id,day.slice(0,7));return '<div class="row"><div class="who"><b>'+esc(x.name)+'</b><span>'+esc(TYPEL[typeOf(x)])+(x.role?' · '+esc(x.role):'')+' · '+esc(fmtMonth(day.slice(0,7)))+': '+sm.P+' P, '+sm.A+' A, '+sm.H+' H, '+sm.L+' L</span></div><div class="att">'+ATT.map(([k,l])=>'<button class="sm '+k+'" data-act="mark" data-id="'+esc(x.id)+'" data-v="'+k+'" aria-pressed="'+(v===k)+'" aria-label="'+l+'" title="'+l+'">'+k+'</button>').join('')+'</div></div>'}).join('')
+  :'<div class="empty">No staff in this group yet.</div>';
+}
+function mark(stid,v){const day=$('#atd').value||td(),id='a'+day,marks={...(S.attendance[id]?.marks||{})};if(marks[stid]===v)delete marks[stid];else marks[stid]=v;put('attendance',id,{date:day,marks})}
+function allPresent(){const day=$('#atd').value||td(),id='a'+day,marks={...(S.attendance[id]?.marks||{})};staffs().filter(x=>S.stt==='all'||typeOf(x)===S.stt).forEach(x=>{if(!marks[x.id])marks[x.id]='P'});put('attendance',id,{date:day,marks});toast('Marked present')}
+const sals=()=>Object.values(S.salaries).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
+const salsOf=(id,m)=>sals().filter(x=>x.stid===id&&(!m||x.month===m));
+const net=x=>(+x.basic||0)+(+x.extra||0)-(+x.deduct||0)-(+x.advRec||0);
+const salMonth=()=>{const d=new Date();d.setDate(1);if(setg().salfor!=='this')d.setMonth(d.getMonth()-1);return ym(d)};
+const advs=()=>Object.values(S.advances).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.at||0)-(b.at||0));
+function advState(stid){let rec=sals().filter(x=>x.stid===stid).reduce((t,x)=>t+(+x.advRec||0),0);const list=advs().filter(a=>a.stid===stid).map(a=>{const amt=+a.amount||0,used=Math.min(amt,rec);rec-=used;return{...a,left:amt-used}});
+ const out=list.reduce((t,a)=>t+a.left,0),due=list.reduce((t,a)=>t+Math.min(a.left,+a.per>0?+a.per:a.left),0);return{list,out,due}}
+function calcPay(x,m){const a=attSum(x.id,m),basic=+x.salary||0,day=basic/daysIn(m),absent=Math.round(day*a.A),half=Math.round(day/2*a.H),adv=advState(x.id).due;return{a,basic,day,absent,half,adv,final:Math.max(0,basic-absent-half-adv)}}
+function salToday(){const l=staffs(),card=$('#salCard');if(!l.length){$('#salToday').innerHTML='<div class="empty">Add staff to see salaries here.</div>';return}
+ const d=new Date().getDate(),m=salMonth(),un=l.filter(x=>!salsOf(x.id,m).length),tot=un.reduce((t,x)=>t+calcPay(x,m).final,0);
+ card.classList.toggle('hero',un.length>0&&d>=13);
+ const when=d<15?'Salary days are the 15th to 20th.':d<=20?'Salary days are now (15th to 20th).':'Salary days (15th to 20th) have passed.';
+ $('#salToday').innerHTML=un.length?'<div class="fig" style="margin-bottom:10px"><b>₹'+money(tot)+'</b><span>to pay '+un.length+' staff for '+esc(fmtMonth(m))+', after leave and advances</span></div><p class="meta">'+esc(when)+'</p><button class="pri" data-act="goSalary">Open salaries</button>'
+  :'<div class="empty">All staff paid for '+esc(fmtMonth(m))+'. ✓</div>'}
+const exps=()=>Object.values(S.expenses).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
+const EXCAT=['Electricity','Water','Rent','Building repair','Stationery and books','Transport and fuel','Events','Cleaning','Internet and phone','Other'];
+const inM=(d,m)=>m==='all'||String(d||'').startsWith(m);
+function money3(m){let fee=0,sal=0,ex=0;pays().forEach(p=>{if(inM(p.date,m))fee+=+p.amount||0});sals().forEach(x=>{if(inM(x.date,m))sal+=net(x)});advs().forEach(x=>{if(inM(x.date,m))sal+=+x.amount||0});exps().forEach(x=>{if(inM(x.date,m))ex+=+x.amount||0});return{fee,sal,ex,bal:fee-sal-ex}}
+function rStaff(){
+ monthSelect($('#stm'),false,salMonth());const m=$('#stm').value,q=$('#stq').value.trim().toLowerCase(),every=staffs(),T=S.stt,all=every.filter(x=>T==='all'||typeOf(x)===T);
+ $('#sttype').innerHTML=seg([['all','All staff',every.length],...TYPES.map(([k,l])=>[k,l,every.filter(x=>typeOf(x)===k).length])],T,'stt');
+ $('#stview').innerHTML=seg([['salary','Salary'],['att','Attendance']],S.stv,'stv');
+ const isAtt=S.stv==='att';$('#salbox').hidden=isAtt;$('#attbox').hidden=!isAtt;$('#stm').hidden=isAtt;
+ if(isAtt)return rAtt(all.filter(x=>!q||[x.name,x.role,x.phone].some(v=>String(v||'').toLowerCase().includes(q))));
+ let paid=0,due=0;all.forEach(x=>{const ps=salsOf(x.id,m);paid+=ps.reduce((a,y)=>a+net(y),0);if(!ps.length)due+=+x.salary||0});
+ $('#stfigs').innerHTML=[[all.length,T==='all'?'Staff':TYPES.find(t=>t[0]===T)[1]],['₹'+money(all.reduce((a,x)=>a+(+x.salary||0),0)),'Monthly salary bill'],['₹'+money(paid),'Paid for '+fmtMonth(m)],['₹'+money(due),'Still to pay for '+fmtMonth(m),due>0?'alert':'']]
+  .map(([b,t,c])=>'<div class="fig '+(c||'')+'"><b>'+esc(b)+'</b><span>'+esc(t)+'</span></div>').join('');
+ const l=all.filter(x=>!q||[x.name,x.role,x.phone].some(v=>String(v||'').toLowerCase().includes(q)));
+ $('#stlist').innerHTML=l.length?l.map(x=>{const ps=salsOf(x.id,m),p=ps.reduce((a,y)=>a+net(y),0);
+  return '<div class="row"><div class="who click" data-act="viewStaff" data-id="'+esc(x.id)+'" style="cursor:pointer"><b>'+esc(x.name)+'</b><span>'+esc(TYPEL[typeOf(x)])+(x.role?' · '+esc(x.role):'')+' · ₹'+money(x.salary)+' a month'+(()=>{const a=attSum(x.id,m);return a.P+a.A+a.H+a.L?' · '+a.P+' present, '+a.A+' absent'+(a.H?', '+a.H+' half':''):''})()+'</span></div><span class="amt '+(p?'paid':'due')+'">'+(p?'Paid ₹'+money(p)+' on '+esc(fmtDate(ps[0].date)):'Not paid for '+esc(fmtMonth(m)))+(()=>{const o=advState(x.id).out;return o?' <span class="tag">Advance ₹'+money(o)+' to recover</span>':''})()+'</span><div class="acts">'+(p?'<button class="sm" data-act="slip" data-id="'+esc(ps[0].id)+'">Salary slip</button>':'<button class="sm pri" data-act="paySalary" data-id="'+esc(x.id)+'">Pay ₹'+money(calcPay(x,m).final)+'</button>')+'<button class="sm" data-act="advance" data-id="'+esc(x.id)+'">Advance</button></div></div>'}).join('')
+  :'<div class="empty">'+(all.length?'No staff match.':'No staff here yet. Add your teachers, workers and labours.')+'</div>';
+}
+function staffForm(id){
+ const x=id?S.staff[id]:{};
+ modal('<h2>'+(id?'Edit staff':'Add staff')+'</h2><form id="stf"><label for="st-name">Name *</label><input id="st-name" required autofocus value="'+esc(x.name||'')+'">'
+  +'<label for="st-type">Group</label><select id="st-type">'+opts(TYPES.map(t=>[t[0],t[2]]),x.type||(S.stt!=='all'?S.stt:'teacher'))+'</select>'
+  +'<div class="two"><div><label for="st-role">Role</label><input id="st-role" placeholder="e.g. Maths teacher, peon, guard" value="'+esc(x.role||'')+'"></div><div><label for="st-phone">WhatsApp number</label><input id="st-phone" type="tel" inputmode="tel" value="'+esc(x.phone||'')+'"></div></div>'
+  +'<div class="two"><div><label for="st-sal">Monthly salary (₹)</label><input id="st-sal" type="number" min="0" inputmode="numeric" value="'+esc(x.salary||'')+'"></div><div><label for="st-join">Joining date</label><input id="st-join" type="date" value="'+esc(x.join||'')+'"></div></div>'
+  +'<div class="two"><div><label for="st-bank">Bank account or UPI</label><input id="st-bank" value="'+esc(x.bank||'')+'"></div><div><label for="st-quali">Qualification</label><input id="st-quali" value="'+esc(x.quali||'')+'"></div></div>'
+  +'<label for="st-addr">Address</label><input id="st-addr" value="'+esc(x.addr||'')+'">'
+  +'<div class="foot">'+(id?'<button type="button" class="ghost danger left" data-act="delStaff" data-id="'+esc(id)+'">Delete</button>':'')+'<button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>');
+ $('#stf').onsubmit=e=>{e.preventDefault();put('staff',id||uid('st'),{name:$('#st-name').value.trim(),type:$('#st-type').value,role:$('#st-role').value.trim(),phone:$('#st-phone').value.trim(),salary:+$('#st-sal').value||0,join:$('#st-join').value,bank:$('#st-bank').value.trim(),quali:$('#st-quali').value.trim(),addr:$('#st-addr').value.trim(),at:x.at||Date.now()});close();toast(id?'Staff updated':'Staff added')};
+}
+function viewStaff(id){
+ const x=S.staff[id];if(!x)return;const ps=salsOf(id),tot=ps.reduce((a,y)=>a+net(y),0);
+ modal('<h2>'+esc(x.name)+'</h2><dl class="info"><dt>Group</dt><dd>'+esc(TYPEL[typeOf(x)])+'</dd><dt>Role</dt><dd>'+esc(x.role||'–')+'</dd><dt>This month</dt><dd>'+esc(attTxt(attSum(x.id,ym(new Date()))))+'</dd><dt>Phone</dt><dd>'+esc(x.phone||'–')+'</dd><dt>Salary</dt><dd>₹'+money(x.salary)+' a month</dd><dt>Joined</dt><dd>'+esc(fmtDate(x.join)||'–')+'</dd>'+(x.quali?'<dt>Qualification</dt><dd>'+esc(x.quali)+'</dd>':'')+(x.bank?'<dt>Bank / UPI</dt><dd>'+esc(x.bank)+'</dd>':'')+(x.addr?'<dt>Address</dt><dd>'+esc(x.addr)+'</dd>':'')+'</dl>'
+  +'<div class="chips"><button class="pri" data-act="paySalary" data-id="'+esc(id)+'">Pay salary</button><button data-act="advance" data-id="'+esc(id)+'">Give advance</button><button data-act="editStaff" data-id="'+esc(id)+'">Edit</button></div>'
+  +(()=>{const st=advState(id);return st.list.length?'<p class="step">Advances · ₹'+money(st.out)+' still to recover</p><div class="list">'+st.list.slice().reverse().map(a=>'<div class="row"><div class="who"><b>₹'+money(a.amount)+' on '+esc(fmtDate(a.date))+'</b><span>'+(a.left?'₹'+money(a.left)+' left'+(+a.per?' · ₹'+money(a.per)+' a month':' · all from next salary'):'Fully recovered')+(a.note?' · '+esc(a.note):'')+'</span></div><button class="sm ghost danger" data-act="delAdvance" data-id="'+esc(a.id)+'">Delete</button></div>').join('')+'</div>':''})()
+  +'<p class="step">Salary paid · ₹'+money(tot)+' in total</p><div class="list">'+(ps.length?ps.map(y=>'<div class="row"><div class="who"><b>'+esc(fmtMonth(y.month))+' · ₹'+money(net(y))+'</b><span>Paid '+esc(fmtDate(y.date))+' · '+esc(y.mode||'')+'</span></div><button class="sm" data-act="slip" data-id="'+esc(y.id)+'">Slip</button><button class="sm ghost danger" data-act="delSalary" data-id="'+esc(y.id)+'">Delete</button></div>').join(''):'<div class="empty">No salary paid yet.</div>')+'</div>'
+  +'<div class="foot"><button data-act="close">Close</button></div>');
+}
+function nextSlip(m){let n=0;sals().forEach(x=>{const r=String(x.sno||'').match(/(\d+)$/);if(r)n=Math.max(n,+r[1])});return 'SAL-'+String(m).replace('-','')+'-'+String(n+1).padStart(4,'0')}
+function salaryForm(stid){
+ const l=staffs();if(!l.length){toast('Add staff first');return}
+ const m0=$('#stm').value||salMonth();
+ modal('<h2>Pay salary</h2><form id="sal"><label for="sa-st">Staff member</label><select id="sa-st">'+opts(l.map(x=>[x.id,x.name+(x.role?' ('+x.role+')':'')]),stid||'')+'</select>'
+  +'<div class="two"><div><label for="sa-month">Salary for month</label><input id="sa-month" type="month" value="'+esc(m0)+'"></div><div><label for="sa-date">Paid on</label><input id="sa-date" type="date" value="'+td()+'"></div></div>'
+  +'<div class="two"><div><label for="sa-basic">Salary (₹)</label><input id="sa-basic" type="number" min="0" inputmode="numeric"></div><div><label for="sa-extra">Bonus or allowance (₹)</label><input id="sa-extra" type="number" min="0" inputmode="numeric" value="0"></div></div>'
+  +'<div class="two"><div><label for="sa-deduct">Leave deduction (₹)</label><input id="sa-deduct" type="number" min="0" inputmode="numeric" value="0"></div><div><label for="sa-mode">Paid by</label><select id="sa-mode">'+opts([['Bank transfer','Bank transfer'],['UPI','UPI'],['Cash','Cash'],['Cheque','Cheque']],'Bank transfer')+'</select></div></div>'
+  +'<label for="sa-note">Reason for deductions or bonus (optional)</label><input id="sa-note" placeholder="e.g. 2 days leave, advance">'
+  +'<label for="sa-adv">Advance to take back this month (₹)</label><input id="sa-adv" type="number" min="0" inputmode="numeric" value="0"><p class="meta" id="sa-advinfo"></p>'
+  +'<div class="note" id="sa-att"></div><div class="slip" style="margin-top:12px"><table id="sa-break"></table></div>'
+  +'<div class="foot"><button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save and make slip</button></div></form>');
+ let touched=false,advT=false;$('#sa-deduct').addEventListener('input',()=>touched=true);$('#sa-adv').addEventListener('input',()=>advT=true);$('#sa-note').addEventListener('input',()=>touched=true);
+ const attFill=()=>{const x=S.staff[$('#sa-st').value],m=$('#sa-month').value;if(!x||!m)return;const a=attSum(x.id,m),marked=a.P+a.A+a.H+a.L;
+  $('#sa-att').textContent=marked?fmtMonth(m)+' attendance: '+attTxt(a)+'. Absent days are taken off at ₹'+money((+$('#sa-basic').value||0)/daysIn(m))+' a day, half days at half. Change it if you like.':'No attendance marked for '+fmtMonth(m)+'. Mark it in Staff → Attendance to work out absent days.';
+  const st=advState(x.id);$('#sa-advinfo').textContent=st.out?'Advance still owed: ₹'+money(st.out)+'. Suggested this month: ₹'+money(st.due)+'.':'No advance owed.';if(!advT)$('#sa-adv').value=st.due;
+  if(!touched){const ded=Math.round((+$('#sa-basic').value||0)/daysIn(m)*(a.A+a.H/2));$('#sa-deduct').value=ded;$('#sa-note').value=ded?[a.A?a.A+' day'+(a.A>1?'s':'')+' absent':'',a.H?a.H+' half day'+(a.H>1?'s':''):''].filter(Boolean).join(', '):''}calc()};
+ const fillBasic=()=>{const x=S.staff[$('#sa-st').value];$('#sa-basic').value=x?.salary||'';attFill()};
+ $('#sa-month').onchange=attFill;$('#sa-basic').addEventListener('input',attFill);
+ const calc=()=>{const v=i=>+$(i).value||0,b=v('#sa-basic'),e=v('#sa-extra'),dd=v('#sa-deduct'),ad=v('#sa-adv');
+  $('#sa-break').innerHTML='<tr><td>Monthly salary</td><td>₹'+money(b)+'</td></tr>'+(e?'<tr><td>Bonus or allowance</td><td>+ ₹'+money(e)+'</td></tr>':'')+(dd?'<tr><td>Leave deduction'+($('#sa-note').value?' ('+esc($('#sa-note').value)+')':'')+'</td><td>− ₹'+money(dd)+'</td></tr>':'')+(ad?'<tr><td>Advance taken back</td><td>− ₹'+money(ad)+'</td></tr>':'')+'<tr class="net"><td>Final amount to pay</td><td>₹'+money(Math.max(0,b+e-dd-ad))+'</td></tr>'};
+ $('#sa-st').onchange=()=>{touched=false;fillBasic()};['#sa-basic','#sa-extra','#sa-deduct','#sa-adv','#sa-note'].forEach(i=>$(i).addEventListener('input',calc));$('#sa-st').addEventListener('change',()=>advT=false);fillBasic();
+ $('#sal').onsubmit=async e=>{e.preventDefault();const x=S.staff[$('#sa-st').value];if(!x)return;const m=$('#sa-month').value||ym(new Date()),id=uid('sa');
+  await put('salaries',id,{stid:x.id,month:m,date:$('#sa-date').value||td(),basic:+$('#sa-basic').value||0,extra:+$('#sa-extra').value||0,deduct:+$('#sa-deduct').value||0,advRec:+$('#sa-adv').value||0,mode:$('#sa-mode').value,note:$('#sa-note').value.trim(),att:attSum(x.id,m),sno:nextSlip(m),at:Date.now()});
+  slip(id)};
+}
+function slipText(y,x){const st=setg();return '*'+st.school+'*\nSalary slip for '+fmtMonth(y.month)+'\n\nName: '+x.name+(x.role?'\nRole: '+x.role:'')+(y.att&&(y.att.P+y.att.A+y.att.H+y.att.L)?'\nAttendance: '+attTxt(y.att):'')+'\nSalary: ₹'+money(y.basic)+(+y.extra?'\nBonus/allowance: ₹'+money(y.extra):'')+(+y.advRec?'\nAdvance taken back: ₹'+money(y.advRec):'')+(+y.deduct?'\nLeave deduction: ₹'+money(y.deduct)+(y.note?' ('+y.note+')':''):'')+'\n*Net paid: ₹'+money(net(y))+'*\nPaid on: '+fmtDate(y.date)+' by '+y.mode+'\nSlip no: '+y.sno+'\n\nThank you for your work.\n'+st.school}
+function slip(id){
+ const y=S.salaries[id],x=y&&S.staff[y.stid];if(!x)return;const text=slipText(y,x);
+ modal('<div class="slip"><h3>'+esc(setg().school)+'</h3><p class="meta" style="margin:0">Salary slip · '+esc(fmtMonth(y.month))+' · '+esc(y.sno)+'</p><dl class="info"><dt>Name</dt><dd>'+esc(x.name)+'</dd><dt>Role</dt><dd>'+esc(x.role||'–')+'</dd><dt>Paid on</dt><dd>'+esc(fmtDate(y.date))+' by '+esc(y.mode)+'</dd>'+(y.att&&(y.att.P+y.att.A+y.att.H+y.att.L)?'<dt>Attendance</dt><dd>'+esc(attTxt(y.att))+'</dd>':'')+(x.bank?'<dt>Account</dt><dd>'+esc(x.bank)+'</dd>':'')+'</dl>'
+  +'<table><tr><td>Salary</td><td>₹'+money(y.basic)+'</td></tr>'+(+y.extra?'<tr><td>Bonus or allowance</td><td>+ ₹'+money(y.extra)+'</td></tr>':'')+(+y.advRec?'<tr><td>Advance taken back</td><td>− ₹'+money(y.advRec)+'</td></tr>':'')+(+y.deduct?'<tr><td>Leave deduction'+(y.note?' ('+esc(y.note)+')':'')+'</td><td>− ₹'+money(y.deduct)+'</td></tr>':'')+'<tr class="net"><td>Net paid</td><td>₹'+money(net(y))+'</td></tr></table></div>'
+  +'<p class="meta">Send the slip to '+esc(x.name)+' on WhatsApp, or take a screenshot of it.</p>'
+  +'<div class="foot"><button data-act="close">Close</button><button id="slipCopy">Copy text</button>'+waBtn(x,text,'slip','slip',id,'Send slip on WhatsApp')+'</div>');
+ $('#slipCopy').onclick=()=>copy(text,'Slip');
+}
+function rExpenses(){
+ monthSelect($('#exm'),true);const m=$('#exm').value,t=money3(m),lab=m==='all'?'in total':'in '+fmtMonth(m);
+ $('#exfigs').innerHTML=[['₹'+money(t.fee),'Fees collected '+lab],['₹'+money(t.sal),'Salaries paid'],['₹'+money(t.ex),'Other expenses'],[(t.bal<0?'−':'')+'₹'+money(Math.abs(t.bal)),t.bal<0?'Spent more than collected':'Left over',t.bal<0?'alert':'']]
+  .map(([b,s,c])=>'<div class="fig '+(c||'')+'"><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
+ const ms=months(6).reverse(),rows=ms.map(k=>[k,money3(k)]),mx=Math.max(1,...rows.map(([,v])=>Math.max(v.fee,v.sal+v.ex)));
+ $('#exchart').innerHTML='<div class="cmp">'+rows.map(([k,v])=>'<span>'+esc(fmtMonth(k))+'</span><div><div class="b in" style="width:'+(v.fee/mx*100)+'%" title="Fees ₹'+money(v.fee)+'"></div><div class="b out" style="width:'+((v.sal+v.ex)/mx*100)+'%;margin-top:3px" title="Spent ₹'+money(v.sal+v.ex)+'"></div></div>').join('')+'</div><p class="meta">Green: fees collected. Red: salaries and expenses.</p>';
+ const cat={};if(t.sal)cat['Salaries']=t.sal;exps().filter(x=>inM(x.date,m)).forEach(x=>cat[x.cat||'Other']=(cat[x.cat||'Other']||0)+(+x.amount||0));
+ const cs=Object.entries(cat).sort((a,b)=>b[1]-a[1]),cm=Math.max(1,...cs.map(c=>c[1]));
+ $('#excat').innerHTML=cs.length?'<div class="cmp" style="grid-template-columns:minmax(0,9em) 1fr">'+cs.map(([c,v])=>'<span>'+esc(c)+'</span><div style="display:flex;align-items:center;gap:8px"><div class="b out" style="width:'+(v/cm*70)+'%"></div><span class="amt">₹'+money(v)+'</span></div>').join('')+'</div>':'<div class="empty">Nothing spent '+esc(lab)+'.</div>';
+ const l=exps().filter(x=>inM(x.date,m));$('#exhead').textContent='Expenses '+lab;
+ $('#exlist').innerHTML=l.length?l.map(x=>'<div class="row click" data-act="editExpense" data-id="'+esc(x.id)+'" tabindex="0"><div class="who"><b>'+esc(x.cat||'Other')+(x.to?' · '+esc(x.to):'')+'</b><span>'+esc(fmtDate(x.date))+(x.note?' · '+esc(x.note):'')+'</span></div><span class="amt due">₹'+money(x.amount)+'</span></div>').join('')
+  :'<div class="empty">No expenses recorded '+esc(lab)+'.</div>';
+}
+function expenseForm(id){
+ const x=id?S.expenses[id]:{date:td(),cat:'Electricity'};
+ modal('<h2>'+(id?'Edit expense':'Add expense')+'</h2><form id="exf"><div class="two"><div><label for="ex-amt">Amount (₹) *</label><input id="ex-amt" type="number" min="1" inputmode="numeric" required autofocus value="'+esc(x.amount||'')+'"></div><div><label for="ex-date">Date</label><input id="ex-date" type="date" value="'+esc(x.date||td())+'"></div></div>'
+  +'<label for="ex-cat">Type</label><select id="ex-cat">'+opts(EXCAT.map(c=>[c,c]),x.cat)+'</select>'
+  +'<label for="ex-to">Paid to</label><input id="ex-to" placeholder="e.g. Electricity board" value="'+esc(x.to||'')+'">'
+  +'<label for="ex-note">Note</label><input id="ex-note" value="'+esc(x.note||'')+'">'
+  +'<div class="foot">'+(id?'<button type="button" class="ghost danger left" id="ex-del">Delete</button>':'')+'<button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>');
+ $('#exf').onsubmit=e=>{e.preventDefault();put('expenses',id||uid('e'),{amount:+$('#ex-amt').value||0,date:$('#ex-date').value||td(),cat:$('#ex-cat').value,to:$('#ex-to').value.trim(),note:$('#ex-note').value.trim(),at:x.at||Date.now()});close();toast(id?'Expense updated':'Expense added')};
+ $('#ex-del')&&($('#ex-del').onclick=()=>ask('Delete this expense of ₹'+money(x.amount)+'?',()=>{del('expenses',id);toast('Expense deleted')}));
+}
+function noticeForm(pre){
+ const gen=tpls().filter(t=>t.kind==='general'),cl=classes(),n=studs().length;
+ modal('<h2>Write a notice</h2><label for="nt-tpl">Start from</label><select id="nt-tpl">'+opts([['','Blank message'],...gen.map(t=>[t.id,t.name])],'')+'</select>'
+  +'<label for="nt-text">Message *</label><textarea id="nt-text" placeholder="Dear {parent}, ..."></textarea>'
+  +'<p class="meta">{parent}, {student} and {class} fill in for each family. Replace any ____ with your details.</p>'
+  +'<label for="nt-to">Send to</label><select id="nt-to">'+opts([['','Whole school ('+n+' families)'],...cl.map(c=>[c,clsName(c)+' ('+studs().filter(s=>s.cls===c).length+' families)']),...(studs().some(vanOf)?[['v:all','All van and taxi families ('+studs().filter(vanOf).length+')']]:[]),...vans().map(v=>['v:'+v.id,v.name+' families ('+studs().filter(s=>s.van===v.id).length+')'])],pre||'')+'</select>'
+  +'<div class="note">Sending one by one lets every parent get a personal message. To reach everyone in one go, copy the text into a WhatsApp group or a broadcast list instead.</div>'
+  +'<div class="foot"><button data-act="close">Cancel</button><button id="nt-copy">Copy for a group</button><button class="wa" id="nt-go">Choose families and send</button></div>');
+ $('#nt-tpl').onchange=e=>{const t=gen.find(x=>x.id===e.target.value);if(t)$('#nt-text').value=t.text};
+ const list=()=>{const t=$('#nt-to').value;return studs().filter(s=>!t||(t==='v:all'?!!vanOf(s):t.startsWith('v:')?s.van===t.slice(2):s.cls===t))};
+ $('#nt-copy').onclick=()=>{const c0=$('#nt-to').value,c=c0.startsWith('v:')?'':c0,st=setg();copy($('#nt-text').value.replace(/\{parent\}/g,'Parents').replace(/\{student\}/g,'your child').replace(/\{class\}/g,c||'').replace(/\{school\}/g,st.school),'Notice')};
+ $('#nt-go').onclick=()=>{const text=$('#nt-text').value.trim();if(!text){toast('Write the message first');return}const ref=uid('n');queue(list(),'Send notice',s=>fill(text,s),'notice','notice',ref)};
+}
+
+function nextClass(c){c=String(c||'').trim();const ci=CLASSES.indexOf(normCls(c));if(ci>=0)return ci===CLASSES.length-1?'Passed out':CLASSES[ci+1];const L={'playgroup':'Nursery','pre-nursery':'Nursery','nursery':'LKG','lkg':'UKG','ukg':'1'};if(L[c.toLowerCase()])return L[c.toLowerCase()];const m=c.match(/^(\D*?)(\d+)(.*)$/);if(m){const n=+m[2]+1;return n>8?'Passed out':m[1]+n+m[3]}return c}
+function promoteForm(){
+ const cl=classes().filter(c=>c!=='Passed out');if(!cl.length){toast('Add students with a class first');return}
+ const feeOf=c=>{const f=studs().filter(s=>s.cls===c).map(s=>+s.fee||0);return f.length?Math.max(...f):0};
+ const nxt=new Date();const y=nxt.getMonth()>=3?nxt.getFullYear():nxt.getFullYear()-1;
+ modal('<h2>Promote to next class</h2><p class="meta">Check the new class for each class and the fee for the new session. Students in a class marked "Passed out" leave the active lists.</p>'
+  +'<label for="pr-from">New session starts on</label><input id="pr-from" type="date" value="'+td()+'">'
+  +'<div class="list" style="margin-top:12px">'+cl.map((c,i)=>{const n=nextClass(c);return '<div class="row" style="gap:8px"><div class="who" style="flex:1 1 90px"><b>'+esc(clsName(c))+'</b><span>'+studs().filter(s=>s.cls===c).length+' students</span></div><div style="flex:1 1 110px"><label for="pr-c'+i+'" style="margin:0">Moves to</label><input id="pr-c'+i+'" value="'+esc(n)+'"></div><div style="flex:1 1 120px"><label for="pr-f'+i+'" style="margin:0">New fee (₹)</label><input id="pr-f'+i+'" type="number" min="0" inputmode="numeric" value="'+esc(feeOf(c))+'"></div></div>'}).join('')+'</div>'
+  +'<label style="display:flex;gap:10px;align-items:center;font-weight:500;margin-top:16px"><input type="checkbox" id="pr-carry" checked style="width:22px;height:22px"> Carry unpaid fees into the new session</label>'
+  +'<p class="meta" id="pr-info"></p><div class="foot"><button data-act="close">Cancel</button><button class="pri" id="pr-go">Promote all students</button></div>');
+ $('#pr-go').onclick=()=>{
+  const map=cl.map((c,i)=>[c,$('#pr-c'+i).value.trim()||c,+$('#pr-f'+i).value||0]),from=$('#pr-from').value||td(),carry=$('#pr-carry').checked;
+  const list=studs().filter(s=>cl.includes(s.cls));
+  const go=async()=>{let n=0;const fins=Object.fromEntries(list.map(s=>[s.id,fin(s)]));
+   modal('<h2>Promoting…</h2><p id="pr-prog">0 of '+list.length+'</p>');
+   for(const s of list){const [,to,fee]=map.find(m=>m[0]===s.cls);const {id,...rest}=s;
+    await put('students',s.id,{...rest,cls:to,fee:to==='Passed out'?0:fee,prevDue:carry?fins[s.id].pending:0,from,lastCls:s.cls});n++;const e=$('#pr-prog');if(e)e.textContent=n+' of '+list.length}
+   close();toast(n+' students promoted')};
+  close();ask('Move '+list.length+' students up one class and start new fees from '+fmtDate(from)+'?',go,'Promote');
+ };
+}
+
+function advanceForm(stid){
+ const l=staffs();if(!l.length){toast('Add staff first');return}
+ modal('<h2>Give salary advance</h2><form id="adf"><label for="ad-st">Staff member</label><select id="ad-st">'+opts(l.map(x=>[x.id,x.name+' ('+TYPEL[typeOf(x)]+')']),stid||'')+'</select><p class="meta" id="ad-info"></p>'
+  +'<div class="two"><div><label for="ad-amt">Advance amount (₹) *</label><input id="ad-amt" type="number" min="1" inputmode="numeric" required autofocus></div><div><label for="ad-date">Date given</label><input id="ad-date" type="date" value="'+td()+'"></div></div>'
+  +'<label for="ad-per">Take back from salary</label><select id="ad-per"><option value="0">All of it from the next salary</option><option value="2">Over 2 months</option><option value="3">Over 3 months</option><option value="4">Over 4 months</option><option value="6">Over 6 months</option></select>'
+  +'<label for="ad-note">Note</label><input id="ad-note" placeholder="e.g. medical, family function">'
+  +'<div class="foot"><button type="button" data-act="close">Cancel</button><button class="pri" type="submit">Save advance</button></div></form>');
+ const info=()=>{const x=S.staff[$('#ad-st').value],o=x?advState(x.id).out:0;$('#ad-info').textContent=x?'Salary ₹'+money(x.salary)+' a month'+(o?' · already owes ₹'+money(o):''):''};$('#ad-st').onchange=info;info();
+ $('#adf').onsubmit=e=>{e.preventDefault();const amt=+$('#ad-amt').value,k=+$('#ad-per').value;if(!(amt>0))return;put('advances',uid('ad'),{stid:$('#ad-st').value,amount:amt,date:$('#ad-date').value||td(),per:k?Math.ceil(amt/k):0,note:$('#ad-note').value.trim(),at:Date.now()});close();toast('Advance saved. It will come off the salary.')};
+}
+
+const csv=rows=>'\ufeff'+rows.map(r=>r.map(v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+async function saveFile(filename,data){
+ try{const b=new Blob([data],{type:/\.json$/.test(filename)?'application/json':'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Saved '+filename)}
+ catch(e){copy(data,'Data')}
+}
+function backupData(){const o={app:'Sahaj Public School',version:1,saved:new Date().toISOString(),settings:S.settings};COLS.forEach(c=>o[c]=Object.values(S[c]));return o}
+const stamp=()=>td();
+async function restore(file){
+ let o;try{const t=file.text?await file.text():await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(file)});o=JSON.parse(t)}catch(e){toast('That file is not a backup from this app.');return}
+ if(!o||o.app!=='Sahaj Public School'){toast('That file is not a backup from this app.');return}
+ const n=COLS.reduce((t,c)=>t+(Array.isArray(o[c])?o[c].length:0),0);
+ ask('Restore '+n+' record'+(n===1?'':'s')+' from the backup of '+fmtDate(String(o.saved||'').slice(0,10))+'? Records with the same id are replaced; nothing else is deleted.',async()=>{
+  modal('<h2>Restoring…</h2><p id="rsP">0 of '+n+'</p>');let k=0;
+  for(const c of COLS)for(const r of (Array.isArray(o[c])?o[c]:[])){if(r&&r.id){const {id,...rest}=r;await put(c,String(id),rest)}k++;const e=$('#rsP');if(e)e.textContent=k+' of '+n}
+  if(o.settings)await saveSettings(o.settings);close();toast('Backup restored')},'Restore');
+}
+
+/* ---------- actions ---------- */
+const A={
+ addStaff:()=>staffForm(),editStaff:id=>staffForm(id),viewStaff,paySalary:id=>salaryForm(id),slip,
+ delStaff:id=>{const x=S.staff[id];ask('Delete '+x.name+' and their salary records?',()=>{salsOf(id).forEach(y=>del('salaries',y.id));del('staff',id);toast('Staff deleted')})},
+ delSalary:id=>{const y=S.salaries[id],sid=y?.stid;ask('Delete this salary payment of ₹'+money(y&&net(y))+'?',()=>{del('salaries',id);toast('Salary payment deleted');sid&&viewStaff(sid)})},
+ promote:promoteForm,
+ scls:id=>{S.scls=id;render()},ff:id=>{S.ff=id;render()},fcls:id=>{S.fcls=id;render()},stt:id=>{S.stt=id;render()},stv:id=>{S.stv=id;render()},mark:(id,b)=>mark(id,b.dataset.v),allPresent,
+ addExpense:()=>expenseForm(),editExpense:id=>expenseForm(id),notice:()=>noticeForm(),
+ sview:id=>{S.sview=id;render()},addVan:()=>vanForm(),editVan:id=>vanForm(id),vanNotice:id=>noticeForm('v:'+id),
+ advance:id=>advanceForm(id),goSalary:()=>{S.tab='staff';S.stv='salary';render()},
+ delAdvance:id=>{const a=S.advances[id],sid=a?.stid;ask('Delete this advance of ₹'+money(a?.amount)+'?',()=>{del('advances',id);toast('Advance deleted');sid&&viewStaff(sid)})},
+ more:moreMenu,
+ signOut:()=>AUTH&&AUTH.signOut().then(()=>location.reload()),
+ addAdmin:async()=>{const em=$('#adEmail').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Type a full email address');return}try{await db.doc('admins/'+em).set({date:td(),at:Date.now()});$('#adEmail').value='';toast(em+' can now sign in')}catch(e){toast('Could not add. '+(e.message||''))}},
+ delAdmin:id=>ask('Remove '+id+'? They will no longer be able to open the app.',async()=>{try{await db.doc('admins/'+id).delete();toast('Removed')}catch(e){toast('Could not remove.')}},'Remove'),
+ backup:()=>saveFile('sahaj-backup-'+stamp()+'.json',JSON.stringify(backupData(),null,1),JSON.stringify(backupData())),
+ xlStudents:()=>saveFile('students-'+stamp()+'.csv',csv([['Name','Class','Parent','Phone','Date of birth','Transport','Total fee','Paid','Pending']].concat(allStuds().sort(byCls).map(s=>{const f=fin(s),v=vanOf(s);return[s.name,clsName(s.cls),s.parent,s.phone,s.dob,v?v.name:'',f.total,f.paid,f.pending]})))),
+ xlPayments:()=>saveFile('fee-payments-'+stamp()+'.csv',csv([['Receipt','Date','Student','Class','Amount','Mode','Note']].concat(pays().map(p=>{const s=S.students[p.sid]||{};return[p.rno,p.date,s.name,clsName(s.cls),p.amount,p.mode,p.note]})))),
+ xlStaff:()=>saveFile('staff-salaries-'+stamp()+'.csv',csv([['Slip','Month','Paid on','Name','Group','Salary','Bonus','Leave deduction','Advance taken back','Net paid','Mode']].concat(sals().map(y=>{const x=S.staff[y.stid]||{};return[y.sno,y.month,y.date,x.name,TYPEL[typeOf(x)],y.basic,y.extra,y.deduct,y.advRec||0,net(y),y.mode]})))),
+ close,goStudents:()=>{S.tab='students';render()},
+ addStudent:()=>studentForm(),editStudent:id=>studentForm(id),viewStudent,
+ delStudent:id=>{const s=S.students[id];ask('Delete '+s.name+' and their payment records?',()=>{paysOf(id).forEach(p=>del('payments',p.id));del('students',id);toast('Student deleted')})},
+ delPayment:id=>{const p=S.payments[id],sid=p?.sid;ask('Delete this payment of ₹'+money(p?.amount)+'?',()=>{del('payments',id);toast('Payment deleted');sid&&viewStudent(sid)})},
+ addPayment:id=>paymentForm(id),import:importForm,
+ openSend:id=>openSend(id),
+ pickTpl:id=>{S.tpl=id;render()},newTpl:()=>tplForm(),editTpl:()=>tplForm(S.tpl),
+ remindAll:()=>{const t=tplOf('reminder');queue(studs().filter(s=>(!S.fcls||s.cls===S.fcls)&&fin(s).pending>0).sort(byCls),'Fee reminders',s=>fill(t.text,s),'reminder',t.id,'')},
+ sendGroup:()=>{const t=tpls().find(x=>x.id===S.tpl);if(!t)return;const q=$('#mq').value,c=$('#mcls').value;let l=studs().filter(s=>match(s,q)&&(!c||s.cls===c));if(t.kind==='reminder')l=l.filter(s=>fin(s).pending>0);
+  const fe=fests().find(f=>f.date>=td());queue(l,t.name,s=>fill(t.text,s,null,{festival:fe?.name}),t.kind,t.id,t.kind==='festival'?fe?.id:'')},
+ festSend:id=>{const f=fests().find(x=>x.id===id),t=tplOf('festival');queue(studs(),f.name+' wishes',s=>fill(t.text,s,null,{festival:f.name}),'festival',t.id,id)},
+ addFest:()=>festForm(),editFest:id=>festForm(id),
+ copyStudents:()=>copy(tsv([['Name','Parent','Phone','Date of birth','Class','Total fee','Paid','Pending'],...studs().map(s=>{const f=fin(s);return[s.name,s.parent,s.phone,s.dob,s.cls,f.total,f.paid,f.pending]})]),'Students'),
+ copyPayments:()=>copy(tsv([['Receipt','Date','Student','Class','Amount','Mode','Note'],...pays().map(p=>{const s=S.students[p.sid]||{};return[p.rno,p.date,s.name,s.cls,p.amount,p.mode,p.note]})]),'Payments'),
+ sent:(id,el)=>{logSent(el.dataset.sid,el.dataset.kind,el.dataset.tpl,el.dataset.ref);el.classList.add('done');el.textContent='Sent ✓';setTimeout(()=>M._redraw&&!M.hidden&&M.querySelector('#ql')&&M._redraw(),300)}
+};
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;M._redraw=null;if(!M.hidden)close();render();scrollTo(0,0);return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ if(b.closest('#modal')&&b.dataset.act!=='sent'&&b.dataset.act!=='close')M._redraw=null;
+ A[b.dataset.act]?.(b.dataset.id,b,e);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.row.click'))e.target.click()});
+document.addEventListener('wheel',e=>{const g=e.target.closest('.seg');if(g&&g.scrollWidth>g.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){g.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+['#sq','#fq','#mq','#mcls','#stq','#stm','#exm','#atd'].forEach(s=>$(s).addEventListener('input',render));
+$('#setForm').addEventListener('input',e=>e.target.dataset.dirty=1);
+$('#restoreFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)restore(f);e.target.value=''});
+$('#setForm').onsubmit=e=>{e.preventDefault();saveSettings({school:$('#set-school').value.trim()||DEF_SET.school,cc:$('#set-cc').value.replace(/\D/g,'')||'91',prefix:$('#set-prefix').value.trim()||'SPS',salfor:$('#set-salfor').value});document.querySelectorAll('#setForm input').forEach(i=>delete i.dataset.dirty);toast('Settings saved')};
+addEventListener('claude:export',e=>e.detail?.setRows?.('#slist',studs().map(s=>{const f=fin(s);return{Name:s.name,Class:s.cls,Parent:s.parent,Phone:s.phone,'Date of birth':s.dob,'Total fee':f.total,Paid:f.paid,Pending:f.pending}})));
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const start=d=>{['tab','tpl','scls','ff','fcls','stt','stv','sview'].forEach(k=>{if(d?.[k]!=null)S[k]=d[k]});render();connect()};
+window.claude?.hot?.snapshot?.(()=>({tab:S.tab,tpl:S.tpl,scls:S.scls,ff:S.ff,fcls:S.fcls,stt:S.stt,stv:S.stv,sview:S.sview}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+ <p class="gmsg" id="gMsg" role="status"></p>
+</div></div>
+
+</body>
+</html>
