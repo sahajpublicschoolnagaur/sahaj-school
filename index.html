@@ -205,6 +205,62 @@ body{background:linear-gradient(165deg,light-dark(#fffde0,#0f1611) 0%,light-dark
 .hero{border-top:3px solid var(--gold)}
 .figs .fig{background:light-dark(linear-gradient(160deg,#ffffff,#fcfbe6),#151d17)}
 @media(max-width:899px){#mtop{background:linear-gradient(100deg,#327a22,#4c9a2e);border-bottom:3px solid #f0e40c}#side::after{display:none}}
+/* ---- UI refresh ---- */
+.welcome{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 26px;margin-bottom:18px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#2a6a1c 0%,#378526 45%,#5aa531 100%);box-shadow:0 10px 30px rgba(42,106,28,.28)}
+.welcome::before{content:"";position:absolute;inset:-40% -10% auto auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(240,228,12,.55),rgba(240,228,12,0) 65%)}
+.welcome::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#f0e40c,#fff27a,#f0e40c)}
+.welcome .wtxt{position:relative;z-index:1;min-width:0}
+.welcome .wkick{display:inline-block;font:600 13px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:99px}
+.welcome h2{color:#fff;font-size:clamp(22px,3.2vw,32px);margin:10px 0 4px}
+.welcome p{margin:0;opacity:.92;font-size:15px}
+.welcome .wlogo{position:relative;z-index:1;width:96px;height:96px;flex:none;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.25);background:#fff}
+#v-today>.bar{display:none}
+.card{background:light-dark(rgba(255,255,255,.84),rgba(21,29,23,.86));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.card h3{position:relative;padding-bottom:10px;margin-bottom:12px}
+.card h3::after{content:"";position:absolute;left:0;bottom:0;width:38px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--brand),#f0e40c)}
+.fig{position:relative;overflow:hidden;padding-left:66px;min-height:86px;display:flex;flex-direction:column;justify-content:center}
+.fig i.fi{position:absolute;left:16px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#54a030,#2a6a1c);box-shadow:0 6px 14px rgba(42,106,28,.28)}
+.fig i.fi svg{width:21px;height:21px}
+.figs .fig:nth-child(2) i.fi{background:linear-gradient(135deg,#f6e94a,#d9c40a);color:#3d3a05;box-shadow:0 6px 14px rgba(200,180,10,.3)}
+.figs .fig:nth-child(3) i.fi{background:linear-gradient(135deg,#4aa8e0,#1f6fb0);box-shadow:0 6px 14px rgba(31,111,176,.28)}
+.figs .fig.alert i.fi{background:linear-gradient(135deg,#ff8a65,#d84315);box-shadow:0 6px 14px rgba(216,67,21,.28)}
+.av{box-shadow:0 0 0 2px var(--card),0 0 0 4px light-dark(rgba(84,160,48,.35),rgba(168,224,140,.3))}
+.row:hover{border-color:light-dark(#cfe3b8,#35502a)}
+button,.btn{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0)}
+#side .brandrow .logoimg{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+@media(min-width:900px){#side nav button:hover:not([aria-selected=true]){background:rgba(255,255,255,.08);padding-left:18px}#side nav button{transition:padding .18s ease,background-color .18s ease}}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(60px);opacity:.55}
+body::before{width:420px;height:420px;right:-120px;top:-120px;background:light-dark(rgba(240,228,12,.45),rgba(240,228,12,.08))}
+body::after{width:480px;height:480px;left:160px;bottom:-200px;background:light-dark(rgba(84,160,48,.35),rgba(84,160,48,.12))}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:99;pointer-events:none;border-radius:2px}
+@media(max-width:899px){.welcome{padding:18px;border-radius:18px}.welcome .wlogo{width:64px;height:64px}.welcome p{font-size:14px}.card{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes drift1{50%{transform:translate(-80px,60px) scale(1.12)}}
+@keyframes drift2{50%{transform:translate(90px,-50px) scale(.9)}}
+body::before{animation:drift1 18s ease-in-out infinite}body::after{animation:drift2 22s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-6px) rotate(4deg)}}
+.welcome .wlogo{animation:floaty 5s ease-in-out infinite}
+@keyframes glowPulse{50%{transform:scale(1.15);opacity:.7}}
+.welcome::before{animation:glowPulse 6s ease-in-out infinite}
+@keyframes wIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.enter .welcome{animation:wIn .45s cubic-bezier(.2,.7,.3,1) both}
+.enter .welcome .wtxt>*{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}.enter .welcome h2{animation-delay:.08s!important}.enter .welcome p{animation-delay:.16s!important}
+@keyframes iconPop{from{transform:scale(.4) rotate(-20deg);opacity:0}}
+.enter .fig i.fi{animation:iconPop .5s cubic-bezier(.3,1.6,.5,1) .15s both}
+.fig:hover i.fi{transform:rotate(-8deg) scale(1.08)}.fig i.fi{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(30,60,20,.06),0 16px 34px rgba(60,80,20,.13)}.fig:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(60,80,20,.14)}}
+.pri::after,.wa::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.pri:hover::after,.wa:hover::after{left:130%}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}.ripple{animation:rip .55s ease-out forwards}
+@keyframes progIn{from{width:0}}.prog i{animation:progIn .9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes navIn{from{transform:scaleX(.6);opacity:.4}}#side nav button[aria-selected=true]{animation:navIn .3s cubic-bezier(.2,.7,.3,1)}
+@keyframes bounceIc{40%{transform:translateY(-5px) scale(1.15)}}
+@media(max-width:899px){#side nav button[aria-selected=true] svg{animation:bounceIc .45s ease}}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--rt));opacity:.9}}
+.confetti{animation:fall var(--t) cubic-bezier(.25,.6,.5,1) forwards}
+.enter .av{animation:iconPop .45s cubic-bezier(.3,1.6,.5,1) both}
+}
 </style>
 </head>
 <body>
@@ -227,6 +283,7 @@ body{background:linear-gradient(165deg,light-dark(#fffde0,#0f1611) 0%,light-dark
 <div id="mtop"><svg class="logo" width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f0e40c"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#378526"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName2">Sahaj Public School</b><small>School office</small></div><span id="status2"></span></div>
 <main>
 <section id="v-today">
+ <div class="welcome" id="welcome"></div>
  <div class="bar"><h2 id="todayTitle">Today</h2></div>
  <div class="figs" id="figs"></div>
  <div class="grid">
@@ -561,9 +618,10 @@ function rToday(){
  let col=0,pen=0,nd=0,month=0;const mk=day.slice(0,7);
  all.forEach(s=>{const f=fin(s);pen+=f.pending;if(f.pending>0)nd++});
  pays().forEach(p=>{col+=+p.amount||0;if(String(p.date).startsWith(mk))month+=+p.amount||0});
- $('#figs').innerHTML=[[all.length,'Students'],['₹'+money(month),'Collected this month'],['₹'+money(col),'Collected in total'],['₹'+money(pen),nd+' students with fee pending',pen>0?'alert':'']]
-  .map(([b,s,c])=>'<div class="fig '+(c||'')+'"><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
+ $('#figs').innerHTML=[[all.length,'Students','','users'],['₹'+money(month),'Collected this month','','month'],['₹'+money(col),'Collected in total','','total'],['₹'+money(pen),nd+' students with fee pending',pen>0?'alert':'','due']]
+  .map(([b,s,c,ic])=>'<div class="fig '+(c||'')+'"><i class="fi" aria-hidden="true">'+FI[ic]+'</i><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
  const bt=tplOf('birthday'),bd=all.filter(s=>isBday(s,day));
+ {const h=now.getHours(),gr=h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening';$('#welcome').innerHTML='<div class="wtxt"><span class="wkick">'+gr+'</span><h2>'+esc(setg().school)+'</h2><p>'+esc(now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+' · '+(bd.length?bd.length+' birthday'+(bd.length>1?'s':'')+' today 🎂':'Have a wonderful day ✨')+'</p></div><img class="wlogo" src="'+esc(logoOf(setg()))+'" alt="">'}
  $('#bdToday').innerHTML=bd.length?bd.map(s=>{const done=sentOn(s.id,'birthday',day);return '<div class="row"><div class="who"><b>'+esc(s.name)+'</b><span>'+esc(clsName(s.cls))+' · turns '+esc(ageOn(s.dob,day))+'</span></div>'+(s.phone?'<button class="wa'+(done?' done':'')+'" data-act="bdCard" data-id="'+esc(s.id)+'">'+(done?'Wished ✓':'Send wish')+'</button>':'<span class="tag">No phone number</span>')+'</div>'}).join('')
   :'<div class="empty">No birthdays today.</div>';
  const up=[];for(let i=1;i<=7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const k=ymd(d);all.filter(s=>isBday(s,k)).forEach(s=>up.push(s.name+' ('+fmtDate(k).split(' ').slice(0,2).join(' ')+')'))}
@@ -690,7 +748,7 @@ function paymentForm0(sid){
  $('#p-sid').onchange=due;due();
  $('#pf').onsubmit=async e=>{e.preventDefault();const s=S.students[$('#p-sid').value],amt=+$('#p-amt').value;if(!s||!(amt>0))return;
   const id=uid('p'),p={sid:s.id,amount:amt,date:$('#p-date').value||td(),mode:$('#p-mode').value,note:$('#p-note').value.trim(),rno:nextReceipt(),at:Date.now()};
-  await put('payments',id,p);const rt=tplOf('receipt'),text=fill(rt.text,s,{...p,id});
+  await put('payments',id,p);confetti();const rt=tplOf('receipt'),text=fill(rt.text,s,{...p,id});
   modal('<h2>Payment saved</h2><p>₹'+money(amt)+' from '+esc(s.name)+'. Receipt '+esc(p.rno)+'.</p><label for="rcpt">Receipt message</label><textarea id="rcpt">'+esc(text)+'</textarea><div class="foot"><button data-act="close">Done</button>'+'<button data-act="rcptPdf" data-id="'+esc(id)+'">PDF receipt</button>'+waBtn(s,text,'receipt',rt.id,id,'Send receipt on WhatsApp')+'</div>');
   bindLive(s);};
 }
@@ -1007,6 +1065,14 @@ async function restore(file){
 }
 
 /* ---------- actions ---------- */
+/* UI refresh helpers */
+const RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n=60){if(RM())return;const C=['#f0e40c','#54a030','#2a6a1c','#4aa8e0','#ff8a65','#ffffff'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='confetti';d.style.left=(Math.random()*100)+'vw';d.style.background=C[i%C.length];d.style.setProperty('--dx',(Math.random()*160-80)+'px');d.style.setProperty('--rt',(Math.random()*720-360)+'deg');d.style.setProperty('--t',(1.6+Math.random()*1.4)+'s');d.style.animationDelay=(Math.random()*.25)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
+document.addEventListener('pointerdown',e=>{if(RM())return;const b=e.target.closest('button,.btn');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='ripple';sp.style.width=sp.style.height=s+'px';sp.style.left=(e.clientX-r.left-s/2)+'px';sp.style.top=(e.clientY-r.top-s/2)+'px';b.appendChild(sp);setTimeout(()=>sp.remove(),600)},{passive:true});
+const FI={users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+ month:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+ total:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>',
+ due:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'};
 /* Payment PIN + edit/reverse */
 let pinOkUntil=0;
 async function pinHash(pin){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sps-pin:'+pin));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -1097,7 +1163,7 @@ async function bdCard(sid){
    :'<p class="meta">On a computer: 1. Copy the card. 2. Open the WhatsApp chat (message is filled in). 3. Press Ctrl+V to add the card, then Send.</p>')
   +'<div class="foot"><button data-act="close">Close</button>'+(phone?'<button class="wa" id="bdShare">Send card on WhatsApp</button>':'<button id="bdCopy">1. Copy card</button><button id="bdSave">Save card</button>'+(s.phone?'<a class="btn wa" id="bdWa" target="_blank" rel="noopener" href="'+esc(waLink(s.phone,text))+'">2. Open WhatsApp chat</a>':'<span class="tag">No phone number</span>'))+'</div>');
  const ta=$('#bdtxt'),wa=$('#bdWa');if(wa)ta.oninput=()=>wa.href=waLink(s.phone,ta.value);
- const done=()=>{logSent(s.id,'birthday',bt.id,'');toast('Marked as wished')};
+ const done=()=>{logSent(s.id,'birthday',bt.id,'');confetti();toast('Marked as wished')};
  if(phone)$('#bdShare').onclick=async()=>{try{await navigator.share({files:[file],text:ta.value});done();close()}catch(e){if(!e||e.name!=='AbortError')toast('Could not open sharing. Try Save card.')}};
  if(wa)wa.addEventListener('click',done);
  const cb=$('#bdCopy');if(cb)cb.onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':r.blob})]);toast('Card copied. Now open the chat and press Ctrl+V.')}catch(e){toast('Copy is not allowed here. Use Save card, then attach it.')}};
