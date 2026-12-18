@@ -261,9 +261,139 @@ body::before{animation:drift1 18s ease-in-out infinite}body::after{animation:dri
 .confetti{animation:fall var(--t) cubic-bezier(.25,.6,.5,1) forwards}
 .enter .av{animation:iconPop .45s cubic-bezier(.3,1.6,.5,1) both}
 }
+/* ===== PRO redesign ===== */
+:root{--sh:0 1px 2px rgba(16,40,12,.05),0 8px 24px -6px rgba(16,40,12,.10);--r:18px}
+body{background:light-dark(#f4f6ee,#0a110b) radial-gradient(1200px 600px at 100% -10%,light-dark(rgba(240,228,12,.16),rgba(240,228,12,.05)),transparent 60%) fixed}
+body::before{opacity:.35}body::after{opacity:.3}
+h1,h2,h3{letter-spacing:-.02em}
+.card{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:light-dark(#e7eadc,#202b22)}
+.fig{background:var(--card)!important;border-color:light-dark(#e7eadc,#202b22)}
+/* sidebar */
+@media(min-width:900px){
+#side{width:264px;padding:22px 16px;background:linear-gradient(180deg,#0f2b12 0%,#123317 55%,#0c2410 100%)!important;border-right:1px solid rgba(255,255,255,.06)}
+#side::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(400px 260px at 0% 0%,rgba(84,160,48,.35),transparent 70%),radial-gradient(300px 200px at 100% 100%,rgba(240,228,12,.12),transparent 70%)}
+#side>*{position:relative}
+#side::after{display:none}
+#app{margin-left:264px}
+.brandrow{padding:6px 8px 18px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brandrow .logoimg{width:46px!important;height:46px!important;background:#fff;box-shadow:0 0 0 3px rgba(240,228,12,.55),0 6px 16px rgba(0,0,0,.35)!important}
+.brandrow b{font-size:17px}.brandrow small{display:block;color:#d9e8a0;opacity:.9;letter-spacing:.02em}
+#side nav::before{content:"MENU";font:600 11px Inter,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.45);padding:0 14px 8px}
+#side nav button{opacity:.78;min-height:44px;font-size:14.5px;border-radius:12px}
+#side nav button svg{opacity:.9}
+#side nav button[aria-selected=true]{background:linear-gradient(135deg,#f6ec3d,#e2d10a)!important;color:#1c2a0b;opacity:1;font-weight:700;box-shadow:0 8px 20px -6px rgba(240,228,12,.55)!important}
+#side .foot2{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin:0 2px}
+#topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid light-dark(#e3e7d6,#1b251d)}
+#topbar::before{content:"";position:absolute;inset:0;z-index:-1;background:light-dark(rgba(244,246,238,.82),rgba(10,17,11,.82));-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+}
+#topbar{display:none}
+@media(min-width:900px){#topbar{display:flex}}
+#topbar .tt{font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--mute);white-space:nowrap}
+#topbar .tt b{color:var(--ink)}
+.gsearch{position:relative;flex:1;max-width:460px;margin-left:auto}
+.gsearch input{width:100%;padding-left:42px;border-radius:12px;background:var(--card);min-height:42px}
+.gsearch svg{position:absolute;left:14px;top:11px;width:19px;height:19px;color:var(--mute);pointer-events:none}
+.gsearch kbd{position:absolute;right:10px;top:9px;font:600 11px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--soft)}
+#gres{position:absolute;left:0;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px -10px rgba(16,40,12,.25);padding:6px;max-height:380px;overflow:auto}
+#gres[hidden]{display:none}
+#gres button{width:100%;justify-content:flex-start;gap:12px;background:none;border:0;border-radius:10px;min-height:52px;padding:6px 10px;text-align:left}
+#gres button:hover,#gres button.on{background:var(--brandSoft)}
+#gres .gi b{display:block;font-weight:600}#gres .gi span{font-size:12.5px;color:var(--mute)}
+#gres .gav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 12px Inter,sans-serif;background:linear-gradient(135deg,#54a030,#2a6a1c);flex:none}
+#topbar .qa{display:flex;gap:8px}
+#topbar .qa button{min-height:42px;border-radius:12px}
+main{padding-top:22px}
+/* welcome */
+.welcome{background:#0f2b12;padding:30px 32px;border-radius:24px;box-shadow:0 20px 50px -18px rgba(15,43,18,.6)}
+.welcome::before{inset:auto;right:-80px;top:-120px;width:420px;height:420px;background:radial-gradient(circle,rgba(240,228,12,.45),rgba(240,228,12,0) 62%)}
+.welcome::after{height:auto;inset:0;background:radial-gradient(500px 260px at 0% 100%,rgba(84,160,48,.55),transparent 70%),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/28px 28px;pointer-events:none}
+.welcome .wkick{background:rgba(240,228,12,.16);border-color:rgba(240,228,12,.4);color:#f6ec6a}
+.welcome h2{font-size:clamp(24px,3.4vw,36px)}
+.welcome .wlogo{width:108px;height:108px;box-shadow:0 0 0 6px rgba(240,228,12,.35),0 0 0 14px rgba(240,228,12,.12),0 18px 40px rgba(0,0,0,.4)}
+.wstats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.wstats span{font:600 13px Inter,sans-serif;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:99px}
+/* charts */
+.charts{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:899px){.charts{grid-template-columns:1fr}}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .bar-r{fill:var(--brand);transition:opacity .15s}
+.chart .bar-r.cur{fill:#2a6a1c}
+.chart .bar-hit{fill:transparent;cursor:pointer}
+.chart .grid-l{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--mute);font:500 12px Inter,sans-serif}
+.chart .vlab{fill:var(--ink);font:600 12px Inter,sans-serif}
+.ctip{position:absolute;pointer-events:none;background:#0f2b12;color:#fff;font:600 13px Inter,sans-serif;padding:7px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-110%);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.ctip[hidden]{display:none}.ctip small{display:block;font-weight:500;opacity:.75}
+.chead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.chead .big{font:700 26px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.ring{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring svg{width:150px;height:150px;flex:none}
+.ring .trk{stroke:var(--soft);stroke-width:14;fill:none}
+.ring .val{stroke:var(--brand);stroke-width:14;fill:none;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring .pct{font:800 30px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}
+.ring .pl{font:500 12px Inter,sans-serif;fill:var(--mute)}
+.ring dl{margin:0;display:grid;gap:10px}
+.ring dt{font-size:12.5px;color:var(--mute)}.ring dd{margin:0;font:700 18px "Plus Jakarta Sans",sans-serif}
+.ring .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.chead h3::after{display:none}
+@media(max-width:899px){.fig{padding:14px 14px 14px 14px!important;min-height:0;justify-content:flex-start}.fig i.fi{position:static;margin:0 0 10px}.fig b{font-size:22px!important}}
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 500px at 50% 40%,#1d4a1c,#0b200e 70%);color:#fff;transition:opacity .5s ease,visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sp{display:grid;justify-items:center;gap:16px}
+#splash img{width:132px;height:132px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(240,228,12,.3),0 0 80px rgba(240,228,12,.35)}
+#splash b{font:700 26px "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
+#splash small{color:#d9e8a0;letter-spacing:.22em;font:600 11.5px Inter,sans-serif;text-transform:uppercase}
+#splash i{display:block;width:160px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+#splash i::after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,#f0e40c,#fff27a);border-radius:3px}
+/* login split */
+#gate .gbrand{display:none}
+@media(min-width:900px){
+#gate{padding:0;align-items:stretch;justify-content:stretch;background:#0f2b12!important}
+#gate .gbrand{display:flex;flex-direction:column;justify-content:center;flex:1.15;padding:60px 70px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(600px 420px at 10% 10%,rgba(84,160,48,.55),transparent 70%),radial-gradient(500px 400px at 90% 90%,rgba(240,228,12,.25),transparent 70%),#0f2b12}
+#gate .gbrand::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/32px 32px;pointer-events:none}
+#gate .gbrand>*{position:relative;z-index:1}
+#gate .gbrand img{width:150px;height:150px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px rgba(240,228,12,.25),0 24px 60px rgba(0,0,0,.45);margin-bottom:28px}
+#gate .gbrand h2{color:#fff;font-size:44px;line-height:1.05;margin:0 0 8px}
+#gate .gbrand .gtag{color:#f0e40c;font:600 13px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin:0 0 28px}
+#gate .gbrand ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:440px}
+#gate .gbrand li{display:flex;gap:12px;align-items:center;font-size:15.5px;color:rgba(255,255,255,.88)}
+#gate .gbrand li::before{content:"✓";display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(240,228,12,.18);color:#f0e40c;font-weight:800;flex:none}
+#gate .gside{flex:1;display:flex;align-items:center;justify-content:center;background:light-dark(#ffffff,#0f1611);padding:40px}
+#gate .gcard{box-shadow:none;background:transparent;max-width:380px}
+#gate .gcard>.logoimg,#gate .gcard>svg.logo{display:none!important}
+}
+@media(max-width:899px){#gate .gside{width:100%;display:flex;justify-content:center}}
+/* phone floating nav */
+@media(max-width:899px){
+#side{left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:6px!important;border-radius:22px;background:light-dark(rgba(255,255,255,.88),rgba(20,28,21,.88))!important;-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border:1px solid light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08))!important;box-shadow:0 12px 34px -8px rgba(16,40,12,.28)!important}
+#side nav button{border-radius:16px!important;min-height:54px}
+#side nav button[aria-selected=true]{background:linear-gradient(135deg,#f6ec3d,#e2d10a)!important;color:#1c2a0b!important;font-weight:700}
+#app{padding-bottom:100px}
+#mtop{background:#0f2b12!important;border-bottom:0!important;box-shadow:inset 0 -3px 0 #f0e40c;padding-bottom:14px}
+#mtop .logoimg{background:#fff;box-shadow:0 0 0 2px rgba(240,228,12,.6)}
+.welcome{padding:22px}.welcome .wlogo{width:70px;height:70px}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes spIn{from{opacity:0;transform:scale(.6) rotate(-25deg)}}
+@keyframes spTxt{from{opacity:0;transform:translateY(10px)}}
+@keyframes spBar{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+#splash img{animation:spIn .7s cubic-bezier(.3,1.5,.5,1) both}
+#splash b{animation:spTxt .5s .25s ease-out both}#splash small{animation:spTxt .5s .4s ease-out both}
+#splash i::after{animation:spBar 1s .3s ease-in-out infinite}
+@keyframes barUp{from{transform:scaleY(0)}}
+.chart .bar-r{transform-box:fill-box;transform-origin:50% 100%;animation:barUp .8s cubic-bezier(.2,.7,.3,1) both}
+@keyframes ringIn{from{stroke-dashoffset:var(--c)}}
+.ring .val{animation:ringIn 1.2s cubic-bezier(.2,.7,.3,1) both}
+@keyframes gIn{from{opacity:0;transform:translateX(-24px)}}
+#gate .gbrand>*{animation:gIn .7s cubic-bezier(.2,.7,.3,1) both}#gate .gbrand>h2{animation-delay:.08s}#gate .gbrand>.gtag{animation-delay:.16s}#gate .gbrand>ul{animation-delay:.24s}
+
+}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sp"><img id="splImg" alt=""><b>Sahaj Public School</b><small>The Education Temple</small><i></i></div></div>
 <aside id="side">
  <div class="brandrow"><svg class="logo" width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f0e40c"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#378526"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName">Sahaj Public School</b><small>School office</small></div></div>
  <nav aria-label="Sections" role="tablist">
@@ -281,11 +411,13 @@ body::before{animation:drift1 18s ease-in-out infinite}body::after{animation:dri
 </aside>
 <div id="app">
 <div id="mtop"><svg class="logo" width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f0e40c"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#378526"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg><div><b id="schoolName2">Sahaj Public School</b><small>School office</small></div><span id="status2"></span></div>
+<header id="topbar"><span class="tt" id="topTitle"></span><div class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search students, parents, phone…" aria-label="Search students" autocomplete="off"><kbd>Ctrl K</kbd><div id="gres" hidden></div></div><div class="qa"><button data-act="addStudent">+ Student</button><button class="pri" data-act="addPayment">+ Payment</button></div></header>
 <main>
 <section id="v-today">
  <div class="welcome" id="welcome"></div>
  <div class="bar"><h2 id="todayTitle">Today</h2></div>
  <div class="figs" id="figs"></div>
+ <div class="charts"><div class="card" id="chartCard"></div><div class="card" id="ringCard"></div></div>
  <div class="grid">
   <div class="card hero"><h3>Birthdays today</h3><div id="bdToday" class="list"></div><p class="meta" id="bdNext"></p></div>
   <div class="card"><h3>Festival wishes</h3><div id="festToday"></div></div>
@@ -431,7 +563,7 @@ body::before{animation:drift1 18s ease-in-out infinite}body::after{animation:dri
 </main>
 </div>
 <div id="modal" hidden></div>
-<div id="gate"><div class="gcard">
+<div id="gate"><div class="gbrand"><img id="gbLogo" alt="School logo"><h2>Sahaj Public<br>School</h2><p class="gtag">The Education Temple</p><ul><li>Students, fees and receipts in one place</li><li>One-tap WhatsApp reminders and wishes</li><li>Staff attendance, salaries and cashbook</li><li>Private and secure. Admins only.</li></ul></div><div class="gside"><div class="gcard">
  <svg class="logo" width="96" height="96" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 6v11c0 10-7 17-16 21C13 37 6 30 6 20V9z" fill="#f0e40c"/><path d="M14 17h7v12h-7zM23 17h7v12h-7z" fill="#378526"/><path d="M21 17h2v12h-2z" fill="#fff"/></svg>
  <h1 id="gTitle">Sahaj Public School</h1><p class="meta" id="gSub" style="margin:0">Loading…</p>
  <form id="gForm" hidden>
@@ -441,6 +573,8 @@ body::before{animation:drift1 18s ease-in-out infinite}body::after{animation:dri
   <div class="glinks"><button type="button" id="gSwitch">First time? Create your password</button><button type="button" id="gForgot">Forgot password?</button></div>
  </form>
  <div id="gVerify" hidden><button class="pri gbtn" id="gRecheck">I have clicked the link</button><div class="glinks"><button type="button" id="gResend">Send the email again</button><button type="button" id="gOut">Use another email</button></div></div>
+ <p class="gmsg" id="gMsg" role="status"></p>
+</div></div></div>
 <div id="toast" hidden role="status"></div>
 
 <script src="lib/firebase-app-compat.js"></script>
@@ -610,7 +744,7 @@ function render(){
  document.querySelectorAll('nav button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));const mb=$('nav .more');mb&&mb.setAttribute('aria-selected',['staff','expenses','cashbook','settings'].includes(S.tab));
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+S.tab);
  const entering=S.tab!==lastTab;lastTab=S.tab;const sec=$('#v-'+S.tab);if(entering&&sec&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.querySelectorAll('main>section.enter').forEach(x=>x.classList.remove('enter'));void sec.offsetWidth;sec.classList.add('enter');clearTimeout(enterT);enterT=setTimeout(()=>sec.classList.remove('enter'),900);requestAnimationFrame(()=>sec.querySelectorAll('.fig b').forEach(countUp))}
- const _r=({today:rToday,students:rStudents,fees:rFees,staff:rStaff,expenses:rExpenses,cashbook:rCashbook,messages:rMessages,settings:rSettings})[S.tab];_r();avatars();
+ const _r=({today:rToday,students:rStudents,fees:rFees,staff:rStaff,expenses:rExpenses,cashbook:rCashbook,messages:rMessages,settings:rSettings})[S.tab];_r();avatars();proTop();
 }
 function rToday(){
  const day=td(),now=new Date(),all=studs();
@@ -621,7 +755,8 @@ function rToday(){
  $('#figs').innerHTML=[[all.length,'Students','','users'],['₹'+money(month),'Collected this month','','month'],['₹'+money(col),'Collected in total','','total'],['₹'+money(pen),nd+' students with fee pending',pen>0?'alert':'','due']]
   .map(([b,s,c,ic])=>'<div class="fig '+(c||'')+'"><i class="fi" aria-hidden="true">'+FI[ic]+'</i><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
  const bt=tplOf('birthday'),bd=all.filter(s=>isBday(s,day));
- {const h=now.getHours(),gr=h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening';$('#welcome').innerHTML='<div class="wtxt"><span class="wkick">'+gr+'</span><h2>'+esc(setg().school)+'</h2><p>'+esc(now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+' · '+(bd.length?bd.length+' birthday'+(bd.length>1?'s':'')+' today 🎂':'Have a wonderful day ✨')+'</p></div><img class="wlogo" src="'+esc(logoOf(setg()))+'" alt="">'}
+ {const h=now.getHours(),gr=h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening';$('#welcome').innerHTML='<div class="wtxt"><span class="wkick">'+gr+'</span><h2>'+esc(setg().school)+'</h2><p>'+esc(now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+' · '+(bd.length?bd.length+' birthday'+(bd.length>1?'s':'')+' today 🎂':'Have a wonderful day ✨')+'</p><div class="wstats"><span>👩‍🎓 '+all.length+' students</span><span>📚 '+new Set(all.map(s=>s.cls).filter(Boolean)).size+' classes</span><span>🧑‍🏫 '+Object.keys(S.staff||{}).length+' staff</span></div></div><img class="wlogo" src="'+esc(logoOf(setg()))+'" alt="">'}
+ rCharts(all);
  $('#bdToday').innerHTML=bd.length?bd.map(s=>{const done=sentOn(s.id,'birthday',day);return '<div class="row"><div class="who"><b>'+esc(s.name)+'</b><span>'+esc(clsName(s.cls))+' · turns '+esc(ageOn(s.dob,day))+'</span></div>'+(s.phone?'<button class="wa'+(done?' done':'')+'" data-act="bdCard" data-id="'+esc(s.id)+'">'+(done?'Wished ✓':'Send wish')+'</button>':'<span class="tag">No phone number</span>')+'</div>'}).join('')
   :'<div class="empty">No birthdays today.</div>';
  const up=[];for(let i=1;i<=7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const k=ymd(d);all.filter(s=>isBday(s,k)).forEach(s=>up.push(s.name+' ('+fmtDate(k).split(' ').slice(0,2).join(' ')+')'))}
@@ -1073,6 +1208,33 @@ const FI={users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
  month:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
  total:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>',
  due:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'};
+/* ===== PRO redesign helpers ===== */
+const TABN={today:'Dashboard',students:'Students',fees:'Fees',staff:'Staff',expenses:'Expenses',cashbook:'Cashbook',messages:'Messages',settings:'Settings'};
+function proTop(){const t=$('#topTitle');if(t)t.innerHTML=esc(setg().school)+' / <b>'+esc(TABN[S.tab]||'')+'</b>'}
+function gSearch(q){const box=$('#gres');q=q.trim().toLowerCase();if(!q){box.hidden=true;return}
+ const l=studs().filter(s=>(s.name+' '+(s.parent||'')+' '+(s.phone||'')).toLowerCase().includes(q)).slice(0,8);
+ box.innerHTML=l.length?l.map((s,i)=>'<button type="button" class="'+(i?'':'on')+'" data-gs="'+esc(s.id)+'"><span class="gav">'+esc(String(s.name).split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</span><span class="gi"><b>'+esc(s.name)+'</b><span>'+esc(clsName(s.cls))+(s.parent?' · '+esc(s.parent):'')+(s.phone?' · '+esc(s.phone):'')+'</span></span></button>').join(''):'<div class="empty" style="padding:14px">No student found</div>';box.hidden=false}
+function monthsBack(n){const a=[],d=new Date();d.setDate(1);for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);a.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return a}
+function rCharts(all){
+ const ms=monthsBack(6),sum={};ms.forEach(m=>sum[m]=0);pays().forEach(p=>{const m=String(p.date||'').slice(0,7);if(m in sum)sum[m]+=+p.amount||0});
+ const vals=ms.map(m=>sum[m]),mx=Math.max(1,...vals),W=560,H=220,L=8,B=28,T=22,bw=46,gap=(W-L*2-bw*6)/5;
+ const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p},top=nice(mx);
+ const y=v=>T+(H-T-B)*(1-v/top),lbl=m=>MON[+m.slice(5)-1],short=v=>v>=1e5?(v/1e5).toFixed(v>=1e6?0:1).replace(/\.0$/,'')+'L':v>=1e3?Math.round(v/1e3)+'k':String(v);
+ let g='';[0,.5,1].forEach(f=>{const yy=y(top*f);g+='<line class="grid-l" x1="0" x2="'+W+'" y1="'+yy+'" y2="'+yy+'"/>'});
+ ms.forEach((m,i)=>{const x=L+i*(bw+gap),v=vals[i],yy=y(v),h=Math.max(v?4:0,H-B-yy);
+  g+=(v?'<path class="bar-r'+(i===5?' cur':'')+'" style="animation-delay:'+(i*.06)+'s" d="M'+x+','+(H-B)+'V'+(H-B-h+4)+'q0,-4 4,-4h'+(bw-8)+'q4,0 4,4V'+(H-B)+'z"/>':'')
+   +(v&&(v===mx||i===5)?'<text class="vlab" x="'+(x+bw/2)+'" y="'+(H-B-h-7)+'" text-anchor="middle">₹'+short(v)+'</text>':'')
+   +'<text x="'+(x+bw/2)+'" y="'+(H-8)+'" text-anchor="middle">'+lbl(m)+'</text>'
+   +'<rect class="bar-hit" x="'+(x-gap/2)+'" y="0" width="'+(bw+gap)+'" height="'+(H-B)+'" data-m="'+m+'" data-v="'+v+'"/>'});
+ const tot=vals.reduce((a,b)=>a+b,0);
+ $('#chartCard').innerHTML='<div class="chead"><h3 style="margin:0;padding:0">Fee collection</h3><span class="meta">Last 6 months</span></div><div class="chead"><span class="big">₹'+money(tot)+'</span></div><div class="chart"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fees collected each month for the last 6 months">'+g+'</svg><div class="ctip" hidden></div></div>'
+  +'<table class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><caption>Fees collected by month</caption>'+ms.map((m,i)=>'<tr><th>'+lbl(m)+' '+m.slice(0,4)+'</th><td>₹'+money(vals[i])+'</td></tr>').join('')+'</table>';
+ const ch=$('#chartCard .chart'),tip=ch.querySelector('.ctip');
+ ch.querySelectorAll('.bar-hit').forEach(r=>{r.onmouseenter=()=>{const b=r.getBBox(),sv=ch.querySelector('svg'),k=sv.clientWidth/W;tip.innerHTML='₹'+money(r.dataset.v)+'<small>'+lbl(r.dataset.m)+' '+r.dataset.m.slice(0,4)+'</small>';tip.style.left=((b.x+b.width/2)*k)+'px';tip.style.top=(y(+r.dataset.v||0)*k)+'px';tip.hidden=false};r.onmouseleave=()=>tip.hidden=true;r.onclick=r.onmouseenter});
+ let T2=0,P2=0;all.forEach(s=>{const f=fin(s);T2+=f.total;P2+=Math.min(f.paid,f.total)});const pc=T2?Math.round(P2/T2*100):0,C=2*Math.PI*58;
+ $('#ringCard').innerHTML='<div class="chead"><h3 style="margin:0;padding:0">Fees this session</h3></div><div class="ring"><svg viewBox="0 0 150 150" role="img" aria-label="'+pc+' percent of fees collected"><circle class="trk" cx="75" cy="75" r="58"/><circle class="val" cx="75" cy="75" r="58" style="--c:'+C+';stroke-dasharray:'+C+';stroke-dashoffset:'+(C*(1-pc/100))+'"/><text class="pct" x="75" y="80" text-anchor="middle">'+pc+'%</text><text class="pl" x="75" y="100" text-anchor="middle">collected</text></svg>'
+  +'<dl><div><dt><span class="sw" style="background:var(--brand)"></span>Collected</dt><dd>₹'+money(P2)+'</dd></div><div><dt><span class="sw" style="background:var(--soft);border:1px solid var(--line)"></span>Still to collect</dt><dd>₹'+money(Math.max(0,T2-P2))+'</dd></div><div><dt>Total fees</dt><dd>₹'+money(T2)+'</dd></div></dl></div>';
+}
 /* Payment PIN + edit/reverse */
 let pinOkUntil=0;
 async function pinHash(pin){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sps-pin:'+pin));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -1271,11 +1433,17 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 const start=d=>{['tab','tpl','scls','ff','fcls','stt','stv','sview'].forEach(k=>{if(d?.[k]!=null)S[k]=d[k]});render();connect()};
 window.claude?.hot?.snapshot?.(()=>({tab:S.tab,tpl:S.tpl,scls:S.scls,ff:S.ff,fcls:S.fcls,stt:S.stt,stv:S.stv,sview:S.sview}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+
+{const q=$('#gq');if(q){q.addEventListener('input',()=>gSearch(q.value));q.addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('#gres button')];let k=bs.findIndex(b=>b.classList.contains('on'));if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;bs[k]?.classList.remove('on');k=(k+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[k].classList.add('on');bs[k].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){const b=bs[k];if(b){viewStudent(b.dataset.gs);q.value='';$('#gres').hidden=true;q.blur()}}else if(e.key==='Escape'){q.value='';$('#gres').hidden=true;q.blur()}});
+ $('#gres').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(b){viewStudent(b.dataset.gs);q.value='';$('#gres').hidden=true}});
+ document.addEventListener('click',e=>{if(!e.target.closest('.gsearch'))$('#gres').hidden=true});
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();q.focus();q.select()}})}}
+{const gb=$('#gbLogo');if(gb){try{gb.src=localStorage.getItem('sps-logo')||DEF_LOGO}catch(e){gb.src=DEF_LOGO}}}
+{const sp=$('#splash');if(sp){try{$('#splImg').src=localStorage.getItem('sps-logo')||DEF_LOGO}catch(e){$('#splImg').src=DEF_LOGO}const nm=(S.settings&&S.settings.school)||'';if(nm)sp.querySelector('b').textContent=nm;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},RM()?100:1300)}}
 }
 </script>
 
- <p class="gmsg" id="gMsg" role="status"></p>
-</div></div>
 
 </body>
 </html>
